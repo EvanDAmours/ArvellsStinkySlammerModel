@@ -197,13 +197,14 @@ ENGINE = dict(beta=0.5, beta_low=0.25,
               lean_edge=0.02,        # a lean: this much at the win chance but under water at the cautious one. Shown and logged, never staked (72-68 at the close)
               b_edge_low=0.02,       # B: cautious edge of 2%+
               a_model=0.70,          # A: a B whose model's own chance is 70%+ and whose lock checklist is clear
-              rho=0.02,
+              rho=0.02,              # how alike two picks of one kind on one slate are: the weekly shock (6.5 points of hit rate on solo Unders) as a correlation
               beta_by_kind=dict(combined=0.35, solo=0.65),   # the weight by market since 2026-11-09 (owner's instruction): the model has beaten the book on solo lines and not on combined
               low_ratio=0.5,         # the cautious chance counts the disagreement at this share of the weight
               a_rule="hole",         # since 2026-11-10 the grade follows the book's own solo share (HOLES): A a solo Under pick on a flagged line that is also a
                                      # sleeper, checklist clear; B any other solo Under pick on a flagged line; C every other pick ("sleeper": the rule of 2026-11-09)
               hole_over_block=True,  # no solo Over pick on a flagged line: the engine's went 8-19 on 21 replayed weeks, losing in each of four stretches
-              misfit_model=0.93,
+              misfit_model=0.93,     # a line only one book posts, on which the model's own chance is this or more: the line does not fit this player
+                                     # (a mis-posted line or a wrong match), no pick
               # 2026-11-24 (owner's go-ahead; decision H1's conditions met at their counts): a C pick is shown as a lean and not
               # staked (C picks 46-54 over their first 100, under the 52.4% break-even; solo Unders on an unflagged line, every one a
               # C, 17-23 over their first 40). Only the A and B picks, the solo Unders on a flagged line, are staked. False restores C.
@@ -212,9 +213,10 @@ ENGINE = dict(beta=0.5, beta_low=0.25,
               # odds) or longer stay staked C picks (GRADE_UNITS C). On one bet per player and line at the best price, they paid
               # +14.6% (2024, out of sample), +23.5% (2025), +29.6% (2026 weeks 4-9) and +7.9% live (weeks 10-12); those priced
               # shorter than -140 lost in three of four. None restores every C to a lean.
-              c_stake=dict(market="player_tackles_assists", side="Under", min_odds=-140))     # a line only one book posts, on which the model's own chance is this or more: the line does not fit this player (a mis-posted line or a wrong match), no pick              # how alike two picks of one kind on one slate are: the weekly shock (6.5 points of hit rate on solo Unders) as a correlation
-FROZEN_UNTIL = "2026-12-08"          # evidence rule: no bar, weight or cap in ENGINE, STAKE, FACTORS or GBM changes before this date (four graded weeks)
-                                     # unless a defect is found; candidates are tested in the shadow on data/lines_log.csv and reported, not adopted
+              c_stake=dict(market="player_tackles_assists", side="Under", min_odds=-140))
+FROZEN_UNTIL = "2026-11-30"          # evidence rule: no bar, weight or cap in ENGINE, STAKE, FACTORS or GBM changes before this date unless a defect
+                                     # is found; candidates are tested in the shadow on data/lines_log.csv and reported, not adopted. It was 2026-12-08;
+                                     # the owner lifted the freeze on 2026-11-30 after week 12 (decision R4)
 CLAIM_SHRINK = 0.6                   # legacy: only to read the claimed chance of picks logged before the engine (through week 9) that carry none
 # The engine's first week. Its weight and bars were chosen on weeks 7 to 9 of 2026, so every figure from those weeks is
 # in-sample. The scoreboard and the record report the weeks from here on separately ("since the engine"), and the

@@ -1710,6 +1710,25 @@ The real daily in a scratch copy. The replays of 2026 weeks 4 to 9 (`data/retro_
 seasons (`data/replay_seasons.json`) are rerun under the new rule and follow in their own commit. Also fixed in the
 smoke test: its record only had picks when the ticker happened to run the daily (pitfall added).
 
+**The replays under the rule (second commit, same night).** `tools/season_test.py` for each season and
+`tools/replay_five.py` for 2026 weeks 4 to 9, in scratch copies. Every pick at the stakes: 2024 424-281 (60%),
++43.4 units on 258 staked; 2025 363-189 (66%), +72.0 on 284; 2026 weeks 4-9 89-43 (67%), +20.1 on 80. The new C
+picks alone: 245-183 (57%, +13% a bet, +13.6u on 107), 106-68 (61%, +20%, +8.7u on 44), 22-12 (65%, +30%, +2.5u on
+8), each added to A and B, which the rule does not touch: 2026 weeks 4-9 replayed again with `c_stake=None` gives the
+same A and B cells (35-9 and 32-22; one lock priced 0.01u apart) and +17.5u on 71 in all. The stored replays of
+2026-11-24 differ a little in A and B (2024 A 12-5 then, 16-9 now; 2025 B 176-89, 182-94; 2026 B 32-20, 32-22):
+that is drift from the code and feeds since that night, not this rule. A profit at the stakes in 13 of 15, 14 of
+15 and 5 of 6 weeks. The hit rate of all staked picks falls 3 to 5 points in every period, as written above: the
+owner reads the Track record's hit rate with that in mind.
+
+Also in that commit: `config.FROZEN_UNTIL` is 2026-11-30, the day the owner lifted the freeze (R4), not 2026-12-08,
+so the site no longer says nothing changes before 12-08. The Plays tab's stake note and "Rules on trial" read
+"were frozen until 2026-11-30, when the owner reviewed them" once the date has passed. Two comments in
+`config.ENGINE` that had drifted to the end of the block (on `misfit_model` and `rho`) are back beside their
+settings. No number changed. Note for the runner: three replays at once on four cores starved each other
+for two hours (each process takes every core for its arithmetic); with `OMP_NUM_THREADS=1` the three ran together in
+17 minutes (pitfall added).
+
 **Revert.** `c_stake=None` in `config.ENGINE`. Automatically raised in "Rules on trial" if the combined Under C picks
 hit under 54.5% over their first 40 graded from week 13.
 
@@ -3447,3 +3466,9 @@ Never tested; each with what would justify it. Anything tested and dropped is in
   when its ticker beat happened to land in the hour the daily is due (it did on 2026-11-26, not on Monday
   2026-11-30 at 6 am UTC), so the browser test opened an empty Track record and crashed. The smoke test now runs the
   daily itself when the ticker did not. A test's data must not depend on when it runs.
+- **Replays run side by side starve each other unless each is held to one thread.** On 2026-11-30 three
+  `season_test.py` runs at once on the container's four cores sat at their first week for two hours and were killed
+  (each process's arithmetic library takes every core, so twelve threads fight for four). One at a time a week takes
+  under five minutes. Run them together only with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`, which
+  ran all three seasons in 17 minutes, and log with `python -u` rather than piping through `tail`, which shows nothing
+  until the end and hides a stall.
