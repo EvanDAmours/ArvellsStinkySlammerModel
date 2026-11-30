@@ -300,6 +300,8 @@ def build_parlays(bets, season, week, stamp, now=None):
     rest as they were placed. One parlay per slate day, saved to data/parlays.csv."""
     now = now or O._utcnow()
     old = pd.read_csv(PARLAYS) if PARLAYS.exists() else pd.DataFrame(columns=LEG_COLS)
+    if not getattr(C, "PARLAYS_ON", True):
+        return old   # parlays off (config.PARLAYS_ON): the placed ones stay in the file for the record, no new one is chosen
     if bets is None or len(bets) == 0 or "side" not in bets:
         return old
     bets = bets.copy()
@@ -724,6 +726,8 @@ def engine_era(Pc):
         watch("H1", "B picks", "Every other solo Under pick on such a line. Replayed: 210-106. Read at 40: these must beat the C picks, or B and C become one grade.", E[grade == "B"], of=40, bar=0.58),
         watch("H1", "C picks", "Every other pick. Replayed: 621-428 (59%; 55% on the 2026 weeks). Read at 100: under 52.4%, the break-even at the usual price, C picks are shown as leans and not staked.", E[grade == "C"], of=100, bar=0.524,
               applied="2026-11-24" if C.ENGINE.get("c_as_lean") else None),
+        watch("H2", "Combined Under C picks", f"Staked again since 2026-11-30 (week 13) when priced {(C.ENGINE.get('c_stake') or {}).get('min_odds', -140)} or longer: +15%, +23% and +30% a bet in the three replayed seasons, +8% live in weeks 10 to 12. Read at 40 graded from week 13: under 54.5% (the break-even at -120, their usual price) they go back to leans.",
+              E[(grade == "C") & (kind == "combined") & (side == "Under") & ((num(E, "season") > 2026) | ((num(E, "season") == 2026) & (num(E, "week") >= 13)))], of=40, bar=0.545),
         watch("E4", "The A rules it replaced", f"Picks that are also a sleeper on the same side with a clear checklist (the A until 2026-11-10), whatever their grade now.", E[old_sleeper_a], of=30),
         watch("E6", "Over picks", "Re-read at 40. The candidate is to show Overs as leans only.", E[side == "Over"], of=40),
         watch("H1", "Solo Under picks on an unflagged line", "The other half of the hole: 207-165 replayed, 48-54 on the 2026 weeks. Read at 40: under 52.4%, they stop being picks.", E[solo_under & ~flagged], of=40, bar=0.524,

@@ -207,7 +207,12 @@ ENGINE = dict(beta=0.5, beta_low=0.25,
               # 2026-11-24 (owner's go-ahead; decision H1's conditions met at their counts): a C pick is shown as a lean and not
               # staked (C picks 46-54 over their first 100, under the 52.4% break-even; solo Unders on an unflagged line, every one a
               # C, 17-23 over their first 40). Only the A and B picks, the solo Unders on a flagged line, are staked. False restores C.
-              c_as_lean=True)     # a line only one book posts, on which the model's own chance is this or more: the line does not fit this player (a mis-posted line or a wrong match), no pick              # how alike two picks of one kind on one slate are: the weekly shock (6.5 points of hit rate on solo Unders) as a correlation
+              c_as_lean=True,
+              # 2026-11-30 (owner lifted the freeze after week 12): the C picks that are combined Unders priced at this (American
+              # odds) or longer stay staked C picks (GRADE_UNITS C). On one bet per player and line at the best price, they paid
+              # +14.6% (2024, out of sample), +23.5% (2025), +29.6% (2026 weeks 4-9) and +7.9% live (weeks 10-12); those priced
+              # shorter than -140 lost in three of four. None restores every C to a lean.
+              c_stake=dict(market="player_tackles_assists", side="Under", min_odds=-140))     # a line only one book posts, on which the model's own chance is this or more: the line does not fit this player (a mis-posted line or a wrong match), no pick              # how alike two picks of one kind on one slate are: the weekly shock (6.5 points of hit rate on solo Unders) as a correlation
 FROZEN_UNTIL = "2026-12-08"          # evidence rule: no bar, weight or cap in ENGINE, STAKE, FACTORS or GBM changes before this date (four graded weeks)
                                      # unless a defect is found; candidates are tested in the shadow on data/lines_log.csv and reported, not adopted
 CLAIM_SHRINK = 0.6                   # legacy: only to read the claimed chance of picks logged before the engine (through week 9) that carry none
@@ -272,6 +277,8 @@ PARLAY_LEGS = (2, 3)                        # fewest and most legs in the recomm
 # simulation with a shared plays draw gives over independence (weeks 7-8: 1.05 for two Unders, 0.94 for an
 # Under and an Over, 1.10 for three Unders). Research round 9.
 PARLAY_CORR = dict(sd_plays=7.6, sims=20000, phi_floor=0.55, clip=(0.8, 1.3))
+PARLAYS_ON = False                          # no recommended parlay since 2026-11-24 (every combined pick a lean); kept off when combined Unders came back as C picks
+                                            # on 2026-11-30: the owner took parlays off the Plays tab (2026-11-26) and they are not part of that change. True restores them
 PARLAY_MARKETS = ("player_tackles_assists",)  # combined tackles only: the books refuse solo-tackle legs in a same-game parlay (owner, 2026-11-02)
 PARLAY_MIN_PROB = 0.60                      # a leg must be a pick (cautious edge at or above zero) whose model's own chance is at least this
 PARLAY_FALLBACK_PROB = 0.56                 # if too few legs clear that, picks down to this model chance are allowed; below it, no parlay

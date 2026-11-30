@@ -1579,7 +1579,11 @@ def price_lines(lines, P, segments=None, blend=None):
         hole_under = bool(hole and side == "Under")
         grade = engine_grade(edge_low, p_model_side, bool(block), r.market, sleeper_match=(sleeper == side), hole=hole_under) if tier == "pick" else None
         # since 2026-11-24 a C pick is a lean (config.ENGINE["c_as_lean"]): shown with its numbers, logged in the line log, never staked
-        c_lean = tier == "pick" and grade == "C" and bool(e_.get("c_as_lean"))
+        # except the C picks named by config.ENGINE["c_stake"] since 2026-11-30: combined Unders at -140 or longer stay staked C picks
+        cs_ = e_.get("c_stake") or {}
+        side_odds = r.over_odds if side == "Over" else r.under_odds
+        c_staked = bool(cs_) and r.market == cs_.get("market") and side == cs_.get("side") and pd.notna(side_odds) and float(side_odds) >= cs_.get("min_odds", -1e9)
+        c_lean = tier == "pick" and grade == "C" and bool(e_.get("c_as_lean")) and not c_staked
         if c_lean:
             tier, pick, grade = "lean", "Pass", None
         by_hole = e_.get("a_rule") == "hole"
@@ -1602,7 +1606,8 @@ def price_lines(lines, P, segments=None, blend=None):
             why = f"No edge: {side} {line:g}, {num}"
         elif c_lean:
             why = (f"Lean, not a pick: {side} {line:g}, {num}. It passes the pricing test but would be a C, and since 2026-11-24 C picks are shown, not staked: "
-                   f"they went 46-54 over their first 100 (the break-even is 52.4%); only the solo Unders on a flagged line (A and B) are staked")
+                   f"they went 46-54 over their first 100 (the break-even is 52.4%); only the solo Unders on a flagged line (A and B) are staked"
+                   + (f", and since 2026-11-30 the combined Unders priced {cs_['min_odds']} or longer (C)" if cs_ else ""))
         elif tier == "lean":
             why = f"Lean, not a pick: {side} {line:g}, {num}. The edge is there only if the model's disagreement is worth half its size; a pick must survive a quarter"
         else:

@@ -124,7 +124,9 @@ does not describe his current role, or who may not play, can be a pick, never a 
    share: its solo line divided by its combined line for the same player (the consensus lines). At 58% or more the
    line is flagged (`config.HOLES`). A: a solo Under pick on a flagged line that is also a sleeper (item 11), the
    checklist clear. B: any other solo Under pick on a flagged line. C: every other pick; since 2026-11-24 a C is
-   shown as a lean and not staked (`config.ENGINE["c_as_lean"]`), so only flagged solo Unders are staked. The size
+   shown as a lean and not staked (`config.ENGINE["c_as_lean"]`), except, since 2026-11-30, a combined Under priced
+   -140 or longer, which stays a staked C (`config.ENGINE["c_stake"]`; decision H2). So the staked picks are the
+   flagged solo Unders (A, B) and those combined Unders (C). The size
    of the cautious edge no longer sets a grade. The lock score is the model's own chance out of 100. Combined projections carry
    the level for players who get lines (actual over projected on the season's earlier lined games; decision R7).
 7. **The checklist** (never a lock, an A or a parlay leg): new role, next man up, reduced role, back from absence,
@@ -132,11 +134,13 @@ does not describe his current role, or who may not play, can be a pick, never a 
 8. **Locks.** A picks only, highest model chance first, one per player, at most 3 on a one-game slate day and 5
    otherwise, at most two of a kind (side x market x position). A slate with no A has no lock.
 9. **Stakes** (`grade.size_stakes`, `config.STAKE`, mode "grade" since 2026-11-10; decision S3). The stake is the
-   grade's units: A 1, B 0.5 (C 0.25 until 2026-11-24, when C became a lean), and nothing trims it. Until 2026-11-16 stakes were scaled down together to
+   grade's units: A 1, B 0.5, C 0.25 (from 2026-11-24 to 11-30 every C was a lean; since then the combined Unders
+   at -140 or longer are staked C picks), and nothing trims it. Until 2026-11-16 stakes were scaled down together to
    stay within 5 units a game, 20 a kind (side x market) a slate day and 25 a slate day; the owner took the caps off
    (S3). The caps remain in the code, set to None, as do the quarter-Kelly stake and the divisor for like picks
    (mode "kelly").
-10. **Parlays.** None since 2026-11-24: every combined pick would be a C, and C picks are leans. Until then: one per slate day, 2 or 3 legs, combined tackles only (books refuse solo legs in a same-game
+10. **Parlays.** None since 2026-11-24 (`config.PARLAYS_ON = False`): first because every combined pick was a lean, and since
+    2026-11-30, when combined Unders came back as C picks, because the owner took parlays off the Plays tab. Until then: one per slate day, 2 or 3 legs, combined tackles only (books refuse solo legs in a same-game
     parlay). A leg must be a pick, lock-eligible, with a model chance of 60%+ (56% if too few), at most two of a
     kind. The chance is the product of the legs' win chances times the same-defence correlation ratio. When two
     legs share a game the price recorded is the product divided by that ratio, flagged as an estimate.
@@ -290,6 +294,18 @@ in-sample. The full write-up is Research round 11.
   (combined Unders were 15-7, inside C's failing 100) and so the parlay. A and B stand; their reads at 30 and 40
   continue. Revert: `c_as_lean=False`. Re-read the C leans at the 2026-12-08 review on the line log; a part of them
   that clears 52.4% over 40 more (combined Unders first) can come back as its own grade.
+- **H2. Combined Unders priced -140 or longer are staked C picks** (since 2026-11-30, the owner's review after week
+  12; `config.ENGINE["c_stake"]`, 0.25 units, the C stake). Evidence, one bet per player, line and side at the best
+  price, picks and positive leans as the engine read them: +14.6% a bet on 410 (58.5%) in 2024, the season no rule
+  was chosen on; +23.5% on 174 (62.6%) in 2025; +29.6% on 29 (65.5%) in 2026 weeks 4 to 9; +7.9% on 26 (57.7%) live
+  in weeks 10 to 12. A profit in 93%, 87% and 100% of the replayed weeks and two of three live weeks. Priced shorter
+  than -140 they lost in three of the four (-15.9%, +4.8%, -66.6%, -18.8%; 53 bets in all), so those stay leans: a
+  cut that only ever removes a pick when the book agrees more, which rule 0 allows. Added to A and B at the stakes,
+  the three seasons read +42.7, +73.7 and +18.4 units against +27.7, +63.5 and +16.2, and live +7.6 against +7.1;
+  the hit rate of the staked set falls 3 to 5 points (64.3% to 60.8% in 2024; 70.0% to 65.2% live) because a C hits
+  less often than an A or a B and is staked a quarter as much. No parlay comes back with them (S3, parlays). Revert
+  ("Rules on trial", read from week 13 on only, since weeks 10 to 12 helped choose it): under 54.5% (the break-even
+  at -120, their usual price) over their first 40 graded, they go back to leans (`c_stake=None`).
 - **E4 (replaced by H1). Grades: B at a cautious edge of 2%+, A with a model chance of 70%+ and a clear checklist.** The closing
   lines: 13-6. Replay of weeks 7 to 9: A 10-6, B 20-21, C 73-58: the order is not there yet (ranges overlap).
   Built only from numbers that cannot improve with the book's agreement (rule 5 above). Provisional.
@@ -354,7 +370,11 @@ in-sample. The full write-up is Research round 11.
   for H1 and S3, with two seasons of past lines behind them and week 10 still without a line. It stands again
   from there: the weights, the pick test, the caps and the grades do not move before 2026-12-08 unless a defect
   is found or a revert condition is met. Lifted once more by the owner on 2026-11-16, for the stake caps alone: he
-  asked for them to be removed (S3). It is his rule to lift; nothing else moved.
+  asked for them to be removed (S3). It is his rule to lift; nothing else moved. **Lifted by the owner on
+  2026-11-30, after week 12** ("I personally think we have had enough data after this week... make changes where
+  necessary to have a better hit rate"), eight days early: the review ran that night on three replayed seasons and
+  weeks 10 to 12, and one change cleared the bar (H2). One change at a time still holds (rule 7); the shadow
+  candidates keep R6's own test (two standard errors and three of four weeks), which none met.
 - **R7. Changed 2026-11-09, 10 pm, at the owner's instruction** (they amend E2, E4 and E5 above; evidence in the
   changelog, all of it in-sample):
   - *E2:* the weight is 0.65 on solo lines and 0.35 on combined (assists 0.5); the cautious chance is half of it.
@@ -531,6 +551,9 @@ record where they concern picks.
 - **A price better than the other books' fair chance on the same line** (2026-11-10; changelog): of 2,356 sides not one cleared the other books' no-vig chance; the best 37 (within 3%) went 15-22. Line shopping saves vig; it is not an edge by itself.
 - **A stale line after another book moved** (2026-11-10; changelog): between pulls, one book moved 4+ points and another did not: 13 chances in three weeks, 4-9. Pulls are hours apart, so most moves are seen at every book at once. Re-open if: pulls minutes apart around news (credits).
 
+- **The owner's review of 2026-11-30: candidates not adopted** (three replayed seasons, 2024 out of sample, and weeks 10 to 12; one bet per player, line and side at the best price; return a bet in 2024 / 2025 / 2026 weeks 4-9 / live). (b) *A and B as one grade:* A beat B in every period (70.6/74.0/80.6/76.9% against 64.9/66.3/62.2/66.7%; +24.7/+30.9/+34.8/+30.7% against +20.8/+24.6/+18.7/+23.2%). Kept apart. (c) *The model's own chance capped at 75% among A and B:* the picks above it +10.7/+33.6/-22.1/-6.2%: no consistent sign. (d) *Role-flag picks (new role, next man up, reduced role) out of A and B:* 2024 the opposite of 2025. (e) *A price ceiling on A and B:* every price bucket positive in every period. (f) *The flag at 55-57% instead of 58%:* mixed. (g) *Overs as leans:* already so (every Over is a C and a lean since 2026-11-24). Unflagged solo Unders back as picks: +19.4/+21.6/-6.8/-0.3%, losing on the 2026 weeks and live; they stay leans. (h) *The flat weight of 0.5 (shadow):* +0.0004 of log-loss over the engine since week 10 (give or take 0.0002; t +1.8) on three weeks, short of R6's two standard errors and three of four weeks; still in the shadow. Re-open each with week 13 on, or a new season.
+- **Assists Unders as a staked grade** (2026-11-30, the same review): +20.1% on 169 (2025), +34.2% on 55 (2026 weeks 4-9), +12.1% on 39 live, but no 2024 (no past assists lines: the plan has no historical access), so not three seasons; left to open issue 21's decision after week 13 with this beside it.
+
 ### Stakes and parlays
 - **5 units on one high-conviction pick** (2026-11-02; round 6): Williams solo Under 3.5 at -155: quarter-Kelly 3% at a 65.5% claim, but without the +8 point segment correction the claim is 57.5%, below the 60.8% break-even. Stake follows the grade.
 - **Solo-tackle legs in the recommended parlay** (2026-11-02; changelog): books refuse solo legs in a same-game parlay, so legs are combined only, though solo Unders went 65-38 in week 8 against 25-27 combined.
@@ -665,7 +688,9 @@ and C9. What remains, and what the rebuild itself turned up:
 21. **The assists market has earned a look at promotion.** Engine against the book: +0.0098 (t +3.7) on 1,299 lines
     of 2025, +0.0066 (t +2.9) on 709 of 2026. Picks in the replays: 195-117 (62%; Unders 144-87, Overs 51-30). It
     is still the trial market (no A, no lock, no parlay leg: `config.LOCK_MARKETS`). An A needs a sleeper rule,
-    and there is none for assists. Owner's decision after week 13 with the live record beside this.
+    and there is none for assists. Owner's decision after week 13 with the live record beside this. On 2026-11-30
+    (owner's review): assists Unders +20.1% a bet on 169 in 2025, +34.2% on 55 in 2026 weeks 4-9, +12.1% on 39 live
+    (picks 12-12, leans 12-6); assists Overs small and mixed. No 2024 to test on.
 22. **The engine's weight, on 25 weeks.** Solo 0.65 stands: the book alone is worse by 0.0179 (t -4.3), 0.5 by 0.0020
     (t -2.2), 0.8 no better. Combined 0.35 looks low: 0.5 is better by 0.0018 (t +2.3), the best weight leaving
     one week out is 0.70 (+0.0021, t +1.2), but weeks 7 to 9 of 2026 point the other way (-0.0010 at 0.5). Not
@@ -1647,6 +1672,46 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 ## Changelog
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
+
+### 2026-11-30, night (the owner's review after week 12: combined Unders at -140 or longer are staked C picks again)
+
+**Why now.** The owner lifted the freeze eight days early after week 12 ("I personally think we have had enough data
+after this week... make changes where necessary to have a better hit rate"; decision R4). Rule 7 still holds: one
+change, with its revert condition written first.
+
+**The evidence frame.** Every priced line of the replays of 2024 (out of sample for every pricing rule), 2025 and
+2026 weeks 4 to 9, and the line log of weeks 10 to 12 live, graded on the official box scores, one bet per player,
+line and side at the best price; the book's solo share per player and week from the consensus lines. A "pick" is
+the engine's pick or a lean with a cautious edge at or above zero (a C lean since 2026-11-24).
+- *Live, weeks 10 to 12 (results.json, as logged):* 103-83 (55.4%), +13.3 units at one a bet. A 14-7, B 21-9, C
+  68-67. Flagged solo Unders 35-16 (+24.6% a bet); unflagged solo Unders 22-25. Combined Unders 15-7 as picks
+  (weeks 10-11), 4-5 as leans (week 12). Assists Unders 12-12 as picks, 12-6 as leans. Overs 19-23. Locks 6-1.
+  Solo-Under sleepers A 14-9, B 6-4, C 1-3; combined-Over sleepers 21-21 (off since 11-24).
+- *A and B, every period:* 64.3% / 68.4% / 69.5% / 70.0% (+19.0 / +26.3 / +24.3 / +25.6% a bet). The rule is stable.
+- *What hit rate can still be bought:* nothing tested raises A and B's hit rate in every period (rejected register:
+  the review's candidates b to h). The one gain that holds everywhere is a return, not a hit rate: combined Unders.
+
+**What.** `config.ENGINE["c_stake"]`: a C pick that is a combined Under priced -140 or longer stays a staked C (0.25
+units); every other C is still a lean. `model.price_lines` applies it before the lean rule; the lean's card says
+so. `config.PARLAYS_ON = False` keeps the parlay off (the owner took it off the Plays tab on 2026-11-26; it is not
+part of this change), `grade.build_parlays` honours it. "Rules on trial" gains H2 (read from week 13). The site:
+the grade legend, the stake line and the glossary say which C is staked, and the Plays week bar shows a C chip when
+the week has C picks.
+
+**Evidence (decision H2).** Combined Unders at -140 or longer: +14.6% a bet (410; 2024), +23.5% (174; 2025), +29.6%
+(29; 2026 weeks 4-9), +7.9% (26; live). Shorter than -140: -15.9%, +4.8%, -66.6%, -18.8%. At the stakes, added to A
+and B: +42.7 / +73.7 / +18.4 / +7.6 units against +27.7 / +63.5 / +16.2 / +7.1, for a staked hit rate 3 to 5 points
+lower (a C is a smaller, less likely bet, not a worse one). Re-priced on week 12's stored board, the rule makes 9
+combined-Under C picks (2.25 units) beside 5 A and 14 B.
+
+**Checked.** Smoke test (a staked C is only ever a combined Under at -140 or longer and every other C a lean; the
+synthetic board has 25 of them; no parlay while they are on; nine conditions on trial). Browser test, both widths.
+The real daily in a scratch copy. The replays of 2026 weeks 4 to 9 (`data/retro_five.json`) and of the three
+seasons (`data/replay_seasons.json`) are rerun under the new rule and follow in their own commit. Also fixed in the
+smoke test: its record only had picks when the ticker happened to run the daily (pitfall added).
+
+**Revert.** `c_stake=None` in `config.ENGINE`. Automatically raised in "Rules on trial" if the combined Under C picks
+hit under 54.5% over their first 40 graded from week 13.
 
 ### 2026-11-26, afternoon (Track record: "Every pick, game by game" folds into a dropdown)
 
@@ -3378,3 +3443,7 @@ Never tested; each with what would justify it. Anything tested and dropped is in
 - **A line barred as a pick is still in every score that reads the line log.** The misfit guard kept theScore's
   "Sam Williams" off the board, and the scoreboard still scored his lines against the wrong player's box score
   (2026-11-16). A guard on picks must be applied, or deliberately not, in every measurement too.
+- **A test that reads the clock can pass one day and fail the next.** The smoke test's record only had picks in it
+  when its ticker beat happened to land in the hour the daily is due (it did on 2026-11-26, not on Monday
+  2026-11-30 at 6 am UTC), so the browser test opened an empty Track record and crashed. The smoke test now runs the
+  daily itself when the ticker did not. A test's data must not depend on when it runs.
