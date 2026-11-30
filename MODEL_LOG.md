@@ -358,7 +358,7 @@ in-sample. The full write-up is Research round 11.
 - **R1. Sleeper rules frozen** as of 2026-11-09 (archive: changelog of 2026-11-08 and 2026-11-09). Each kind comes
   off if it hits under 55% over its next 40; the A rule is reviewed if A sleepers hit under 70% over their next 20.
   **Applied 2026-11-24 (owner's go-ahead):** the combined-Over sleepers came off (`config.SLEEPER["comb_over_off"]`),
-  21-19 over their first 40. The solo-Under sleepers stay (15-12, running; 21-15 at 36 of 40 on 2026-11-27). **Met 2026-11-27: the A sleepers 13-7 (65%) over their first 20, under 70%: the A rule is due for review** (owner's decision; week 12 post-mortem, point 5).
+  21-19 over their first 40. The solo-Under sleepers stay (15-12, running; 21-15 at 36 of 40 on 2026-11-27). **Met 2026-11-27: the A sleepers 13-7 (65%) over their first 20, under 70%: the A rule is due for review** (owner's decision; week 12 post-mortem, point 5). **Read 2026-11-30: the solo-Under sleepers 23-17 (57.5%) at their 40th, over 55%: they pass and stay** (week 12 post-mortem, Sunday, point 5).
 - **R2. One bet per player, market and side; late and phantom picks void; a bet settles once.**
 - **R3. The odds-credit budget:** the richest schedule the credits can pay for; the pull an hour before kickoff is
   the last thing to go. The Sunday 10 am look duplicates that pull since the clocks changed (the early games kick
@@ -605,6 +605,9 @@ and C9. What remains, and what the rebuild itself turned up:
    +10.13 at 1 a bet, +5.54 on 56.1 staked. Week 12's Wednesday and Thursday (2026-11-27; A and B staked only):
    since the engine -0.0004 (give or take 0.0015; t -0.3) on 832 lines, solo -0.0083, combined +0.0015, assists
    +0.0052; week 12 so far -0.0034; picks 6-6 on the slates, 97-83 to date, +8.00 at 1 a bet, +4.64 on 65.1 staked.
+   Week 12 through Sunday (2026-11-30): since the engine +0.0002 (give or take 0.0010; t +0.2) on 1,156 lines, solo
+   -0.0033, combined +0.0011, assists +0.0028; week 12 +0.0005; picks 6-0 on Sunday, 103-83 to date, +13.32 at 1 a
+   bet, +7.99 on 69.1 staked.
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -628,7 +631,9 @@ and C9. What remains, and what the rebuild itself turned up:
    Not applied: the owner's decision (week 11 post-mortem, Sunday). Week 11 closed: A 8-5, B 15-5, C 68-67; the
    H1 C count now reads 46-54 (issue 28: its first 100 are cut inside a tied kickoff; "fails" either way).
    Applied 2026-11-24 (C to leans). Week 12's Wednesday and Thursday: A 4-2, B 2-4; to date A 12-7 (19 of 30), B
-   17-9 (26 of 40), level, ranges overlapping. The C leans 15-14 on the slates (combined Unders 3-2).
+   17-9 (26 of 40), level, ranges overlapping. The C leans 15-14 on the slates (combined Unders 3-2). Through
+   Sunday (2026-11-30): A 14-7 (21 of 30), B 21-9 (30 of 40), C 68-67: B ahead of C, A not ahead of B; the C leans
+   34-35 in week 12 (assists Unders 12-6, combined Unders 4-5).
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
@@ -741,6 +746,13 @@ and C9. What remains, and what the rebuild itself turned up:
     order: 47-53 on 11-23, 46-54 on 11-24. The fair reading is about 48 and all 117 through that kickoff are 57-60:
     "fails" stands. Fix: a stable sort with a tie-break (pulled_at, player), or count the whole kickoff that crosses
     N; then say in H1 which.
+29. **A C lean on a player who did not play stays "Pending" for good** (found 2026-11-30, standing post-mortem; a
+    defect in the record, not fixed: for the owner's session). `grade.grade_leans` marks a lean Pending whenever the
+    player has no box-score row, with no did-not-play branch; `grade.py` voids a pick in the same case (line 858:
+    the team has stat rows, the player none). Case: Will Anderson Jr. solo Under 1.5 (+133), week 12 Sunday; the
+    Texans' box score is in, his row is not. Leans are unstaked and W-L counts leave Pending out, so no record is
+    wrong; the leans' pending count never clears. Fix: void a lean as a pick is voided (team in the books, player
+    absent).
 14. **Smaller.** The proportional no-vig split is off by about a point at very short and long prices. The solo
     share's own uncertainty is not in the solo spread. A same-game parlay's price is our estimate, not the book's.
     The regime-robust solo price (archive, 2026-11-08) has not been tried as the solo model. ESPN spells 9 of 528
@@ -901,7 +913,108 @@ Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem sta
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
 
-### Week 12, opened Friday 2026-11-27 with Wednesday's and Thursday's slates (standing post-mortem; measures only, nothing changed)
+### Week 12, opened Friday 2026-11-27 with Wednesday's and Thursday's slates, Friday to Sunday added Monday 2026-11-30 (standing post-mortem; measures only, nothing changed)
+
+**Friday's and Sunday's slates (written Monday 2026-11-30, 8:45 am MST). Sunday 6-0, +5.32 units at 1 a bet, +3.35
+on 4.0 staked; Friday's one game had no pick. Week 12 through Sunday 12-6, +3.18 at 1 a bet, +2.45 on 13.0 staked.
+The scoreboard since week 10 is level with the book (+0.0002, give or take 0.0010). The solo-Under sleepers reached
+R1's 40 at 23-17 (57.5%) and pass. No new condition met; no slate day lost money. One small record-keeping defect
+in the C leans (point 7a).** Grading had landed: `data/weekly_five.md` generated 2026-11-30 10:16 UTC, nine hours after
+the last Sunday kickoff (Raiders at Browns, 01:20 UTC). Eleven games: Broncos at Steelers (Friday), ten on Sunday.
+Picks only at the noon games: the afternoon and night games were pulled (line log, 20:06 and 00:21 UTC) and priced,
+with 13 leans and no pick. Monday's game (Panthers at Buccaneers) is added on Tuesday. Checked against a scratch
+daily (results.json, backtest.json; it needs Python 3.12, the pinned numpy has no 3.11 wheel): every figure below
+matches the weekly log. These are the last slates under the rules of 2026-11-24; H2 (combined Unders at -140 or
+longer staked as C) is live from week 13.
+
+1. **Scoreboard since week 10 (out of sample): 1,156 lines, book 0.6810, model alone 0.6894, engine 0.6808: the
+   engine is better than the book by 0.0002, give or take 0.0010 (t +0.2).** Week 12 through Sunday (438 lines):
+   +0.0005 (it read -0.0034 on Thursday's 114). By market since week 10: solo -0.0033 (give or take 0.0015; 382
+   lines), combined +0.0011 (0.0016; 377), assists +0.0028 (0.0013; 397). Not distinguishable from nothing after
+   three weeks. Solo is still two give-or-takes below the book, assists two above; they cancel. E2's own read
+   (weeks as the unit): +0.0002, give or take 0.0021, 3 of 4 weeks. Background, in-sample: all weeks +0.0048 (give
+   or take 0.0020; t +2.4) on 3,712 lines.
+2. **The record.** Friday: no pick (leans only). Sunday **6-0, +5.32 units at 1 a bet, +3.35 on 4.0 staked**, every
+   bet a solo Under on a flagged line at a noon game: Ventrell Miller Under 3.5 (A; 2, -141), Demetrius Knight Jr.
+   Under 4.5 (A; 4, -149), Bryan Cook Under 3.5 (B; 3, -104), C.J. Henderson Under 3.5 (B; 0, -103), Justin Walley
+   Under 3.5 (B; 2, +116), Tony Adams Under 3.5 (B; 2, -118). LB 2-0, S 2-0, CB 2-0. No lock (both A picks' model
+   chance, 66% and 67%, under the floor of 70); no parlay.
+   - **Week 12 through Sunday: 12-6 (67%), +3.18 at 1 a bet, +2.45 on 13.0 staked (+19%).** A 6-2, B 6-4. The win
+     chance said 62%.
+   - **Since the engine: 103-83 (55%, likely range 45% to 66%), +13.32 units at 1 a bet, +7.99 on 69.1 staked
+     (+11.6%; flat +7.2%); the win chance said 58%.**
+   - By grade: A 14-7 (67%, 44% to 83%; +2.92 at 1 a bet), B 21-9 (70%, 51% to 84%; +9.60), C 68-67 (closed at
+     2026-11-24; +0.79). B is ahead of A in the point estimate and both are well ahead of C; A and B overlap
+     entirely, B's range now clears C's point estimate. The replays gave A 75%, B 66%, combined-Under C 59%.
+   - By side and market: Under solo 57-41 (+10.10), Under combined 15-7, Under assists 12-12, Over solo 6-9, Over
+     combined 4-4, Over assists 9-10 (the last five closed with C). By position: LB 52-43, CB 22-13 (+6.48), S 24-19,
+     DL 5-8 (-3.55).
+   - Solo Unders on a flagged line 35-16 (69%) since the engine.
+   - **Locks:** none this weekend; since the engine 6-1; every lock to date 16-5, +6.91.
+   - **Sleepers, their own record:** 2-2 (-0.57): Knight and Miller won, Derek Stingley Jr. Under 2.5 (4) and
+     Carson Schwesinger Under 5.5 (7) lost, both passes. Week 12 8-5. All since frozen 45-39, -6.18: solo Unders
+     **23-17 (57.5%) at 40 of 40: R1's bar is 55%, so they pass and stay**; A sleepers 15-9; combined Overs 22-22
+     (off since 11-24).
+   - **The assists trial:** no assists bet; since the engine 21-22.
+   - **Stakes by slate day** (no cap): Friday none. Sunday 4.0 units on six bets, +3.35; largest games Titans at
+     Jaguars and Saints at Bengals, 1.5 units each, +1.13 and +1.15. No slate day lost more than 15 units.
+   - **The C leans, 1 unit each:** Friday 1-1 (Justin Strnad assists Under won, Alex Singleton solo Over lost);
+     Sunday 18-20, one pending (point 7a); the weekend 19-21, -4.27. **Assists Unders 6-4 (+1.21)**, solo Unders
+     6-4 (+1.87), combined Unders 1-3 (-2.29), solo Overs 5-8 (-4.11), combined Overs 0-2, assists Over 1-0.
+     Week 12 in all: 34-35, -4.84: assists Unders 12-6 (+4.72), solo Unders 11-11 (-0.77), combined Unders 4-5
+     (-1.83), solo Overs 6-10 (-5.01), combined Overs 0-2, assists Overs 1-1. The combined Unders that H2 would
+     have staked (-140 or longer) went 3-5 in week 12 (CJ Allen -140 won; Micah McFadden, Tony Adams, Abdul Carter
+     lost); background only, since weeks 10 to 12 helped choose H2 and its count starts at week 13.
+3. **Calibration since the engine** (186 bets). Win chance: said 48% / 52% / 57% / 63% / 67% / 72%, hit 38% / 59% /
+   63% / 61% / 52% / 57% (32 / 44 / 38 / 36 / 29 / 7); overall said 58%, hit 55%. The model's own chance: said 52% /
+   58% / 63% / 67% / 75% / 83%, hit 37% / 56% / 67% / 57% / 60% / 67% (38 / 32 / 30 / 35 / 48 / 3); overall said 64%,
+   hit 55%. The same shape as Thursday, a little closer: the win chance three points high, the model's own nine,
+   most of it at 65% and above (open issue 24a). This weekend: said 59% and 63%, hit 6 of 6.
+4. **Luck or skill** (luck table, week 12 through Sunday). Solo Unders 18 picks hit 67% where 53% of 148 solo lines
+   went Under: lift +13, beat the close 57%: "we picked well", the first live week in which lift, the close and the
+   record point the same way. Most of it is the flag, not selection inside it: the flagged solo lines (book share
+   58%+, line log and box scores) went Under 26 of 38 (68%) this weekend and 34 of 54 (63%) over the week, the
+   unflagged ones 35 of 71 (49%) and 48 of 95 (51%). The picks beat the flagged board (12-6 against 63%), by six
+   picks of noise. The board, no model, week 12: the Over won 47% on combined (book's fair chance 49%), 47% on solo
+   (48%) and 47% on assists (49%); this weekend 49% on combined, 44% on solo, 54% on assists. So the week was not
+   the market's level: Thursday's Under-heavy combined and assists boards evened out, and the weekend's assists
+   board ran slightly Over, which the assists-Under leans won through anyway. The close is not read until open
+   issue 12 is settled.
+5. **Conditions on trial** (weekly log): H1 A 21 of 30, 14-7 (67%): running. H1 B 30 of 40, 21-9 (70%): running.
+   H1 C 100 of 100, 45-55: applied 2026-11-24. H1 solo Unders off the flag 40 of 40, 17-23: applied 2026-11-24.
+   **H2 combined-Under C picks: 0 of 40, starts week 13.** E4 the old A rule 18 of 30, 13-5. E6 Overs 40 of 40,
+   18-22: "read it now", every Over a lean since 2026-11-24 (the candidate in effect), not applied as a rule. S3 186
+   picks, running (ladder +11.6% against flat +7.2%). E5 locks 6-1. E2 3 of 4 weeks, +0.0002 (give or take 0.0021):
+   running. R1 (counted here from results.json; the weekly log does not count it): solo-Under sleepers 23-17 at 40,
+   **pass**; A sleepers met on 2026-11-27 (13-7 over their first 20), the A rule's review is the owner's, still
+   open. Nothing reached its count this weekend that is not applied or passed.
+6. **Candidates in the shadow, since week 10** (1,156 lines, three weeks): the flat weight of 0.5, +0.0004 (give or
+   take 0.0002; t +1.8; it read t +3.1 on Thursday); the combined gap centred on the week's mean -0.0005 (t -1.0);
+   the solo level for lined players +0.0001 (t +0.4). None meets R6's two standard errors with three of four weeks.
+   None adopted.
+7. **The misses:** none; the slate's six bets all won. (a) **Defect, small: a C lean on a player who did not play
+   stays "Pending" for good.** Will Anderson Jr. (Texans) solo Under 1.5 at +133, logged at the noon pull, has no
+   box-score row although the Texans have theirs (Andru Phillips, Giants, the same, with a lean in the line log only).
+   `grade.grade_leans` has no did-not-play branch; the picks' grader voids such a bet (`pipeline/grade.py`, line
+   858). Unstaked, and W-L counts leave Pending out, so no record is wrong, but the leans' "pending" count will
+   never clear. Open issue 29; for the owner's session.
+8. **Internal validation** (scratch daily, 33,149 games, 823 projections for week 12, level for lined players
+   1.0035): no flag. Final projection against the factor model by fold, deviance: 2024 1.4076 against 1.4419, 2025
+   1.3415 against 1.3923, 2026 1.3171 against 1.3761; overall -0.0463 (t -11.4), regulars -0.0156 (t -3.4).
+   Regulars' bias +0.016 overall, +0.128 in 2026. No factor "hurts"; none out of the model is a "candidate", but
+   role shift is at t -1.98 on the 417 regulars it moves, 0.02 from the bar of -2 (it was -1.8 on Thursday): if it
+   crosses, the full test is due. Next man up: 1,009 games, 12% low. Tails 5.3% below the 5th percentile, 4.6%
+   above the 95th.
+9. **Open issues 1 to 6:** (1) the edge on live weeks: +0.0002 (t +0.2) on 1,156 lines; solo still below the book.
+   (2) the model below the book: week 12's boards ran within two points of the book's level in every market; the
+   2026 regulars' bias is +0.13 a game. (3) grade order: A 14-7, B 21-9, C 68-67; B ahead of C, A not yet ahead of
+   B. (4) the linemen pocket: no lineman bet this weekend; 5-8 since the engine. (5) next man up: no pick; 1,009
+   games, 12% low. (6) Overs: none staked; Over leans 6-10 this weekend, 7-13 in week 12.
+10. **What changed:** nothing; rule changes are the owner's. **For the owner:** (a) the odds plan resets tomorrow,
+    2026-12-01, and the key ends on 2026-12-10 (open issue 7; the December exploration starts 12-01); (b) the A
+    sleepers' review (R1) is still open; (c) the lean-grading defect (point 7a, open issue 29). What to watch on
+    Monday night and in week 13: H2's first combined-Under C picks, A reaching 30 (needs 9 more) and B 40 (10 more),
+    and role shift's t on regulars.
 
 **Wednesday's and Thursday's slates (written Friday 2026-11-27, 8:30 am MST). The first slates under the rules of
 2026-11-24 (only A and B staked): 6-6, -2.14 units at 1 a bet, -0.90 on 9.0 staked. A 4-2, B 2-4. The scoreboard
