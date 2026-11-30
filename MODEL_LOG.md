@@ -746,8 +746,9 @@ and C9. What remains, and what the rebuild itself turned up:
     order: 47-53 on 11-23, 46-54 on 11-24. The fair reading is about 48 and all 117 through that kickoff are 57-60:
     "fails" stands. Fix: a stable sort with a tie-break (pulled_at, player), or count the whole kickoff that crosses
     N; then say in H1 which.
-29. **A C lean on a player who did not play stays "Pending" for good** (found 2026-11-30, standing post-mortem; a
-    defect in the record, not fixed: for the owner's session). `grade.grade_leans` marks a lean Pending whenever the
+29. **Fixed 2026-11-30 (see the changelog): a lean or sleeper on a player who did not play is now Void.** Was: **A C
+    lean on a player who did not play stays "Pending" for good** (found 2026-11-30, standing post-mortem; a
+    defect in the record). `grade.grade_leans` marks a lean Pending whenever the
     player has no box-score row, with no did-not-play branch; `grade.py` voids a pick in the same case (line 858:
     the team has stat rows, the player none). Case: Will Anderson Jr. solo Under 1.5 (+133), week 12 Sunday; the
     Texans' box score is in, his row is not. Leans are unstaked and W-L counts leave Pending out, so no record is
@@ -1785,6 +1786,19 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 ## Changelog
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
+
+### 2026-11-30, morning (open issue 29 fixed: a lean or sleeper on a player who did not play is void)
+
+**What.** `grade._did_not_play`: a lean or sleeper whose team's game is in the official box scores while the player
+has no row is graded "Void" (no units, out of the W-L and out of the pending count), as a pick already is
+(`grade.py`, the picks' void branch). `grade_leans` and `grade_sleepers` use it. Live stats do not count, so a
+player without a row in the middle of a game is never voided early. **Why.** The standing post-mortem of week 12
+found Will Anderson Jr.'s solo Under 1.5 lean (Texans, Sunday) Pending for good: he did not play. A more reliable
+record (the vision): the leans' pending count never cleared. **Evidence.** A real daily in a scratch copy: Anderson's
+lean is Void; the eight leans and three sleepers on Monday night's game (Panthers at Buccaneers) stay Pending. No
+win or loss can move: the branch only reads rows with no box score (leans 34-35, sleepers 45-39 in that run). Smoke test gains a check (a lean whose game is in the
+books and has no row is void; one whose game is to come is not). No pick, grade, stake or rule changed. Sleepers
+had the same gap and are fixed with it. **Revert.** Drop the `_did_not_play` term from the two `result` lines.
 
 ### 2026-11-30, night (the owner's review after week 12: combined Unders at -140 or longer are staked C picks again)
 

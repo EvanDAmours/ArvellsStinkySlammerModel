@@ -823,5 +823,11 @@ check(G.lock_blocked(pd.DataFrame(dict(lock_block=["not a pick at the last pull"
 _L2 = pd.DataFrame(dict(player=["Pat"] * 3, market=["player_solo_tackles"] * 3, line=[3.5, 3.5, 25.5], over_odds=[-110, -105, -150], under_odds=[-110, -115, np.nan]))
 _two = _L2.over_odds.notna() & _L2.under_odds.notna()
 check(float(_L2[_two].line.median()) == 3.5, "the consensus line comes from books quoting both sides (an Over-only 25.5 does not move it)")
+
+# open issue 29: a lean or sleeper on a player whose game is in the official books but who has no row did not play: void, as a pick
+_pw = pd.DataFrame(dict(season=[2026], week=[12], team=["HOU"]))
+_ln = pd.DataFrame(dict(season=[2026, 2026, 2026], week=[12, 12, 12], team=["HOU", "CAR", "HOU"], opp=["NYG", "TB", "NYG"], actual=[np.nan, np.nan, 3.0]))
+check(list(G._did_not_play(_ln, _pw)) == [True, False, False],
+      "a lean on a player who did not play is void once his game is in the books; one whose game is still to come stays pending")
 print("\nALL CHECKS PASSED" if not fails else f"\n{len(fails)} CHECK(S) FAILED")
 sys.exit(1 if fails else 0)

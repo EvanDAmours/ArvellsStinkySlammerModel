@@ -1230,6 +1230,17 @@ def log_leans(bets, season, week, pulled_at):
     return int((pd.to_datetime(s.commence_time, utc=True, errors="coerce") > now).sum())
 
 
+def _did_not_play(D, pw_official):
+    """Rows whose team's game is in the official books (the team has stat rows) while the player has none: he did not
+    play, so the bet is void, as a pick is. Live stats do not count: a player can be without a row in the middle of a game."""
+    if not len(D) or "team" not in D.columns or "team" not in pw_official.columns:
+        return np.zeros(len(D), dtype=bool)
+    done = set(zip(pw_official.season, pw_official.week, pw_official.team))
+    opp = D["opp"] if "opp" in D.columns else D["team"]
+    gone = [((s, w, t) in done) or ((s, w, o) in done) for s, w, t, o in zip(D.season, D.week, D.team, opp)]
+    return np.asarray(gone, dtype=bool) & D.actual.isna().values
+
+
 def grade_leans(pw_comb, live=None):
     """The C leans graded on the box score, at 1 unit each at the logged price: rows, and a record in all, by kind
     (side x market) and by week."""
@@ -1257,7 +1268,7 @@ def grade_leans(pw_comb, live=None):
     L["actual"] = _actual_for(L)
     done = L.actual.notna()
     win = np.where(L.side == "Over", L.actual > L.line, L.actual < L.line)
-    L["result"] = np.where(~done, "Pending", np.where(L.actual == L.line, "Push", np.where(win, "Win", "Loss")))
+    L["result"] = np.where(~done, np.where(_did_not_play(L, pw_comb), "Void", "Pending"), np.where(L.actual == L.line, "Push", np.where(win, "Win", "Loss")))
     dec = L.odds.map(lambda a: american_to_decimal(a) if pd.notna(a) else np.nan)
     L["units"] = np.where(L.result == "Win", dec - 1, np.where(L.result == "Loss", -1.0, 0.0))
     L["kind"] = L.side.astype(str) + " " + L.market.map(C.market_kind).astype(str)
@@ -1300,7 +1311,7 @@ def grade_sleepers(pw_comb, live=None):
     S["actual"] = _actual_for(S)
     done = S.actual.notna()
     win = np.where(S.side == "Over", S.actual > S.line, S.actual < S.line)
-    S["result"] = np.where(~done, "Pending", np.where(S.actual == S.line, "Push", np.where(win, "Win", "Loss")))
+    S["result"] = np.where(~done, np.where(_did_not_play(S, pw_comb), "Void", "Pending"), np.where(S.actual == S.line, "Push", np.where(win, "Win", "Loss")))
     dec = S.odds.map(lambda a: american_to_decimal(a) if pd.notna(a) else np.nan)
     S["units"] = np.where(S.result == "Win", dec - 1, np.where(S.result == "Loss", -1.0, 0.0))
     S["kind"] = np.where(S.market.map(C.market_kind) == "solo", "Solo Unders", "Combined Overs")
