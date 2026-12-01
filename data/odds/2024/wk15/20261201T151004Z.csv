@@ -1,0 +1,144 @@
+event_id,commence_time,home_team,away_team,book,book_key,market,player,line,over_odds,under_odds,book_update,over_link,under_link,over_sid,under_sid,market_link,book_link,event_sid,pulled_at
+b89ffb3a984d693fd6e69cdc3f2d585a,2024-12-13T01:15:00Z,San Francisco 49ers,Los Angeles Rams,DraftKings,draftkings,player_assists,Christian Rozeboom,3.5,-110,-120,2024-12-13T00:10:49Z,,,,,,,,20241213T001038Z
+b89ffb3a984d693fd6e69cdc3f2d585a,2024-12-13T01:15:00Z,San Francisco 49ers,Los Angeles Rams,DraftKings,draftkings,player_assists,Fred Warner,2.5,-155,120,2024-12-13T00:10:49Z,,,,,,,,20241213T001038Z
+b89ffb3a984d693fd6e69cdc3f2d585a,2024-12-13T01:15:00Z,San Francisco 49ers,Los Angeles Rams,DraftKings,draftkings,player_assists,Quentin Lake,2.5,115,-150,2024-12-13T00:10:49Z,,,,,,,,20241213T001038Z
+b89ffb3a984d693fd6e69cdc3f2d585a,2024-12-13T01:15:00Z,San Francisco 49ers,Los Angeles Rams,DraftKings,draftkings,player_assists,Omar Speights,2.5,120,-155,2024-12-13T00:10:49Z,,,,,,,,20241213T001038Z
+b89ffb3a984d693fd6e69cdc3f2d585a,2024-12-13T01:15:00Z,San Francisco 49ers,Los Angeles Rams,DraftKings,draftkings,player_assists,Deommodore Lenoir,1.5,-120,-110,2024-12-13T00:10:49Z,,,,,,,,20241213T001038Z
+b89ffb3a984d693fd6e69cdc3f2d585a,2024-12-13T01:15:00Z,San Francisco 49ers,Los Angeles Rams,DraftKings,draftkings,player_assists,Jared Verse,1.5,-110,-120,2024-12-13T00:10:49Z,,,,,,,,20241213T001038Z
+b89ffb3a984d693fd6e69cdc3f2d585a,2024-12-13T01:15:00Z,San Francisco 49ers,Los Angeles Rams,DraftKings,draftkings,player_assists,Charvarius Ward,1.5,105,-135,2024-12-13T00:10:49Z,,,,,,,,20241213T001038Z
+5e028b3e2019613c56d3431d4e04e46d,2024-12-15T18:00:00Z,Carolina Panthers,Dallas Cowboys,DraftKings,draftkings,player_assists,Xavier Woods,2.5,145,-190,2024-12-15T16:55:44Z,,,,,,,,20241215T165537Z
+5e028b3e2019613c56d3431d4e04e46d,2024-12-15T18:00:00Z,Carolina Panthers,Dallas Cowboys,DraftKings,draftkings,player_assists,Donovan Wilson,1.5,-190,145,2024-12-15T16:55:44Z,,,,,,,,20241215T165537Z
+5e028b3e2019613c56d3431d4e04e46d,2024-12-15T18:00:00Z,Carolina Panthers,Dallas Cowboys,DraftKings,draftkings,player_assists,Jordan Fuller,1.5,-175,135,2024-12-15T16:55:44Z,,,,,,,,20241215T165537Z
+5e028b3e2019613c56d3431d4e04e46d,2024-12-15T18:00:00Z,Carolina Panthers,Dallas Cowboys,DraftKings,draftkings,player_assists,Malik Hooker,1.5,-145,110,2024-12-15T16:55:44Z,,,,,,,,20241215T165537Z
+5e028b3e2019613c56d3431d4e04e46d,2024-12-15T18:00:00Z,Carolina Panthers,Dallas Cowboys,DraftKings,draftkings,player_assists,DaRon Bland,1.5,120,-155,2024-12-15T16:55:44Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Jordan Hicks,2.5,-135,105,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Mohamoud Diabate,2.5,-115,-115,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Nick Bolton,2.5,-115,-115,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Drue Tranquill,2.5,110,-145,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Grant Delpit,2.5,120,-155,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Justin Reid,1.5,-200,150,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Bryan Cook,1.5,-120,-110,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Chamarri Conner,1.5,145,-190,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Martin Emerson Jr.,1.5,165,-215,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+9db2aef33225a4bda04bbc7c33e50e63,2024-12-15T18:00:00Z,Cleveland Browns,Kansas City Chiefs,DraftKings,draftkings,player_assists,Trent McDuffie,0.5,-170,130,2024-12-15T16:54:45Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Jordyn Brooks,3.5,120,-155,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Henry To'oTo'o,2.5,-135,105,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Anthony Walker Jr.,2.5,-120,-110,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Jordan Poyer,1.5,-155,120,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Zach Sieler,1.5,-120,-110,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Calen Bullock,1.5,125,-165,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Kendall Fuller,1.5,130,-170,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Kamari Lassiter,1.5,155,-205,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Jalen Ramsey,0.5,-220,170,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+79eb6a96467e443fcd884f1aab38fb40,2024-12-15T18:00:00Z,Houston Texans,Miami Dolphins,DraftKings,draftkings,player_assists,Derek Stingley Jr.,0.5,-155,120,2024-12-15T16:55:43Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Jamien Sherwood,2.5,-165,125,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Foyesade Oluokun,2.5,-130,100,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Quincy Williams,2.5,-120,-110,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Devin Lloyd,2.5,-110,-120,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Chuck Clark,1.5,-170,130,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Quinnen Williams,1.5,-105,-125,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Tyson Campbell,1.5,125,-165,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Travon Walker,1.5,130,-170,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Darnell Savage,1.5,150,-200,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Montaric Brown,0.5,-230,175,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Josh Allen,0.5,-185,140,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+7b58ba499776572737bf4335349ee5ca,2024-12-15T18:00:00Z,Jacksonville Jaguars,New York Jets,DraftKings,draftkings,player_assists,Sauce Gardner,0.5,-170,130,2024-12-15T16:55:34Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Bobby Wagner,3.5,105,-135,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Demario Davis,3.5,105,-135,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Pete Werner,2.5,-165,125,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Ugo Amadi,2.5,105,-135,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Frankie Luvu,2.5,120,-155,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Jeremy Chinn,1.5,-190,145,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Alontae Taylor,1.5,-130,100,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Tyrann Mathieu,1.5,-120,-110,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Will Harris,1.5,-120,-110,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Mike Sainristil,1.5,100,-130,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Kool-Aid McKinstry,0.5,-230,175,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Marshon Lattimore,0.5,-230,175,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+3b7db9e7d8af9f357fa301fb43f2e6af,2024-12-15T18:00:00Z,New Orleans Saints,Washington Commanders,DraftKings,draftkings,player_assists,Benjamin St-Juste,0.5,-185,140,2024-12-15T16:55:42Z,,,,,,,,20241215T165537Z
+5b0eca40563ea0d05181677441c3c0bc,2024-12-15T18:00:00Z,New York Giants,Baltimore Ravens,DraftKings,draftkings,player_assists,Roquan Smith,3.5,120,-155,2024-12-15T16:55:25Z,,,,,,,,20241215T165537Z
+5b0eca40563ea0d05181677441c3c0bc,2024-12-15T18:00:00Z,New York Giants,Baltimore Ravens,DraftKings,draftkings,player_assists,Micah McFadden,3.5,135,-175,2024-12-15T16:55:25Z,,,,,,,,20241215T165537Z
+5b0eca40563ea0d05181677441c3c0bc,2024-12-15T18:00:00Z,New York Giants,Baltimore Ravens,DraftKings,draftkings,player_assists,Jason Pinnock,2.5,100,-130,2024-12-15T16:55:25Z,,,,,,,,20241215T165537Z
+5b0eca40563ea0d05181677441c3c0bc,2024-12-15T18:00:00Z,New York Giants,Baltimore Ravens,DraftKings,draftkings,player_assists,Kyle Hamilton,1.5,-175,135,2024-12-15T16:55:25Z,,,,,,,,20241215T165537Z
+5b0eca40563ea0d05181677441c3c0bc,2024-12-15T18:00:00Z,New York Giants,Baltimore Ravens,DraftKings,draftkings,player_assists,Brian Burns,1.5,-135,105,2024-12-15T16:55:25Z,,,,,,,,20241215T165537Z
+5b0eca40563ea0d05181677441c3c0bc,2024-12-15T18:00:00Z,New York Giants,Baltimore Ravens,DraftKings,draftkings,player_assists,Adoree' Jackson,1.5,125,-165,2024-12-15T16:55:25Z,,,,,,,,20241215T165537Z
+5b0eca40563ea0d05181677441c3c0bc,2024-12-15T18:00:00Z,New York Giants,Baltimore Ravens,DraftKings,draftkings,player_assists,Marlon Humphrey,0.5,-145,110,2024-12-15T16:55:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Germaine Pratt,3.5,-110,-120,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Akeem Davis-Gaither,3.5,120,-155,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Kenneth Murray Jr.,2.5,-155,120,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Amani Hooker,2.5,150,-200,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Geno Stone,1.5,-165,125,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Jarvis Brownlee,1.5,110,-145,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Cam Taylor-Britt,1.5,165,-215,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Darrell Baker Jr.,0.5,-165,125,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+f6d5d91ea4480042265698647a6120f6,2024-12-15T18:00:00Z,Tennessee Titans,Cincinnati Bengals,DraftKings,draftkings,player_assists,Trey Hendrickson,0.5,-155,120,2024-12-15T16:53:25Z,,,,,,,,20241215T165537Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Kyzir White,3.5,125,-165,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Budda Baker,2.5,-115,-115,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Christian Elliss,2.5,105,-135,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Jalen Thompson,2.5,145,-190,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Mack Wilson Sr.,2.5,145,-190,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Jabrill Peppers,1.5,-185,140,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Anfernee Jennings,1.5,-165,125,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Sean Murphy-Bunting,0.5,-220,170,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+c562ac548944fe897e62f4a142de4d54,2024-12-15T21:25:00Z,Arizona Cardinals,New England Patriots,DraftKings,draftkings,player_assists,Garrett Williams,0.5,-175,135,2024-12-15T20:20:07Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,Zaire Franklin,3.5,125,-160,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,E.J. Speed,2.5,-160,130,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,Cody Barton,2.5,-115,-110,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,P.J. Locke,2.5,-105,-120,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,Brandon Jones,2.5,115,-140,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,Zach Allen,1.5,-170,135,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,Jonathon Cooper,1.5,-125,100,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,Kenny Moore II,1.5,130,-165,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3f5d87420f5bc34d3affc8f44a1c934,2024-12-15T21:25:00Z,Denver Broncos,Indianapolis Colts,DraftKings,draftkings,player_assists,Jaylon Jones,1.5,160,-205,2024-12-15T20:19:53Z,,,,,,,,20241215T202037Z
+f3d85c6f4152c6f9c28df5332d7d01ae,2024-12-15T21:25:00Z,Detroit Lions,Buffalo Bills,DraftKings,draftkings,player_assists,Terrel Bernard,3.5,125,-165,2024-12-15T20:19:51Z,,,,,,,,20241215T202037Z
+f3d85c6f4152c6f9c28df5332d7d01ae,2024-12-15T21:25:00Z,Detroit Lions,Buffalo Bills,DraftKings,draftkings,player_assists,Jack Campbell,2.5,-175,135,2024-12-15T20:19:51Z,,,,,,,,20241215T202037Z
+f3d85c6f4152c6f9c28df5332d7d01ae,2024-12-15T21:25:00Z,Detroit Lions,Buffalo Bills,DraftKings,draftkings,player_assists,Matt Milano,2.5,-130,100,2024-12-15T20:19:51Z,,,,,,,,20241215T202037Z
+f3d85c6f4152c6f9c28df5332d7d01ae,2024-12-15T21:25:00Z,Detroit Lions,Buffalo Bills,DraftKings,draftkings,player_assists,Brian Branch,1.5,-200,150,2024-12-15T20:19:51Z,,,,,,,,20241215T202037Z
+f3d85c6f4152c6f9c28df5332d7d01ae,2024-12-15T21:25:00Z,Detroit Lions,Buffalo Bills,DraftKings,draftkings,player_assists,Taron Johnson,1.5,-165,125,2024-12-15T20:19:51Z,,,,,,,,20241215T202037Z
+f3d85c6f4152c6f9c28df5332d7d01ae,2024-12-15T21:25:00Z,Detroit Lions,Buffalo Bills,DraftKings,draftkings,player_assists,Kerby Joseph,1.5,-120,-110,2024-12-15T20:19:51Z,,,,,,,,20241215T202037Z
+531a7692ed7474109ad7d6e331751234,2024-12-15T21:25:00Z,Los Angeles Chargers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Daiyan Henley,3.5,100,-130,2024-12-15T20:20:37Z,,,,,,,,20241215T202037Z
+531a7692ed7474109ad7d6e331751234,2024-12-15T21:25:00Z,Los Angeles Chargers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Lavonte David,2.5,-130,100,2024-12-15T20:20:37Z,,,,,,,,20241215T202037Z
+531a7692ed7474109ad7d6e331751234,2024-12-15T21:25:00Z,Los Angeles Chargers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Derwin James Jr.,2.5,125,-165,2024-12-15T20:20:37Z,,,,,,,,20241215T202037Z
+531a7692ed7474109ad7d6e331751234,2024-12-15T21:25:00Z,Los Angeles Chargers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Elijah Molden,1.5,-110,-120,2024-12-15T20:20:37Z,,,,,,,,20241215T202037Z
+531a7692ed7474109ad7d6e331751234,2024-12-15T21:25:00Z,Los Angeles Chargers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Tarheeb Still,1.5,145,-190,2024-12-15T20:20:37Z,,,,,,,,20241215T202037Z
+531a7692ed7474109ad7d6e331751234,2024-12-15T21:25:00Z,Los Angeles Chargers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Zyon McCollum,1.5,150,-200,2024-12-15T20:20:37Z,,,,,,,,20241215T202037Z
+531a7692ed7474109ad7d6e331751234,2024-12-15T21:25:00Z,Los Angeles Chargers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Jamel Dean,1.5,180,-235,2024-12-15T20:20:37Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Patrick Queen,3.5,-120,-110,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Zack Baun,3.5,-120,-110,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Nakobe Dean,3.5,-110,-120,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Minkah Fitzpatrick,2.5,150,-200,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Cameron Heyward,1.5,-150,115,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,T.J. Watt,1.5,-135,105,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,C.J. Gardner-Johnson,1.5,-120,-110,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Jalen Carter,1.5,-110,-120,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Joey Porter Jr.,1.5,150,-200,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Darius Slay,0.5,-135,105,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+9cec3324e93aa4ece67f4ed4447bc212,2024-12-15T21:25:00Z,Philadelphia Eagles,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Quinyon Mitchell,0.5,-120,-110,2024-12-15T20:19:56Z,,,,,,,,20241215T202037Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Quay Walker,3.5,110,-145,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Ernest Jones,3.5,130,-170,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Tyrice Knight,2.5,-130,100,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Julian Love,2.5,-115,-115,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Coby Bryant,2.5,100,-130,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Xavier McKinney,1.5,-165,125,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Devon Witherspoon,1.5,-115,-115,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Keisean Nixon,1.5,135,-175,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Riq Woolen,1.5,165,-215,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+d6e49bbdc498fb1113b86f472f93d8af,2024-12-16T01:20:00Z,Seattle Seahawks,Green Bay Packers,DraftKings,draftkings,player_assists,Kenny Clark,0.5,-220,170,2024-12-16T00:14:55Z,,,,,,,,20241216T001537Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,T.J. Edwards,3.5,125,-165,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Blake Cashman,3.5,150,-200,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Tremaine Edmunds,2.5,-175,135,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Kevin Byard,2.5,105,-135,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Harrison Smith,1.5,-135,105,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Camryn Bynum,1.5,-120,-110,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Andrew Van Ginkel,1.5,-110,-120,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Kyler Gordon,1.5,165,-215,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Byron Murphy Jr.,0.5,-215,165,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+307cc09543c511d894a76fef99e429bb,2024-12-17T01:00:00Z,Minnesota Vikings,Chicago Bears,DraftKings,draftkings,player_assists,Jaylon Johnson,0.5,-155,120,2024-12-16T23:54:54Z,,,,,,,,20241216T235538Z
+b72078945287a94944a0ffefcd09c42c,2024-12-17T01:30:00Z,Las Vegas Raiders,Atlanta Falcons,DraftKings,draftkings,player_assists,Robert Spillane,3.5,-135,105,2024-12-17T00:25:28Z,,,,,,,,20241217T002538Z
+b72078945287a94944a0ffefcd09c42c,2024-12-17T01:30:00Z,Las Vegas Raiders,Atlanta Falcons,DraftKings,draftkings,player_assists,Kaden Elliss,2.5,-170,130,2024-12-17T00:25:28Z,,,,,,,,20241217T002538Z
+b72078945287a94944a0ffefcd09c42c,2024-12-17T01:30:00Z,Las Vegas Raiders,Atlanta Falcons,DraftKings,draftkings,player_assists,Tre'von Moehrig,1.5,-185,140,2024-12-17T00:25:28Z,,,,,,,,20241217T002538Z
+b72078945287a94944a0ffefcd09c42c,2024-12-17T01:30:00Z,Las Vegas Raiders,Atlanta Falcons,DraftKings,draftkings,player_assists,Isaiah Pola-Mao,1.5,-170,130,2024-12-17T00:25:28Z,,,,,,,,20241217T002538Z
+b72078945287a94944a0ffefcd09c42c,2024-12-17T01:30:00Z,Las Vegas Raiders,Atlanta Falcons,DraftKings,draftkings,player_assists,Jessie Bates III,1.5,-150,115,2024-12-17T00:25:28Z,,,,,,,,20241217T002538Z
+b72078945287a94944a0ffefcd09c42c,2024-12-17T01:30:00Z,Las Vegas Raiders,Atlanta Falcons,DraftKings,draftkings,player_assists,Justin Simmons,1.5,110,-145,2024-12-17T00:25:28Z,,,,,,,,20241217T002538Z
+b72078945287a94944a0ffefcd09c42c,2024-12-17T01:30:00Z,Las Vegas Raiders,Atlanta Falcons,DraftKings,draftkings,player_assists,Grady Jarrett,1.5,165,-215,2024-12-17T00:25:28Z,,,,,,,,20241217T002538Z
+b72078945287a94944a0ffefcd09c42c,2024-12-17T01:30:00Z,Las Vegas Raiders,Atlanta Falcons,DraftKings,draftkings,player_assists,A.J. Terrell,0.5,-230,175,2024-12-17T00:25:28Z,,,,,,,,20241217T002538Z

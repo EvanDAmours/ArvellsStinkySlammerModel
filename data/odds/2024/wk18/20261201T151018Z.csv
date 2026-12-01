@@ -1,0 +1,63 @@
+event_id,commence_time,home_team,away_team,book,book_key,market,player,line,over_odds,under_odds,book_update,over_link,under_link,over_sid,under_sid,market_link,book_link,event_sid,pulled_at
+15a56f0e44d8fdb660a6a0aed2449e4b,2025-01-04T21:30:00Z,Baltimore Ravens,Cleveland Browns,DraftKings,draftkings,player_assists,Roquan Smith,3.5,-115,-115,2025-01-04T20:25:04Z,,,,,,,,20250104T202538Z
+15a56f0e44d8fdb660a6a0aed2449e4b,2025-01-04T21:30:00Z,Baltimore Ravens,Cleveland Browns,DraftKings,draftkings,player_assists,Grant Delpit,2.5,100,-130,2025-01-04T20:25:04Z,,,,,,,,20250104T202538Z
+15a56f0e44d8fdb660a6a0aed2449e4b,2025-01-04T21:30:00Z,Baltimore Ravens,Cleveland Browns,DraftKings,draftkings,player_assists,Kyle Hamilton,1.5,-110,-120,2025-01-04T20:25:04Z,,,,,,,,20250104T202538Z
+15a56f0e44d8fdb660a6a0aed2449e4b,2025-01-04T21:30:00Z,Baltimore Ravens,Cleveland Browns,DraftKings,draftkings,player_assists,Ar'Darius Washington,1.5,125,-165,2025-01-04T20:25:04Z,,,,,,,,20250104T202538Z
+15a56f0e44d8fdb660a6a0aed2449e4b,2025-01-04T21:30:00Z,Baltimore Ravens,Cleveland Browns,DraftKings,draftkings,player_assists,Marlon Humphrey,0.5,-220,170,2025-01-04T20:25:04Z,,,,,,,,20250104T202538Z
+15a56f0e44d8fdb660a6a0aed2449e4b,2025-01-04T21:30:00Z,Baltimore Ravens,Cleveland Browns,DraftKings,draftkings,player_assists,Brandon Stephens,0.5,-145,110,2025-01-04T20:25:04Z,,,,,,,,20250104T202538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Germaine Pratt,3.5,-110,-120,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Akeem Davis-Gaither,2.5,-155,120,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Patrick Queen,2.5,-130,100,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Jordan Battle,2.5,135,-175,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,DeShon Elliott,1.5,-190,145,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Minkah Fitzpatrick,1.5,-170,130,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Geno Stone,1.5,-110,-120,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Alex Highsmith,1.5,140,-185,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Mike Hilton,1.5,145,-190,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+68aa07e4336438b1f2f5a4dfb82fe9cc,2025-01-05T01:00:00Z,Pittsburgh Steelers,Cincinnati Bengals,DraftKings,draftkings,player_assists,Joey Porter Jr.,0.5,-230,175,2025-01-04T23:55:01Z,,,,,,,,20250104T235538Z
+d2e5d211cba187e5865c9783f3db5288,2025-01-05T18:00:00Z,Green Bay Packers,Chicago Bears,DraftKings,draftkings,player_assists,Tremaine Edmunds,2.5,-155,120,2025-01-05T16:55:19Z,,,,,,,,20250105T165537Z
+d2e5d211cba187e5865c9783f3db5288,2025-01-05T18:00:00Z,Green Bay Packers,Chicago Bears,DraftKings,draftkings,player_assists,T.J. Edwards,2.5,-130,100,2025-01-05T16:55:19Z,,,,,,,,20250105T165537Z
+d2e5d211cba187e5865c9783f3db5288,2025-01-05T18:00:00Z,Green Bay Packers,Chicago Bears,DraftKings,draftkings,player_assists,Jonathan Owens,2.5,-110,-120,2025-01-05T16:55:19Z,,,,,,,,20250105T165537Z
+d2e5d211cba187e5865c9783f3db5288,2025-01-05T18:00:00Z,Green Bay Packers,Chicago Bears,DraftKings,draftkings,player_assists,Kevin Byard,2.5,110,-145,2025-01-05T16:55:19Z,,,,,,,,20250105T165537Z
+d2e5d211cba187e5865c9783f3db5288,2025-01-05T18:00:00Z,Green Bay Packers,Chicago Bears,DraftKings,draftkings,player_assists,Tyrique Stevenson,1.5,130,-170,2025-01-05T16:55:19Z,,,,,,,,20250105T165537Z
+d2e5d211cba187e5865c9783f3db5288,2025-01-05T18:00:00Z,Green Bay Packers,Chicago Bears,DraftKings,draftkings,player_assists,Kyler Gordon,1.5,140,-185,2025-01-05T16:55:19Z,,,,,,,,20250105T165537Z
+d2e5d211cba187e5865c9783f3db5288,2025-01-05T18:00:00Z,Green Bay Packers,Chicago Bears,DraftKings,draftkings,player_assists,Jaylon Johnson,0.5,-170,130,2025-01-05T16:55:19Z,,,,,,,,20250105T165537Z
+60b1da9a88c680190bfbf3ac935bff82,2025-01-05T18:00:00Z,Philadelphia Eagles,New York Giants,DraftKings,draftkings,player_assists,Darius Muasau,3.5,135,-175,2025-01-05T16:55:30Z,,,,,,,,20250105T165537Z
+60b1da9a88c680190bfbf3ac935bff82,2025-01-05T18:00:00Z,Philadelphia Eagles,New York Giants,DraftKings,draftkings,player_assists,Ty Summers,2.5,115,-150,2025-01-05T16:55:30Z,,,,,,,,20250105T165537Z
+60b1da9a88c680190bfbf3ac935bff82,2025-01-05T18:00:00Z,Philadelphia Eagles,New York Giants,DraftKings,draftkings,player_assists,Jason Pinnock,2.5,120,-155,2025-01-05T16:55:30Z,,,,,,,,20250105T165537Z
+60b1da9a88c680190bfbf3ac935bff82,2025-01-05T18:00:00Z,Philadelphia Eagles,New York Giants,DraftKings,draftkings,player_assists,Dane Belton,1.5,-200,150,2025-01-05T16:55:30Z,,,,,,,,20250105T165537Z
+60b1da9a88c680190bfbf3ac935bff82,2025-01-05T18:00:00Z,Philadelphia Eagles,New York Giants,DraftKings,draftkings,player_assists,Andru Phillips,1.5,-105,-125,2025-01-05T16:55:30Z,,,,,,,,20250105T165537Z
+60b1da9a88c680190bfbf3ac935bff82,2025-01-05T18:00:00Z,Philadelphia Eagles,New York Giants,DraftKings,draftkings,player_assists,Brian Burns,1.5,105,-135,2025-01-05T16:55:30Z,,,,,,,,20250105T165537Z
+60b1da9a88c680190bfbf3ac935bff82,2025-01-05T18:00:00Z,Philadelphia Eagles,New York Giants,DraftKings,draftkings,player_assists,Deonte Banks,1.5,150,-200,2025-01-05T16:55:30Z,,,,,,,,20250105T165537Z
+983cd3ee325119e16969d4797a6d94f2,2025-01-05T18:00:00Z,Tampa Bay Buccaneers,New Orleans Saints,DraftKings,draftkings,player_assists,Lavonte David,2.5,-105,-125,2025-01-05T16:55:06Z,,,,,,,,20250105T165537Z
+983cd3ee325119e16969d4797a6d94f2,2025-01-05T18:00:00Z,Tampa Bay Buccaneers,New Orleans Saints,DraftKings,draftkings,player_assists,J.J. Russell,1.5,-155,120,2025-01-05T16:55:06Z,,,,,,,,20250105T165537Z
+d0a37e977bf675c070587b2e13a37e17,2025-01-05T21:25:00Z,Denver Broncos,Kansas City Chiefs,DraftKings,draftkings,player_assists,Cody Barton,2.5,-105,-125,2025-01-05T20:20:16Z,,,,,,,,20250105T202038Z
+d0a37e977bf675c070587b2e13a37e17,2025-01-05T21:25:00Z,Denver Broncos,Kansas City Chiefs,DraftKings,draftkings,player_assists,Brandon Jones,2.5,140,-185,2025-01-05T20:20:16Z,,,,,,,,20250105T202038Z
+d0a37e977bf675c070587b2e13a37e17,2025-01-05T21:25:00Z,Denver Broncos,Kansas City Chiefs,DraftKings,draftkings,player_assists,P.J. Locke,1.5,-130,100,2025-01-05T20:20:16Z,,,,,,,,20250105T202038Z
+d0a37e977bf675c070587b2e13a37e17,2025-01-05T21:25:00Z,Denver Broncos,Kansas City Chiefs,DraftKings,draftkings,player_assists,Zach Allen,1.5,100,-130,2025-01-05T20:20:16Z,,,,,,,,20250105T202038Z
+d0a37e977bf675c070587b2e13a37e17,2025-01-05T21:25:00Z,Denver Broncos,Kansas City Chiefs,DraftKings,draftkings,player_assists,Riley Moss,1.5,120,-155,2025-01-05T20:20:16Z,,,,,,,,20250105T202038Z
+d0a37e977bf675c070587b2e13a37e17,2025-01-05T21:25:00Z,Denver Broncos,Kansas City Chiefs,DraftKings,draftkings,player_assists,Ja'Quan McMillian,0.5,-230,175,2025-01-05T20:20:16Z,,,,,,,,20250105T202038Z
+2cf5abcfe39f3ac0d82ffb5a90b49e93,2025-01-05T21:25:00Z,Los Angeles Rams,Seattle Seahawks,DraftKings,draftkings,player_assists,Ernest Jones,3.5,130,-170,2025-01-05T20:20:45Z,,,,,,,,20250105T202038Z
+2cf5abcfe39f3ac0d82ffb5a90b49e93,2025-01-05T21:25:00Z,Los Angeles Rams,Seattle Seahawks,DraftKings,draftkings,player_assists,Tyrice Knight,2.5,-155,120,2025-01-05T20:20:45Z,,,,,,,,20250105T202038Z
+2cf5abcfe39f3ac0d82ffb5a90b49e93,2025-01-05T21:25:00Z,Los Angeles Rams,Seattle Seahawks,DraftKings,draftkings,player_assists,Coby Bryant,1.5,-155,120,2025-01-05T20:20:45Z,,,,,,,,20250105T202038Z
+2cf5abcfe39f3ac0d82ffb5a90b49e93,2025-01-05T21:25:00Z,Los Angeles Rams,Seattle Seahawks,DraftKings,draftkings,player_assists,Julian Love,1.5,-135,105,2025-01-05T20:20:45Z,,,,,,,,20250105T202038Z
+2cf5abcfe39f3ac0d82ffb5a90b49e93,2025-01-05T21:25:00Z,Los Angeles Rams,Seattle Seahawks,DraftKings,draftkings,player_assists,Devon Witherspoon,1.5,110,-145,2025-01-05T20:20:45Z,,,,,,,,20250105T202038Z
+2cf5abcfe39f3ac0d82ffb5a90b49e93,2025-01-05T21:25:00Z,Los Angeles Rams,Seattle Seahawks,DraftKings,draftkings,player_assists,Riq Woolen,0.5,-150,115,2025-01-05T20:20:45Z,,,,,,,,20250105T202038Z
+6b14461632df941a9ea60ff83ddca897,2025-01-05T21:25:00Z,Las Vegas Raiders,Los Angeles Chargers,DraftKings,draftkings,player_assists,Robert Spillane,3.5,125,-165,2025-01-05T20:20:42Z,,,,,,,,20250105T202038Z
+6b14461632df941a9ea60ff83ddca897,2025-01-05T21:25:00Z,Las Vegas Raiders,Los Angeles Chargers,DraftKings,draftkings,player_assists,Tre'von Moehrig,1.5,-135,105,2025-01-05T20:20:42Z,,,,,,,,20250105T202038Z
+704a4d59f3dd729fbf089bbe0b6ae27d,2025-01-05T21:25:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Jamien Sherwood,3.5,135,-175,2025-01-05T20:20:21Z,,,,,,,,20250105T202038Z
+704a4d59f3dd729fbf089bbe0b6ae27d,2025-01-05T21:25:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Quincy Williams,2.5,-145,110,2025-01-05T20:20:21Z,,,,,,,,20250105T202038Z
+704a4d59f3dd729fbf089bbe0b6ae27d,2025-01-05T21:25:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,D.J. Reed,1.5,155,-205,2025-01-05T20:20:21Z,,,,,,,,20250105T202038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Blake Cashman,3.5,-110,-120,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Jack Campbell,3.5,-105,-125,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Brian Branch,2.5,110,-145,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Camryn Bynum,2.5,145,-190,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Harrison Smith,1.5,-150,115,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Kerby Joseph,1.5,-120,-110,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Andrew Van Ginkel,1.5,100,-130,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Josh Metellus,1.5,100,-130,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Jonathan Greenard,1.5,140,-185,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Byron Murphy Jr.,1.5,145,-190,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Amik Robertson,1.5,175,-230,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Stephon Gilmore,1.5,180,-235,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
+09d8388d4ccba7ddafec2e400b5c013f,2025-01-06T01:23:00Z,Detroit Lions,Minnesota Vikings,DraftKings,draftkings,player_assists,Terrion Arnold,0.5,-250,190,2025-01-06T00:20:43Z,,,,,,,,20250106T002038Z
