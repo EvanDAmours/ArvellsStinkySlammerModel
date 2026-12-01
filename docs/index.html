@@ -1988,8 +1988,9 @@ const legLabel = (l) => `${l.player} ${l.side === "Under" ? "U" : "O"} ${num(l.l
 // ---- an alternate line's chance. The page's copy of model.p_over: a count with mean mu and variance phi x mu (binomial
 // when tighter than Poisson, negative binomial when looser). A leg starts from the engine's own chance at the board's
 // line (its win chance read back as a mean, as model.implied_mean does) and moves that mean to the leg's line; a player
-// with no line on the board starts from the model's projection. Alternate lines have not been graded yet (MODEL_LOG,
-// 2026-12-01): the number is a guide, and the chance each parlay was given is kept on it so they can be.
+// with no line on the board starts from the model's projection. Graded on the three replayed seasons (MODEL_LOG, the
+// December exploration of 2026-12-01) the number is cautious for A and B Unders moved up (82% hit against 77% said at
+// one tackle); it is shown as it is, and the chance each parlay was given is kept on it so the live ones can be graded.
 function pOver(mu, phi, line) {
   if (!(mu > 0) || !isFinite(mu)) return NaN;
   const k0 = Math.floor(line); let pmf, cdf;
@@ -2106,7 +2107,7 @@ function parlayCard(b, s) {
     el("div", { class: "who" }, `Parlay · ${n} legs`, el("small", {}, "at ", bookPick(b))),
     el("div", { class: "now" }, el("b", {}, `${s.won}/${n}`), el("span", {}, "legs won")),
     el("div", { class: "bet" }, `${odds(b.odds) || "no price"} `, el("small", {}, "price"), !r && !reduced ? el("small", {}, " · change ", price) : "",
-      b.p != null ? el("small", { title: "The model's chance for the parlay when it was placed, legs taken as independent. Alternate lines are not graded yet." }, ` · model ${Math.round(b.p * 100)}%${toDec(b.odds) ? `, ${signedPct(b.p * toDec(b.odds) - 1)} a bet` : ""}`) : ""),
+      b.p != null ? el("small", { title: "The model's chance for the parlay when it was placed, legs taken as independent. On three replayed seasons the A and B Unders a tackle or two up hit 4 to 5 points more often than the model said." }, ` · model ${Math.round(b.p * 100)}%${toDec(b.odds) ? `, ${signedPct(b.p * toDec(b.odds) - 1)} a bet` : ""}`) : ""),
     el("div", { class: "trend" }, ...(call ? [el("span", { class: `call ${call}` }, call.toUpperCase()), " · "] : []), status),
     reducedNote || "", legsEl, stakeBox, rm);
 }
@@ -2129,7 +2130,7 @@ function parlayForm() {
     const ev = dec ? pc * dec - 1 : null;
     sumBox.append(el("div", { class: "parlay-sum" }, el("b", {}, `Model: ${Math.round(pc * 100)}% to hit`), ` · fair price ${odds(fairAmerican(pc)) || "–"}`,
       ev != null ? el("b", { class: ev > 0 ? "pos" : "neg" }, ` · at ${odds(o)}: ${signedPct(ev)} a bet`) : " · enter the price for the edge",
-      el("small", {}, " The legs are taken as independent, and alternate lines are not graded yet: a guide, not a promise.")));
+      el("small", {}, " The legs are taken as independent. Graded on three replayed seasons, the A and B Unders moved a tackle or two up hit about 4 to 5 points more often than this number said (82% against 77% at one tackle, 91% against 87% at two); a guide, not a promise.")));
   };
   const drawLegs = () => {
     legsBox.replaceChildren();

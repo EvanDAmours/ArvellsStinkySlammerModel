@@ -699,7 +699,10 @@ and C9. What remains, and what the rebuild itself turned up:
     and there is none for assists. Owner's decision after week 13 with the live record beside this. On 2026-11-30
     (owner's review): assists Unders +20.1% a bet on 169 in 2025, +34.2% on 55 in 2026 weeks 4-9, +12.1% on 39 live
     (picks 12-12, leans 12-6); assists Overs small and mixed. No 2024 to test on. Week 12 closed: assists-Under
-    leans 14-7 (+5.95).
+    leans 14-7 (+5.95). **2024 fetched and replayed on 2026-12-01 (the December exploration): assists Unders
+    246-289, -8.3% a bet on 535, out of sample.** The projection ran 13% low on 2024's lined players (1.90 against
+    2.19). Under the evidence rule this does not qualify; the candidate left is a level for lined players on
+    assists, tested on all three seasons before any promotion is put to the owner.
 22. **The engine's weight, on 25 weeks.** Solo 0.65 stands: the book alone is worse by 0.0179 (t -4.3), 0.5 by 0.0020
     (t -2.2), 0.8 no better. Combined 0.35 looks low: 0.5 is better by 0.0018 (t +2.3), the best weight leaving
     one week out is 0.70 (+0.0021, t +1.2), but weeks 7 to 9 of 2026 point the other way (-0.0010 at 0.5). Not
@@ -765,6 +768,9 @@ and C9. What remains, and what the rebuild itself turned up:
 
 ## The December exploration (plan; credits reset 2026-12-01, access ends 2026-12-10)
 
+**Run on 2026-12-01** (changelog of that day): items 1, 3 and 4 done, 2023 holds combined lines only, about 9,150
+credits left over the 1,500 kept for the live pulls.
+
 Written 2026-11-10 at the owner's request ("Dec 1 can plan for another big exploration"). A scheduled task wakes the
 owner's session on 2026-12-01 at 9 am Edmonton to run it; any session can run it from this section. It measures and
 logs; it changes no rule (the rules are read after week 13, on 2026-12-08, by their own conditions).
@@ -781,7 +787,8 @@ In this order, each with what it would change:
    late, does the line move toward the model, and is a pick made at 24 h still a pick at the close? Decides the
    pull schedule and when the owner bets. This season's weeks 1 to 6 already say "no difference between 16 h and
    1 h" on six weeks.
-2. **Alternate lines: answered on 2026-11-10, dropped.** Week 9 was sampled (`data/odds_alt`, 280 credits):
+2. **Alternate lines: answered on 2026-11-10, dropped** (the Unders the owner bets at Stake were graded on the replays
+   instead on 2026-12-01: see that day's changelog). Week 9 was sampled (`data/odds_alt`, 280 credits):
    DraftKings' alternates are Over-only ladders ("4+ tackles"), with no Under to bet the flag at, and every Over on
    them returned -5.7% (combined) and -13.8% (solo) that week. Nothing to fetch.
 3. **Assists, 2024** (about 2,700): the third season for open issue 21 (the trial market's promotion).
@@ -1902,6 +1909,58 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 ## Changelog
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
+
+### 2026-12-01, morning to afternoon (the December exploration: when to bet, assists 2024, 2023, alternate lines)
+
+The plan of 2026-11-10 ("The December exploration"), run by the scheduled task on the day the credits reset.
+Measures and logs; no rule changed. Credits: 19,997 at the start, **10,657 left**, 1,500 of them kept for the live
+pulls to 12-10 (the key ends then: open issue 7). Fetches one at a time with the "Fetch past lines" workflow;
+analyses in scratch copies (`tools/season_test.py`, single-threaded).
+
+1. **When to bet (2025, 24 h and 6 h before each kickoff, solo and combined, weeks 4 to 18, into `data/odds_early`;
+   5,690 credits).** At 24 h most tackle lines are not up yet: 115 of the replay's 552 picks had a line then, 541
+   at 6 h. For the A and B picks the replay made at the close (1 h), betting the same picks 6 h earlier returned
+   2.4 points a bet less (give or take 1.8; 373 picks: +24.3% against +26.7%), at 24 h 4.7 less (give or take 4.3;
+   81). The Under's line was higher at the close than 6 h before on 10% of them and lower on 2%, and at the same
+   line the close's price was a touch better (decimal 1.867 against 1.853). Combined-Under Cs: no difference
+   (+0.4 points at 6 h). With this season's weeks 1 to 6 (16 h against 1 h, "no difference"), the answer is the
+   same twice: **bet at the pre-kickoff pull; nothing is gained by betting early.** The schedule stays.
+2. **Alternate lines, graded on the three replayed seasons (no credits; item 6, raised by the owner's Stake
+   parlays).** Every A and B pick of the replays of 2024, 2025 and 2026 weeks 4 to 9 (753; combined-Under Cs 636)
+   with its line moved 1 to 3 tackles in its favour, the engine's chance read back as a mean and moved to the new
+   line (as the site's parlay form does), against the box score:
+
+   | Tackles added | A and B: said | hit | by season (hit minus said) | C combined Unders: said | hit |
+   | --- | --- | --- | --- | --- | --- |
+   | 0 | 61.6% | 66.8% | +3.8, +6.0, +6.0 | 55.1% | 58.6% |
+   | 1 | 77.0% | 82.1% | +6.5, +4.2, +4.2 | 68.2% | 72.2% |
+   | 2 | 87.4% | 91.4% | +6.2, +2.9, +2.1 | 78.6% | 83.3% |
+   | 3 | 93.6% | 96.3% | +3.7, +1.8, +3.4 | 86.3% | 91.0% |
+
+   Each A-and-B gap is about three standard errors and positive in every season: **the engine's number is cautious
+   for these Unders moved up, by 4 to 5 points at one or two tackles.** A alone: 87% hit at +1 against 79% said
+   (171). Sunday all-A parlays: at +1, 10 of 12 Sundays (2024, 1.7 legs a Sunday; 8.1 expected), 5 of 13 (2025,
+   6.5 legs; 3.6 expected), 3 of 6 (2026; 1.7 expected); at +2, 12 of 12, 6 of 13 and 4 of 6 (9.7, 6.5 and 3.1
+   expected). A Sunday of six or seven A legs misses often even at +2 (2025: 6 of 13). The live weeks (A at +1, 37
+   of 41) agree. The parlay form keeps showing the engine's number as it is and now says how it graded. No rule
+   uses it; whether a Stake parlay pays still depends on Stake's price per leg.
+3. **Assists, 2024 (the third season for open issue 21; weeks 4 to 18 at the close into `data/odds/2024`, 2,170
+   credits).** Replayed: the engine's assists picks (a pick, or a C lean with a cautious edge at or above zero; one
+   bet per player and side at the last pull) **Unders 246-289 (46.0%), -8.3% a bet on 535; Overs 13-20, -12.6% on
+   33.** By the same count 2025: Unders 65-42, +19.0% on 107 (the review of 2026-11-30 counted +20.1% on 169). The
+   cause is the projection's level, not the data: on 2024's 1,794 assists lines the model's mean is 1.90 against
+   2.19 that happened (2025: 2.53 against 2.62), its Over chance 0.43 against the book's fair 0.50, so it backed
+   Unders five times as often. League assists rose from 1.48 to 1.60 a defender-game from 2024 to 2025, and the
+   2024 projection learned on 2023 alone; assists have no level for lined players (combined has one). **Under the
+   evidence rule (a gain in each of three seasons) assists Unders do not qualify for promotion.** Open issue 21
+   updated; the candidate it leaves is a level for lined players on assists, tested on all three seasons.
+4. **Assists at the close, 2026 weeks 7 and 8 (270 credits): fetched.** The daily's scoreboard now has assists for
+   every week from 4.
+5. **2023 (a one-game probe, then weeks 1 to 9 at the close; 1,210 credits): combined tackles only** (DraftKings, Caesars, William Hill;
+   2,387 lines, no solo market, week 1 empty). The book-share flag needs both lines, and the projection has no
+   season before 2023 to replay it, so 2023 can test neither; the rest of the season was not fetched.
+6. **Left:** about 9,150 credits over the 1,500 kept. Candidates, in order: 2024 at 6 h (a third season for item
+   1, about 4,800), 2025 assists at 6 h. The plan says to spend what is left by 12-09; the owner decides.
 
 ### 2026-12-01, night (the parlay tracker takes any alternate line, with the model's chance at it)
 
