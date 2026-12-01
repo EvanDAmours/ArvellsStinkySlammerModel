@@ -503,6 +503,21 @@ record where they concern picks.
 - **A wider spread for thin histories** (2026-11-09; round 11): best-fit spread around the final projection by prior games 1.28 (2 games), 1.27 (3-4), 1.26 (5-7), 1.25 (8+): nothing to allow for.
 
 ### Pricing, calibration and pick rules
+- **Twelve filters on the A and B picks for a higher hit rate** (2026-12-01, owner: "How can we improve hit rate on A
+  and B"; 753 A and B picks of the three replays, 2024 with its assists lines, and the 53 live ones of weeks 10 to
+  12; each split fixed before looking). Only two raised the hit rate in all four periods. **Expected snaps under 95%:**
+  68.1 / 68.8 / 71.7 / 71.1% kept against 65.0 / 68.0 / 68.4 / 66.0% for all, but the picks it drops still paid in
+  every replayed season (+8%, +25%, +12% a bet; only live -32% on 8), so units at the stakes fall in all three
+  (2024 +31.1 to +27.1, 2025 +63.4 to +34.8, 2026 weeks 4-9 +17.6 to +14.3); at 93% and 97% the same. Hit rate is
+  bought with money: not a rule. The 97%-plus band is the weakest in every period (50 / 66 / 62 / 60%), as open issue
+  24(b) said, but dropping it alone loses units in 2025 and 2026. On legs a tackle up (the owner's parlays) the split
+  does nothing in the replays (82.7 / 80.7 / 83.3% against 80.2 / 83.0 / 81.6%). **Under the line in two of his
+  last three games:** +2 to +6 points, too small to matter. Failed in one period or more: opponent volume under 50,
+  the line a tackle above the model's mean (3 of 4; 9 and 6 picks in 2026), the book's solo share at 62%+, the
+  book's share 8 points above his own, linebackers, safeties and corners, lines of 3.5 or lower, the model's own
+  chance 70%+, prices of -140 or longer, a cautious edge of 3%+, a lock score of 70+. With twelve splits about one
+  passes all four by chance. The hit-rate lever that holds is the line itself: the same A and B Unders a tackle up
+  hit 82% (changelog 2026-12-01, alternate lines).
 - **The flag at over 60% in place of 58%** (2026-11-10, owner's question; three seasons of closing lines, one unit on every solo Under, no model): strictly over 60%, 1,554-1,043 (59.8%, +7.9% a bet); at 58% or more, 1,939-1,272 (60.4%, +9.8%). What the stricter cut drops is almost entirely the lines at exactly 60% (a solo line of 4.5 against a combined line of 7.5: 585 of 614), and those were the best of the lot: 385-229 (62.7%, +18.1%), and 125-56 where the engine also picked the Under. "60% and up" is the flag as it stands, to within 29 lines. Left at 58%.
 - **Combined weight 0.5 in place of 0.35, by replay** (2026-11-10, noon; 21 weeks): 289 more picks (14 a week), nearly all combined Unders, 158-131 between them: +4.0 units on 71 more staked (+5.6% against +23.4% for the rest), and 36-46 on the 2026 weeks. More to bet for less a unit. The scoreboard's small gain (+0.0018, t +2.3) does not turn into picks worth taking.
 - **A wider A** (2026-11-10, noon): every flagged solo Under with a clear checklist as an A: 229-97 (70%) on 15 a week, against 106-35 (75%) on 7 with the sleeper margin as well. The sleeper margin separates within the flag (73% against 65%), so it stays in the A.
