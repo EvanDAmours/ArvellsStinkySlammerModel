@@ -914,7 +914,40 @@ Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem sta
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
 
-### Week 12, opened Friday 2026-11-27 with Wednesday's and Thursday's slates, Friday to Sunday added Monday 2026-11-30 (standing post-mortem; measures only, nothing changed)
+### Week 12, opened Friday 2026-11-27 with Wednesday's and Thursday's slates, Friday to Sunday added Monday 2026-11-30, Monday night added that night (standing post-mortem and the owner's session; measures only, nothing changed)
+
+**Monday night's slate (written Monday 2026-11-30, 10:45 pm MST, the owner's session, from ESPN's box score and a
+scratch daily that grades it live; the standing post-mortem checks it on the official box score Tuesday). Panthers
+38, Buccaneers 20. 0-3: -3.00 units at 1 a bet, -2.25 on 2.25 staked. Week 12 closes 12-9, +0.18 at 1 a bet,
++0.20 on 15.25 staked (A 6-4, -0.28 on 10; B 6-4, +0.73 on 5; C 0-1, -0.25).** The three picks, all on Carolina's
+defence: Tre'von Moehrig solo U3.5 (A, -173) had 5; Devin Lloyd solo U4.5 (A, -142) had 5; Tyrel Dodson combined
+U8.5 (C, -140, a week-12 pick, so not in H2's count, which starts in week 13) had 9.
+1. **Volume was not the cause.** Tampa gave Carolina 54 tackle opportunities (31 completions, 17 carries, 6 sacks)
+   against the 51 the model expected: 6% more. Carolina's tackles went to the three players backed: Dodson 9 (7
+   solo), Lloyd 6 (5), Moehrig 6 (5), Will Lee III 8 (5). Tampa threw 46 times trailing, and completions are what a
+   safety tackles on.
+2. **The misses.** Lloyd and Dodson were within one tackle of their lines; Moehrig was two over (5 against a
+   projection of 2.7). Bobby Okereke (CAR LB, 6.9 tackles a game projected) was ruled Out by the morning run: the
+   model read Dodson as a new role (2.1 times his snaps) but gave Lloyd no lift, by design: the vacancy rule
+   over-projects its rows at every weight and was rejected (rejected register, 2026-10-30 and 2026-11-09, 213 rows).
+   One game is not new evidence against that. Moehrig's line moved from 3.5 to 2.5 at DraftKings before kickoff
+   (Under 2.5 +137 a lean, also lost); the A at 3.5 stood as logged.
+3. **Since the engine (weeks 10 to 12): 103-86 (54.5%), +10.3 at 1 a bet, +5.7 on 71.3 staked. A 14-9 (61%), B
+   21-9 (70%), C 68-68.** The grade order holds only between B and C: A trails B, and the ranges overlap widely (A
+   40% to 79%, B 51% to 84%). H1 A is at 23 of 30: it stays at 30 only at 60% or better *and* ahead of B and C, so
+   the next seven A picks decide it (at 14-9 A needs 4 of 7 for 60%, and to pass B on top). H1 B 30 of 40.
+4. **Leans and sleepers.** Week 12 C leans 36-40 (one void, Will Anderson Jr., open issue 29 fixed); Monday's 2-5
+   (assists Unders 2-1: Trotter U4.5 and Dodson U3.5 won, Wheatley U2.5 lost). Sleepers 8-7 for the week; Lloyd
+   and Will Lee III lost Monday.
+5. **E6 Overs (40 of 40, 18-22, "read it now")** stays as written on 2026-11-26: since 2026-11-24 every Over that
+   could be a pick is a C and so a lean, which is E6's candidate in effect. Nothing to apply.
+6. **Alternate lines (the owner's Stake parlays, changelog 2026-12-01).** Monday's two A picks a tackle up:
+   Moehrig U4.5 lost (5), Lloyd U5.5 won (5), so the +1 parlay (-127 at Stake) lost; two up (U5.5, U6.5) both won.
+   The model gave the +1 legs 82% and 77%. The running tally of A picks with tackles added, weeks 8 to 12: **+1,
+   37 of 41 legs (90%, the model about 80%), four of five Sundays; +2, 40 of 41 (98%, the model about 90%)**.
+   Still a small sample and never graded on real alternate prices.
+7. **Nothing changed.** The scoreboard since week 10 (1,156 lines, +0.0002, give or take 0.0010) does not count
+   Monday's closing lines until the official box score lands.
 
 **Friday's and Sunday's slates (written Monday 2026-11-30, 8:45 am MST). Sunday 6-0, +5.32 units at 1 a bet, +3.35
 on 4.0 staked; Friday's one game had no pick. Week 12 through Sunday 12-6, +3.18 at 1 a bet, +2.45 on 13.0 staked.
