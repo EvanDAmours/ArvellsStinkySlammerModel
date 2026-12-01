@@ -1,0 +1,131 @@
+event_id,commence_time,home_team,away_team,book,book_key,market,player,line,over_odds,under_odds,book_update,over_link,under_link,over_sid,under_sid,market_link,book_link,event_sid,pulled_at
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Payton Wilson,3.5,-114,-114,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Pete Werner,3.5,115,-149,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Patrick Queen,2.5,-173,133,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Kaden Elliss,2.5,-120,-108,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Jaquan Brisker,2.5,-104,-124,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Justin Reid,2.5,136,-177,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Jonas Sanker,2.5,144,-188,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Jalen Ramsey,2.5,147,-192,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Julian Blackmon,2.5,149,-195,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Cameron Heyward,1.5,-173,133,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Carl Granderson,1.5,-129,100,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Kool-Aid McKinstry,1.5,152,-199,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+2e710ea5a306b614f0f966e3d78732f8,2026-10-25T13:30:00Z,New Orleans Saints,Pittsburgh Steelers,DraftKings,draftkings,player_assists,Jamel Dean,1.5,164,-215,2026-10-25T12:23:44Z,,,,,,,,20261025T122536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Roquan Smith,4.5,-142,109,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Barrett Carter,4.5,119,-155,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Demetrius Knight Jr.,3.5,-162,124,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Trenton Simpson,2.5,-136,105,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Kyle Hamilton,2.5,117,-151,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Jordan Battle,2.5,138,-179,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Malaki Starks,1.5,-190,146,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Jonathan Allen,1.5,-141,109,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Bryan Cook,1.5,-137,105,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Marlon Humphrey,1.5,106,-137,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Dax Hill,1.5,135,-175,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Kyle Dugger,1.5,146,-191,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Justin Madubuike,1.5,153,-200,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+550ec5290f935d311995affbcb0b5c79,2026-10-25T17:00:00Z,Baltimore Ravens,Cincinnati Bengals,DraftKings,draftkings,player_assists,Nate Wiggins,0.5,-177,136,2026-10-25T15:55:04Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Azeez Al-Shaair,4.5,-137,105,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Arvell Reese,3.5,-142,110,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Tommy Togiai,3.5,110,-143,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Henry To'oTo'o,2.5,-151,117,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Tyler Nubin,2.5,140,-183,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Deonte Banks,1.5,-133,102,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,DJ Reader,1.5,-128,-101,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Kamari Lassiter,1.5,-122,-106,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Will Anderson Jr.,1.5,-116,-112,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Abdul Carter,1.5,114,-148,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Andru Phillips,1.5,118,-153,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+2bba7fde6f97d0e54403d53676e4ab63,2026-10-25T17:00:00Z,Houston Texans,New York Giants,DraftKings,draftkings,player_assists,Paulson Adebo,1.5,154,-202,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Blake Cashman,4.5,119,-155,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Akeem Davis-Gaither,3.5,120,-156,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Eric Wilson,2.5,-103,-126,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Josh Metellus,1.5,-157,121,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,DeForest Buckner,1.5,-143,110,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Andrew Van Ginkel,1.5,112,-145,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Byron Murphy Jr.,0.5,-198,152,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Isaiah Rodgers,0.5,-186,143,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Charvarius Ward,0.5,-165,127,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+f3992ad4496724baf7dcd1ef58245d6b,2026-10-25T17:00:00Z,Minnesota Vikings,Indianapolis Colts,DraftKings,draftkings,player_assists,Dallas Turner,0.5,-121,-107,2026-10-25T15:55:08Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Jacob Rodriguez,3.5,-151,116,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Jordyn Brooks,3.5,-143,111,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Jamien Sherwood,3.5,101,-131,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Demario Davis,3.5,110,-143,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Dante Trader Jr.,2.5,124,-161,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Minkah Fitzpatrick,1.5,-148,114,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,David Bailey,1.5,-129,100,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Josh Uche,1.5,125,-162,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Jason Marshall Jr.,1.5,141,-184,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Azareye'h Thomas,1.5,168,-221,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+be5dd120ca08b43d647b6caa8953500a,2026-10-25T17:00:00Z,New York Jets,Miami Dolphins,DraftKings,draftkings,player_assists,Brandon Stephens,0.5,-173,133,2026-10-25T15:55:07Z,,,,,,,,20261025T155536Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Jack Campbell,4.5,123,-160,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Evan Williams,2.5,-140,108,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Javon Bullard,2.5,101,-130,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Xavier McKinney,1.5,-179,137,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Keisean Nixon,1.5,-137,106,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Brian Branch,1.5,-134,103,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Derrick Barnes,1.5,-120,-108,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Lukas Van Ness,1.5,124,-162,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,Aidan Hutchinson,1.5,140,-182,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+e8e5715eefb6a9ce64765e9ddf49c0cc,2026-10-25T20:25:00Z,Detroit Lions,Green Bay Packers,DraftKings,draftkings,player_assists,D.J. Reed,0.5,-161,124,2026-10-25T19:20:05Z,,,,,,,,20261025T192036Z
+b1be064fb52a198a62109c279e7ab24c,2026-10-25T17:00:00Z,Atlanta Falcons,San Francisco 49ers,DraftKings,draftkings,player_assists,Fred Warner,4.5,128,-166,2026-10-25T15:54:30Z,,,,,,,,20261025T155536Z
+b1be064fb52a198a62109c279e7ab24c,2026-10-25T17:00:00Z,Atlanta Falcons,San Francisco 49ers,DraftKings,draftkings,player_assists,Xavier Watts,2.5,105,-136,2026-10-25T15:54:30Z,,,,,,,,20261025T155536Z
+b1be064fb52a198a62109c279e7ab24c,2026-10-25T17:00:00Z,Atlanta Falcons,San Francisco 49ers,DraftKings,draftkings,player_assists,Jessie Bates III,2.5,134,-174,2026-10-25T15:54:30Z,,,,,,,,20261025T155536Z
+b1be064fb52a198a62109c279e7ab24c,2026-10-25T17:00:00Z,Atlanta Falcons,San Francisco 49ers,DraftKings,draftkings,player_assists,Malik Mustapha,1.5,-132,102,2026-10-25T15:54:30Z,,,,,,,,20261025T155536Z
+b1be064fb52a198a62109c279e7ab24c,2026-10-25T17:00:00Z,Atlanta Falcons,San Francisco 49ers,DraftKings,draftkings,player_assists,Ji'Ayir Brown,1.5,-127,-102,2026-10-25T15:54:30Z,,,,,,,,20261025T155536Z
+b1be064fb52a198a62109c279e7ab24c,2026-10-25T17:00:00Z,Atlanta Falcons,San Francisco 49ers,DraftKings,draftkings,player_assists,Deommodore Lenoir,1.5,145,-189,2026-10-25T15:54:30Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Josiah Trotter,3.5,-156,120,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Devin Lloyd,3.5,106,-138,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Bobby Okereke,3.5,109,-141,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Alex Anzalone,2.5,-131,101,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Tykee Smith,2.5,-103,-126,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Tre'von Moehrig,1.5,-177,136,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Nick Scott,1.5,-157,121,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Ifeatu Melifonwu,1.5,-138,107,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Zakee Wheatley,1.5,100,-130,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Will Lee III,1.5,115,-149,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+2823e986597c449ab94126cd5ed3fae9,2026-10-25T17:00:00Z,Carolina Panthers,Tampa Bay Buccaneers,DraftKings,draftkings,player_assists,Zyon McCollum,0.5,-245,186,2026-10-25T15:54:55Z,,,,,,,,20261025T155536Z
+5dce18baccec5d3ad5fb3a3ce52f7619,2026-10-25T17:00:00Z,Tennessee Titans,Cleveland Browns,DraftKings,draftkings,player_assists,Carson Schwesinger,4.5,-127,-102,2026-10-25T15:55:01Z,,,,,,,,20261025T155536Z
+5dce18baccec5d3ad5fb3a3ce52f7619,2026-10-25T17:00:00Z,Tennessee Titans,Cleveland Browns,DraftKings,draftkings,player_assists,Anthony Hill Jr.,3.5,-133,103,2026-10-25T15:55:01Z,,,,,,,,20261025T155536Z
+5dce18baccec5d3ad5fb3a3ce52f7619,2026-10-25T17:00:00Z,Tennessee Titans,Cleveland Browns,DraftKings,draftkings,player_assists,Jeffery Simmons,2.5,119,-154,2026-10-25T15:55:01Z,,,,,,,,20261025T155536Z
+5dce18baccec5d3ad5fb3a3ce52f7619,2026-10-25T17:00:00Z,Tennessee Titans,Cleveland Browns,DraftKings,draftkings,player_assists,Amani Hooker,2.5,142,-186,2026-10-25T15:55:01Z,,,,,,,,20261025T155536Z
+5dce18baccec5d3ad5fb3a3ce52f7619,2026-10-25T17:00:00Z,Tennessee Titans,Cleveland Browns,DraftKings,draftkings,player_assists,Ronnie Hickman,2.5,146,-191,2026-10-25T15:55:01Z,,,,,,,,20261025T155536Z
+5dce18baccec5d3ad5fb3a3ce52f7619,2026-10-25T17:00:00Z,Tennessee Titans,Cleveland Browns,DraftKings,draftkings,player_assists,Cody Barton,1.5,-186,143,2026-10-25T15:55:01Z,,,,,,,,20261025T155536Z
+5dce18baccec5d3ad5fb3a3ce52f7619,2026-10-25T17:00:00Z,Tennessee Titans,Cleveland Browns,DraftKings,draftkings,player_assists,Mason Graham,1.5,113,-147,2026-10-25T15:55:01Z,,,,,,,,20261025T155536Z
+436119bb3ccdaa6ed7808aa3ebd82b76,2026-10-25T20:05:00Z,Arizona Cardinals,Denver Broncos,DraftKings,draftkings,player_assists,Alex Singleton,4.5,-119,-108,2026-10-25T18:59:56Z,,,,,,,,20261025T190036Z
+436119bb3ccdaa6ed7808aa3ebd82b76,2026-10-25T20:05:00Z,Arizona Cardinals,Denver Broncos,DraftKings,draftkings,player_assists,Mack Wilson Sr.,4.5,-102,-126,2026-10-25T18:59:56Z,,,,,,,,20261025T190036Z
+436119bb3ccdaa6ed7808aa3ebd82b76,2026-10-25T20:05:00Z,Arizona Cardinals,Denver Broncos,DraftKings,draftkings,player_assists,Jack Gibbens,3.5,-143,110,2026-10-25T18:59:56Z,,,,,,,,20261025T190036Z
+436119bb3ccdaa6ed7808aa3ebd82b76,2026-10-25T20:05:00Z,Arizona Cardinals,Denver Broncos,DraftKings,draftkings,player_assists,Budda Baker,2.5,-160,123,2026-10-25T18:59:56Z,,,,,,,,20261025T190036Z
+436119bb3ccdaa6ed7808aa3ebd82b76,2026-10-25T20:05:00Z,Arizona Cardinals,Denver Broncos,DraftKings,draftkings,player_assists,Justin Strnad,2.5,-128,-101,2026-10-25T18:59:56Z,,,,,,,,20261025T190036Z
+436119bb3ccdaa6ed7808aa3ebd82b76,2026-10-25T20:05:00Z,Arizona Cardinals,Denver Broncos,DraftKings,draftkings,player_assists,Brandon Jones,2.5,122,-158,2026-10-25T18:59:56Z,,,,,,,,20261025T190036Z
+436119bb3ccdaa6ed7808aa3ebd82b76,2026-10-25T20:05:00Z,Arizona Cardinals,Denver Broncos,DraftKings,draftkings,player_assists,Zach Allen,1.5,-118,-110,2026-10-25T18:59:56Z,,,,,,,,20261025T190036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Nakobe Dean,4.5,110,-143,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Quay Walker,3.5,-150,116,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Treydan Stukes,2.5,-115,-113,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Byron Young,2.5,-104,-125,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Jeremy Chinn,2.5,108,-141,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Quentin Lake,2.5,108,-140,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Kamren Curl,2.5,113,-146,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Kamren Kinchens,2.5,139,-181,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Taron Johnson,2.5,145,-189,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Jaylen Watson,1.5,-102,-127,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+f7679cf18454e4d88a8f2b990c3f08ac,2026-10-25T20:25:00Z,Las Vegas Raiders,Los Angeles Rams,DraftKings,draftkings,player_assists,Eric Stokes,1.5,133,-173,2026-10-25T19:20:10Z,,,,,,,,20261025T192036Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Nick Bolton,3.5,-122,-106,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Ernest Jones,3.5,-116,-112,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Drue Tranquill,2.5,-141,109,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Chamarri Conner,2.5,128,-167,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Julian Love,1.5,-133,103,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Devon Witherspoon,1.5,-110,-118,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Byron Murphy II,1.5,118,-154,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Nohl Williams,0.5,-247,187,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+176d474ed8b2bbf1eb4d7e9c56b4bf22,2026-10-26T00:20:00Z,Seattle Seahawks,Kansas City Chiefs,DraftKings,draftkings,player_assists,Josh Jobe,0.5,-169,130,2026-10-25T23:14:49Z,,,,,,,,20261025T231536Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,Zack Baun,3.5,-107,-121,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,Caleb Downs,2.5,-106,-123,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,Andrew Mukuba,2.5,125,-163,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,Cooper DeJean,1.5,-183,140,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,Jalen Carter,1.5,-108,-120,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,Kenny Clark,1.5,104,-135,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,DaRon Bland,1.5,119,-155,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,Quinyon Mitchell,0.5,-213,162,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
+4853610e63c246f2027a6a248e642c9a,2026-10-27T00:15:00Z,Philadelphia Eagles,Dallas Cowboys,DraftKings,draftkings,player_assists,Riq Woolen,0.5,-211,161,2026-10-26T23:10:11Z,,,,,,,,20261026T231036Z
