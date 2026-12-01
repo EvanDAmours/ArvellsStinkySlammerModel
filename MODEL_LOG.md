@@ -1787,6 +1787,40 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-01, evening (My board tracks tackle parlays: Stake's alternate lines)
+
+**What.** "Track a parlay" on My board. A parlay is a list of legs (player, market, side, line), a price, a stake
+and a book (Stake by default; added to the book list). The legs come from this week's A picks with 0 to 3
+tackles added ("Add +1 tackle to each", then "Use this week's A picks still to play") or from any line pulled this
+week, and each leg's line can be moved to the book's own. Each leg is followed live like any tackle bet (ESPN's
+box score, the pace for the time left) and graded on the official box score; the parlay loses when one leg loses
+and wins when every leg has won. A leg that is void or pushes drops out, and the card asks for the lower price
+the book paid. The parlay is one bet in the week's list, so the totals, the "By grade" chips (a "parlays"
+chip), the ledger (one row with legs won), the backup codes (a custom-looking row with the legs at index 8, so a
+reader that only knows custom bets still shows it) and the sync carry it. No model, pricing, stake or data change:
+nothing is pulled for a parlay and it costs no credits.
+
+**Why.** The owner bets the A picks as parlays at Stake (ab.stake.ca), whose "Tackles" market is solo tackles
+(its "Last 5" for Zyon McCollum, 7-1-1-4-2, matches his solo tackles in weeks 6 to 9 and 11) and whose solo lines
+can sit a tackle above DraftKings' (McCollum 3.5 at Stake, 2.5 at DraftKings; a 9% margin on that pair). The Odds
+API carries no Stake feed, so these bets were not on the site. Easier site (vision 1). For the record, what the
+A picks would have done as all-A parlays with tackles added (weeks 8 and 9 from the replay under today's rules,
+weeks 10 to 12 live): **+2 tackles**, every Sunday's parlay hits in all five weeks (29 of 29 Sunday legs; 38 of
+39 legs on every day, the miss Joey Porter Jr. on Thanksgiving, 5 against U4.5); the model said about 90% a leg,
+so all five Sundays had about a 4% chance together. **+1 tackle**, four Sundays of five (week 10 missed on Kaden
+Elliss, 6 against U5.5, and Jalen Pitre, 5 against U4.5); 36 of 39 legs against about 80% said. Thirty-nine legs
+cannot tell a model too cautious in its tails from five lucky weeks (by luck alone, 38 of 39 at 90% is about 1 in
+12), and the alternate lines have never been graded: the December exploration's alternate-line sample is the
+test. Whether a Stake parlay pays depends on Stake's price per leg; the site now keeps the owner's own record.
+
+**Checked.** Smoke test. Browser test, both widths (200 checks): a parlay built in the form from this week's
+lines with its legs, price, stake and book; in play, each leg's count and pace, behind while a leg heads past its
+line; final, WON at $7.87 on $10 at -127 and moved to Settled; a stat correction turns it LOST; a backup code
+carries it with its legs, price, stake, book and result; the ledger row shows the result, legs won and money.
+Screenshots of the card and the form at a phone's width.
+
+**Revert.** Remove `parlayForm` from `mineTools`; parlays already tracked stay in the ledger as bets with a result.
+
 ### 2026-11-30, morning (open issue 29 fixed: a lean or sleeper on a player who did not play is void)
 
 **What.** `grade._did_not_play`: a lean or sleeper whose team's game is in the official box scores while the player
@@ -3599,3 +3633,6 @@ Never tested; each with what would justify it. Anything tested and dropped is in
   under five minutes. Run them together only with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`, which
   ran all three seasons in 17 minutes, and log with `python -u` rather than piping through `tail`, which shows nothing
   until the end and hides a stall.
+- **A browser test that reads a card's `innerText` inside a closed `<details>` gets nothing.** Chromium returns an
+  empty string for text it does not render, so a settled parlay in the folded "Settled" group read as missing
+  (2026-12-01). Read `textContent`, or open the fold first; the same goes for a column a phone's width hides.

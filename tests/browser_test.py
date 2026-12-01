@@ -346,6 +346,49 @@ def run_width(browser, name, width):
         const got = JSON.stringify(allWeeks().map((w) => [w.key, w.list.filter((b) => b.custom).map((b) => [b.key, b.desc, b.odds, b.stake, b.settled?.result || null])]));
         renderMine(); return { same: want === got, added: first.added, again: again.added }; })()""")
     check(back["same"] and back["added"] >= 2 and back["again"] == 0, f"a backup code restores the ledger and a second restore adds nothing {at} ({back})")
+    # ---- parlays (owner, 2026-12-01): built in the form from this week's lines, legs followed live, settled from them,
+    # in the totals, the ledger and a backup code
+    pg.click('nav button[data-tab="mine"]')
+    pg.wait_for_timeout(250)
+    team = pg.evaluate("(DATA.week_lines || []).find((l) => l.under_odds != null)?.team")
+    check(bool(team), f"the synthetic week has lines to build a parlay from {at}")
+    pg.evaluate("document.querySelector('details#mine-parlay-add').open = true")
+    f = pg.locator("#mine-parlay-add")
+    f.locator('input[aria-label="Find a leg"]').fill(team)
+    f.locator("button", has_text="+ Under").nth(0).click()
+    f.locator("button", has_text="+ Under").nth(1).click()
+    f.locator('input[aria-label="Parlay odds"]').fill("-127")
+    f.locator('input[aria-label="Parlay stake in dollars"]').fill("10")
+    lone = pg.evaluate("PARLAY_DRAFT.legs.length")
+    f.locator("button", has_text="Track the parlay").click()
+    pg.wait_for_timeout(250)
+    made = pg.evaluate("""(() => { const p = mine().filter((b) => b.parlay); const c = document.querySelector('#mine-body .live.parlay');
+        return { n: p.length, legs: p[0]?.legs.length, odds: p[0]?.odds, stake: p[0]?.stake, book: p[0]?.placed, head: document.querySelector('#mine-parlays')?.textContent || '', card: c ? c.innerText.replace(/\\n/g, ' ') : '', draft: PARLAY_DRAFT.legs.length }; })()""")
+    check(lone == 2 and made["n"] == 1 and made["legs"] == 2 and made["odds"] == -127 and made["stake"] == 10 and made["book"] == "Stake" and "Parlays · 1 open" in made["head"] and "to win $7.87" in made["card"] and made["draft"] == 0,
+          f"a parlay typed in the form is tracked with its two legs, its price, its stake and Stake as its book {at} ({made})")
+    # its legs on a game in the third quarter: one on track, one heading past its line
+    pg.evaluate("""(() => { const g = LIVE.events.find((e) => e.id === 'g1'); g.state = 'in'; Object.assign(LIVE.box.g1.players[normName('Heading Past')], { solo: 3 });
+        const p = mine().find((b) => b.parlay), leg = (player, line) => ({ player, team: 'MIN', opp: 'GB', market: 'player_solo_tackles', side: 'Under', line, base: line - 1, commence_time: g.date, grade: 'A' });
+        p.legs = [leg('On Track', 5.5), leg('Heading Past', 4.5)]; delete p.settled; saveMine(mine()); MINE_VIEW = 'cards'; renderMine(); })()""")
+    card = "(() => { const c = document.querySelector('#mine-body .live.parlay'); return c ? { cls: c.className, text: c.innerText.replace(/\\n/g, ' '), legs: [...c.querySelectorAll('.legs li')].map((li) => li.className) } : null; })()"
+    p1 = pg.evaluate(card)
+    check(bool(p1) and "0 of 2 legs won · 2 to go" in p1["text"] and "behind" in p1["cls"] and p1["legs"] == ["leg good", "leg behind"] and "board 4.5" in p1["text"],
+          f"a parlay in play shows each leg's count and pace, and reads behind while a leg heads past its line {at} ({p1})")
+    pg.evaluate("(() => { LIVE.events.find((e) => e.id === 'g1').state = 'post'; renderMine(); })()")
+    p2 = pg.evaluate("(() => { const p = mine().find((b) => b.parlay), c = document.querySelector('details.mine-settled .live.parlay'); return { r: p.settled?.result, src: p.settled?.source, legs: p.settled?.legs, card: c ? c.textContent : '', chips: document.querySelector('#mine-body .grade-chips')?.innerText || '' }; })()")
+    check(p2["r"] == "Win" and p2["src"] == "live" and p2["legs"] == ["Win", "Win"] and "WON" in p2["card"] and "+$7.87" in p2["card"] and "parlays 1-0" in p2["chips"],
+          f"a parlay whose legs all won settles WON, moves to Settled and pays $7.87 on $10 at -127 {at} ({p2})")
+    pg.evaluate("(() => { LIVE.box.g1.players[normName('Heading Past')].solo = 5; renderMine(); })()")
+    p3 = pg.evaluate("(() => { const p = mine().find((b) => b.parlay), c = document.querySelector('details.mine-settled .live.parlay'); return { r: p.settled?.result, card: c ? c.textContent : '' }; })()")
+    check(p3["r"] == "Loss" and "LOST" in p3["card"] and "Lost on Heading Past" in p3["card"] and "-$10" in p3["card"], f"a stat correction that sinks one leg turns the parlay to LOST {at} ({p3})")
+    rt = pg.evaluate("""(() => { const p = mine().find((b) => b.parlay), q = ledgerFromShort(ledgerShort()).weeks[MINE_KEY()].find((b) => b.parlay);
+        return q && { key: q.key === p.key, legs: q.legs.map((l) => [l.player, l.side, l.line, l.market, l.base]), odds: q.odds, stake: q.stake, r: q.settled?.result, book: q.placed }; })()""")
+    check(bool(rt) and rt["key"] and rt["legs"] == [["On Track", "Under", 5.5, "player_solo_tackles", 4.5], ["Heading Past", "Under", 4.5, "player_solo_tackles", 3.5]] and rt["odds"] == -127 and rt["stake"] == 10 and rt["r"] == "Loss" and rt["book"] == "Stake",
+          f"a backup code carries a parlay with its legs, price, stake, book and result {at} ({rt})")
+    pg.click('nav button[data-tab="ledger"]')
+    pg.wait_for_timeout(250)
+    lrow = pg.evaluate("(() => { const d = document.querySelector('#ledger details.fold[id$=\"wk' + DATA.meta.week + '\"]'); if (!d) return ''; d.open = true; const r = [...d.querySelectorAll('tr')].find((x) => x.textContent.includes('Parlay:')); return r ? [...r.cells].map((c) => c.textContent.trim()).join(' | ') : ''; })()")
+    check("Loss" in lrow and "1/2" in lrow and "-$10" in lrow, f"the ledger lists the parlay with its result, its legs won and its money {at} ({lrow})")
     pg.evaluate("document.querySelectorAll('#ledger details').forEach((d) => { d.open = true; })")
     pg.wait_for_timeout(250)
     probe("#ledger", "the Ledger tab with every week open")
