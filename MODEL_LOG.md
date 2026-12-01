@@ -1787,6 +1787,35 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-01, night (the parlay tracker takes any alternate line, with the model's chance at it)
+
+**What.** "Track a parlay" builds each leg at the book's own line. The search finds any defender the model
+projects this week, with or without a line on the board (lined players first); a leg starts at the board's solo
+line (Stake's "Tackles" is solo), or the model's fair line when the board has none. Each leg's side, line (−
+and + move it a tackle, or type it) and market can be set; it reads "board 3.5 (alternate +1)". Each leg shows
+the model's chance at its line, and the parlay its chance, fair price and edge against the price typed in. A
+tracked leg's line can still be corrected on the card until its game kicks off. The chance each leg and the
+parlay were given is kept on the parlay (and in backup codes) so alternate lines can be graded later.
+
+**How the chance is made.** The page's copy of `model.p_over` (binomial below Poisson spread, negative binomial
+above) and `model.implied_mean`: a leg starts from the engine's own win chance at the board line, read back as a
+mean with the player's spread (`phi_solo`, `phi`, `phi_ast` from the projections), and that mean is moved to the
+leg's line; a player with no line starts from the model's projection ("projection only"). The page's numbers
+match the Python to the fourth decimal on tonight's legs (Moehrig U4.5 solo 0.8249, Lloyd U5.5 0.7687). The legs
+are taken as independent. No pick, grade, stake or rule uses these numbers; alternate lines have never been
+graded (the December exploration's sample is the test), and the form says so.
+
+**Why.** The owner: "The parlay feature needs to be able to track an alternate line." The first version only
+offered lines on the board, with the line in a number box that did not read as editable. Easier site (vision 1).
+
+**Checked.** Smoke test. Browser test, both widths (210 checks): a leg moved a tackle above the board reads as an
+alternate and its Under chance rises; the parlay's chance is set against the price; a defender with no board line
+becomes a leg at the model's line on the projection alone; the tracked parlay keeps the alternate line and the
+chances (the parlay's the product of its legs'); a leg's line corrected on the card moves the parlay's chance.
+Screenshots at a phone's width.
+
+**Revert.** The previous commit's form (board lines only); tracked parlays keep working either way.
+
 ### 2026-12-01, evening (My board tracks tackle parlays: Stake's alternate lines)
 
 **What.** "Track a parlay" on My board. A parlay is a list of legs (player, market, side, line), a price, a stake

@@ -357,15 +357,41 @@ def run_width(browser, name, width):
     f.locator('input[aria-label="Find a leg"]').fill(team)
     f.locator("button", has_text="+ Under").nth(0).click()
     f.locator("button", has_text="+ Under").nth(1).click()
+    # an alternate line: the first leg moved a tackle above the board's, its chance read again; the parlay's chance and edge
+    first = pg.evaluate("PARLAY_DRAFT.legs[0].player")
+    base = pg.evaluate("PARLAY_DRAFT.legs[0].base")
+    p_before = pg.evaluate("legChance(PARLAY_DRAFT.legs[0])?.p")
+    f.locator(f'button[aria-label="One tackle higher for {first}"]').first.click()
+    alt = pg.evaluate("""(() => { const l = PARLAY_DRAFT.legs[0], row = document.querySelector('#mine-parlay-add .leg-draft');
+        return { line: l.line, base: l.base, info: row.querySelector('.leg-info').textContent, box: row.querySelector('.line-in').value, p: legChance(l)?.p, sum: document.querySelector('#mine-parlay-add .parlay-sum')?.textContent || '' }; })()""")
+    check(base is not None and alt["line"] == base + 1 and alt["box"] == str(base + 1).replace(".0", "") and "(alternate +1)" in alt["info"] and "model" in alt["info"] and alt["p"] is not None and p_before is not None and alt["p"] > p_before and "Model:" in alt["sum"] and "fair price" in alt["sum"],
+          f"a leg moved a tackle off the board's line reads as an alternate, and an Under a tackle higher is more likely {at} ({alt}, before {p_before})")
     f.locator('input[aria-label="Parlay odds"]').fill("-127")
     f.locator('input[aria-label="Parlay stake in dollars"]').fill("10")
+    edge = pg.evaluate("document.querySelector('#mine-parlay-add .parlay-sum')?.textContent || ''")
+    check("at -127:" in edge and "a bet" in edge, f"the parlay's model chance is set against the price typed in {at} ({edge[:120]})")
+    # a defender with no line on the board starts from the model's own line
+    nol = pg.evaluate("(() => { const lined = new Set((DATA.week_lines || []).map((l) => l.player)); const p = (DATA.proj || []).find((x) => !lined.has(x.player) && x.fair_line_solo != null && x.proj_solo > 0); return p ? { player: p.player, fair: p.fair_line_solo } : null; })()")
+    check(bool(nol), f"the synthetic week has a projected defender with no line {at}")
+    f.locator('input[aria-label="Find a leg"]').fill(nol["player"])
+    f.locator("button", has_text="+ Under").first.click()
+    third = pg.evaluate("(() => { const l = PARLAY_DRAFT.legs[2], rows = document.querySelectorAll('#mine-parlay-add .leg-draft'); return l && { player: l.player, line: l.line, base: l.base, market: l.market, info: rows[2]?.querySelector('.leg-info').textContent }; })()")
+    check(bool(third) and third["player"] == nol["player"] and third["line"] == nol["fair"] and third["base"] is None and third["market"] == "player_solo_tackles" and "no line on the board" in third["info"] and "projection only" in third["info"],
+          f"a player with no line on the board can be a leg, at the model's line, priced on the projection alone {at} ({third})")
+    f.locator(f'button[aria-label="Remove {nol["player"]}"]').click()
     lone = pg.evaluate("PARLAY_DRAFT.legs.length")
     f.locator("button", has_text="Track the parlay").click()
     pg.wait_for_timeout(250)
     made = pg.evaluate("""(() => { const p = mine().filter((b) => b.parlay); const c = document.querySelector('#mine-body .live.parlay');
-        return { n: p.length, legs: p[0]?.legs.length, odds: p[0]?.odds, stake: p[0]?.stake, book: p[0]?.placed, head: document.querySelector('#mine-parlays')?.textContent || '', card: c ? c.innerText.replace(/\\n/g, ' ') : '', draft: PARLAY_DRAFT.legs.length }; })()""")
-    check(lone == 2 and made["n"] == 1 and made["legs"] == 2 and made["odds"] == -127 and made["stake"] == 10 and made["book"] == "Stake" and "Parlays · 1 open" in made["head"] and "to win $7.87" in made["card"] and made["draft"] == 0,
-          f"a parlay typed in the form is tracked with its two legs, its price, its stake and Stake as its book {at} ({made})")
+        return { n: p.length, legs: p[0]?.legs.length, line0: p[0]?.legs[0].line, lp: p[0]?.legs.map((l) => l.p), pp: p[0]?.p, odds: p[0]?.odds, stake: p[0]?.stake, book: p[0]?.placed, head: document.querySelector('#mine-parlays')?.textContent || '', card: c ? c.innerText.replace(/\\n/g, ' ') : '', draft: PARLAY_DRAFT.legs.length }; })()""")
+    check(lone == 2 and made["n"] == 1 and made["legs"] == 2 and made["line0"] == base + 1 and all(x is not None for x in made["lp"]) and made["pp"] is not None and abs(made["pp"] - made["lp"][0] * made["lp"][1]) < 1e-3
+          and made["odds"] == -127 and made["stake"] == 10 and made["book"] == "Stake" and "Parlays · 1 open" in made["head"] and "to win $7.87" in made["card"] and "model" in made["card"] and made["draft"] == 0,
+          f"a parlay typed in the form is tracked with its alternate line, the model's chances, its price, its stake and Stake as its book {at} ({made})")
+    # a leg's line can still be corrected before its game kicks off
+    fix = pg.evaluate("""(() => { const p = mine().find((b) => b.parlay), want = p.legs[1].line + 1, i = document.querySelector(`#mine-body .live.parlay input[aria-label="Change the line for ${p.legs[1].player}"]`);
+        if (!i) return null; const before = p.p; i.value = String(want); i.dispatchEvent(new Event('change')); const q = mine().find((b) => b.parlay);
+        return { ok: q.legs[1].line === want, desc: q.desc.includes(`U ${String(want).replace('.0', '')}`), moved: q.p !== before }; })()""")
+    check(bool(fix) and fix["ok"] and fix["desc"] and fix["moved"], f"a leg's line is corrected on the card before kickoff, and the parlay's chance with it {at} ({fix})")
     # its legs on a game in the third quarter: one on track, one heading past its line
     pg.evaluate("""(() => { const g = LIVE.events.find((e) => e.id === 'g1'); g.state = 'in'; Object.assign(LIVE.box.g1.players[normName('Heading Past')], { solo: 3 });
         const p = mine().find((b) => b.parlay), leg = (player, line) => ({ player, team: 'MIN', opp: 'GB', market: 'player_solo_tackles', side: 'Under', line, base: line - 1, commence_time: g.date, grade: 'A' });
