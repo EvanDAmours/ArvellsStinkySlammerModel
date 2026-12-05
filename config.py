@@ -31,7 +31,10 @@ A_GRADE_MARKETS = LOCK_MARKETS
 # 2026-11-24 (owner's go-ahead; R1 met): the combined-Over sleepers come off (`comb_over_off`): their first 40 went 21-19, under the
 # 55% bar. The solo-Under sleepers stay (15-12, running).
 SLEEPER = dict(comb_over=(0.5, 1.0), comb_over_off=True, solo_under=-0.5, solo_hist=-1.0, min_ev=None, a_model=0.70, a_opps=50.0, b_model_over=0.57,
-               review_after=40, review_hit=0.55, review_a_after=20, review_a_hit=0.70)
+               review_after=40, review_hit=0.55, review_a_after=20, review_a_hit=0.70,
+               # 2026-12-05 (owner's go-ahead, decision R1 amended): a solo-Under sleeper graded C (role not settled) is not listed. They went
+               # 4-3 (-6% a bet) in 2024, 5-8 (-35%) in 2026 weeks 4-9 and 1-3 live; only 2025 paid (68-34). False restores them.
+               c_under_off=True)
 
 
 def market_kind(market):

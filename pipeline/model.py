@@ -1578,6 +1578,11 @@ def price_lines(lines, P, segments=None, blend=None):
         # the grade, once the sleeper is known: an A is a pick the sleeper rule also names on the same side
         hole_under = bool(hole and side == "Under")
         grade = engine_grade(edge_low, p_model_side, bool(block), r.market, sleeper_match=(sleeper == side), hole=hole_under) if tier == "pick" else None
+        # since 2026-12-05 (owner's go-ahead) a solo-Under sleeper graded C (his role not settled) is off the sleepers' list
+        # (config.SLEEPER["c_under_off"]): 4-3 in 2024, 5-8 in 2026 weeks 4-9, 1-3 live. Dropped after the pick's grade is set,
+        # so no A or B moves (no A has ever leaned on a C sleeper: the checklist that blocks an A covers the same unsettled roles)
+        if sleeper == "Under" and s_grade == "C" and sl.get("c_under_off"):
+            sleeper, s_grade, s_p, s_note, s_med, s_ev = "", None, None, None, None, None
         # since 2026-11-24 a C pick is a lean (config.ENGINE["c_as_lean"]): shown with its numbers, logged in the line log, never staked
         # except the C picks named by config.ENGINE["c_stake"] since 2026-11-30: combined Unders at -140 or longer stay staked C picks
         cs_ = e_.get("c_stake") or {}

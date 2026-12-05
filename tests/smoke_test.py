@@ -272,6 +272,8 @@ check(all(b.get("sleeper_grade") in ("A", "B", "C") and 0 < (b.get("sleeper_p") 
       and all(b.get("sleeper_grade") == "C" or ("steady role" in str(b.get("sleeper_note"))) for b in _sl)
       and all((b.get("sleeper_grade") != "A") or b["sleeper_p"] >= C.SLEEPER["a_model"] - 1e-9 or (b.get("exp_opps") or 99) < C.SLEEPER["a_opps"] for b in _sl),
       f"every sleeper carries a grade, the model's own chance and a summary; combined Overs never an A; an A has a 70%+ chance or a low-volume game ({dict(pd.Series([b.get('sleeper_grade') for b in _sl]).value_counts()) if _sl else {}})")
+check(not C.SLEEPER.get("c_under_off") or not any(b["sleeper"] == "Under" and b.get("sleeper_grade") == "C" for b in _sl),
+      "since 2026-12-05 a solo-Under sleeper whose role is not settled (grade C) is off the sleepers' list")
 _slc = pd.read_csv(tmp / "data/sleepers.csv") if (tmp / "data/sleepers.csv").exists() else pd.DataFrame()
 check((len(_slc) > 0) == (len(_sl) > 0) and (len(_slc) == 0 or _slc.duplicated(["season", "week", "player", "market", "side"]).sum() == 0), f"sleepers logged once per player, market and side ({len(_slc)} rows)")
 if len(_slc):

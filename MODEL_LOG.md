@@ -359,6 +359,14 @@ in-sample. The full write-up is Research round 11.
   off if it hits under 55% over its next 40; the A rule is reviewed if A sleepers hit under 70% over their next 20.
   **Applied 2026-11-24 (owner's go-ahead):** the combined-Over sleepers came off (`config.SLEEPER["comb_over_off"]`),
   21-19 over their first 40. The solo-Under sleepers stay (15-12, running; 21-15 at 36 of 40 on 2026-11-27). **Met 2026-11-27: the A sleepers 13-7 (65%) over their first 20, under 70%: the A rule is due for review** (owner's decision; week 12 post-mortem, point 5). **Read 2026-11-30: the solo-Under sleepers 23-17 (57.5%) at their 40th, over 55%: they pass and stay** (week 12 post-mortem, Sunday, point 5).
+  **Amended 2026-12-05 (owner's go-ahead): a solo-Under sleeper graded C (role not settled) is no longer listed**
+  (`config.SLEEPER["c_under_off"]`): 4-3 (-6% a bet) in 2024, 5-8 (-35%) in 2026 weeks 4-9, 1-3 (-57%) live; only
+  2025 paid (68-34, +17%). 2024 out of sample and the live weeks agree, the evidence rule's second road. No A or B
+  pick moves (no A has ever leaned on a C sleeper; the drop comes after the grade). **The A-sleeper review (due since
+  2026-11-27) read the same day: no change.** Neither road to an A (70%+ model chance, or under 50 expected
+  opportunities) beats the other in every period, and A sleepers paid in all four (+16%, +18%, +23%, +3% a bet), as
+  did B (+22%, +22%, +39%; -17% on 12 live). Revert: `c_under_off=False`. Read again at the season's end on the
+  line log (the C sleepers can be rebuilt from it): restored if they paid in the live weeks by then.
 - **R2. One bet per player, market and side; late and phantom picks void; a bet settles once.**
 - **R3. The odds-credit budget:** the richest schedule the credits can pay for; the pull an hour before kickoff is
   the last thing to go. The Sunday 10 am look duplicates that pull since the clocks changed (the early games kick
@@ -1996,6 +2004,39 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 ## Changelog
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
+
+### 2026-12-05, afternoon (the owner's go-ahead for this week: C-grade solo-Under sleepers come off the list; A and B unchanged)
+
+**Why now.** The owner: "I would prefer to remove the rule freeze that is set for December 8 ... I am giving you
+permission to go ahead and make the changes that you think are reasonable for our sleeper and A & B pics for this
+week." The freeze itself was already lifted on 2026-11-30 (R4); what the date still held was each rule's own read.
+The evidence rule stays the bar: one change, a gain in each of the three replayed seasons or the live weeks agreeing
+with 2024.
+
+**What was tested (the same day; 753 replayed A and B picks with 2024's assists lines, 53 live; the sleepers'
+lists of the three replays and weeks 10 to 12).**
+- *A and B:* the twelve filters of 2026-12-01 (rejected register) and four new definitions of A: A only with an
+  A-grade sleeper, with an A- or B-grade sleeper (identical to today: no A has a C sleeper), with expected snaps
+  under 97%, with a 70%+ model chance. None beats today's A in every period (today's A beats B in 2025 and 2026
+  weeks 4-9, ties in 2024, trails live); each loses units in two replayed seasons or more. **No change to A or B.**
+- *Sleepers by grade (solo Unders):* A 67/69/76/61% (+16, +18, +23, +3% a bet), B 70/67/84/50% (+22, +22, +39,
+  -17%), **C 57/67/38/25% (-6, +17, -35, -57%)**. **Change: C off the list** (decision R1, amended).
+- *The A-sleeper review* (due since 2026-11-27): no change (R1).
+
+**What.** `config.SLEEPER["c_under_off"] = True`; `model.price_lines` drops a solo-Under sleeper graded C after the
+pick's grade is set, so no pick or grade moves. The site's sleeper legend says so. Smoke test gains a check.
+
+**Checked.** Smoke test (a new check: no C-grade solo-Under sleeper on the board while the switch is on); browser
+test, both widths; the real daily in a scratch copy (Saturday's thin board, 48 lines, no pick or sleeper yet). The
+replays rewritten under the change (`data/replay_seasons.json`, `data/retro_five.json`). The sleepers' own list, one
+unit each: 2024 47-25 (+10.3u), 2025 116-54 (+32.4u), 2026 weeks 4-9 53-16 (+17.4u); the C sleepers it drops went
+4-3 (-0.4u), 68-34 (+17.3u) and 4-8 (-5.5u). **No pick moved:** 2026 weeks 4-9 replayed the same afternoon with the
+switch off gives the same 132 picks, grades and results; the only difference is 12 C sleepers. (Against the replays
+of 2026-11-30 and 12-01 the A and B counts differ by a few, 102 to 106 A in 2025: drift in the feeds since, not this
+change.) Within the same runs, the list's hit rate with the C sleepers and without: 67.9% to 69.0% in 2024 (+13.8 to
++14.2 units), 67.8% to 68.5% in 2025 (+50.0 to +32.6 units: 2025's C sleepers paid), 70.4% to 76.8% in 2026 weeks
+4-9 (+11.9 to +17.4 units). The hit rate rises in all three; units rise in 2024 and 2026 and fall in 2025.
+**Revert.** `c_under_off=False`.
 
 ### 2026-12-01, morning to afternoon (the December exploration: when to bet, assists 2024, 2023, alternate lines)
 
