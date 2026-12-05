@@ -511,6 +511,14 @@ record where they concern picks.
 - **A wider spread for thin histories** (2026-11-09; round 11): best-fit spread around the final projection by prior games 1.28 (2 games), 1.27 (3-4), 1.26 (5-7), 1.25 (8+): nothing to allow for.
 
 ### Pricing, calibration and pick rules
+- **Sleepers and A/B picks as one staked list** (2026-12-05, owner: "amalgamate sleepers and A&B graded pics"; the
+  replays rewritten that afternoon and weeks 10 to 12). The sleepers that are not already A or B picks (grade A or B,
+  solo Unders), at one unit: 31-17 (+12% a bet) in 2024, 36-26 (-0.1%) in 2025, 27-8 (+23%) in 2026 weeks 4-9,
+  8-8 (-15.5%) live. Added to A and B at half a unit, the list wins more bets but its hit rate falls in 2025 (68.1% to
+  66.7%) and live (66.0% to 62.3%), and units fall in both (+63.8 to +63.7; +5.7 to +4.5). Split by the book's solo
+  share: flagged lines -1% (2025) and -17% (live), unflagged +3% and -15%; neither holds in every period. Not
+  merged: the A grade already takes the sleepers worth staking (a sleeper on a flagged line the engine also prices as
+  a pick); the rest stay on the sleepers' list, unstaked.
 - **Twelve filters on the A and B picks for a higher hit rate** (2026-12-01, owner: "How can we improve hit rate on A
   and B"; 753 A and B picks of the three replays, 2024 with its assists lines, and the 53 live ones of weeks 10 to
   12; each split fixed before looking). Only two raised the hit rate in all four periods. **Expected snaps under 95%:**
