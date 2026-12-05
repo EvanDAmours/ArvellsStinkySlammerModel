@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-04 10:16 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-05 10:16 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 16-5 (76%), +6.91 units, 0 pending.**
 
@@ -107,12 +107,12 @@ The chance each gives the Over on every line the model had a number for, picked 
 | wk 10 | 380 | 0.6821 | 0.6964 | 0.6838 | -0.0018 |
 | wk 11 | 338 | 0.6823 | 0.6849 | 0.6802 | +0.0021 |
 | wk 12 | 470 | 0.6820 | 0.6927 | 0.6832 | -0.0012 |
-| wk 13 | 29 | 0.6625 | 0.6830 | 0.6686 | -0.0061 |
-| All weeks | 4028 | 0.6837 | 0.6834 | 0.6788 | +0.0049 (give or take 0.0020; t +2.4) |
-| **Since week 10 (out of sample)** | 1217 | 0.6817 | 0.6914 | 0.6822 | **-0.0006 (give or take 0.0010; t -0.6)** |
+| wk 13 | 32 | 0.6575 | 0.6756 | 0.6630 | -0.0055 |
+| All weeks | 4031 | 0.6836 | 0.6833 | 0.6788 | +0.0049 (give or take 0.0020; t +2.4) |
+| **Since week 10 (out of sample)** | 1220 | 0.6815 | 0.6912 | 0.6821 | **-0.0006 (give or take 0.0010; t -0.6)** |
 
-By market, all weeks: assists +0.0063 (give or take 0.0014) on 1383 lines; combined +0.0017 (give or take 0.0016) on 1312 lines; solo +0.0065 (give or take 0.0044) on 1333 lines.
-By market, since week 10: assists +0.0030 (give or take 0.0014) on 418 lines; combined +0.0005 (give or take 0.0016) on 396 lines; solo -0.0054 (give or take 0.0009) on 403 lines.
+By market, all weeks: assists +0.0063 (give or take 0.0014) on 1384 lines; combined +0.0017 (give or take 0.0016) on 1313 lines; solo +0.0065 (give or take 0.0044) on 1334 lines.
+By market, since week 10: assists +0.0031 (give or take 0.0014) on 419 lines; combined +0.0005 (give or take 0.0016) on 397 lines; solo -0.0055 (give or take 0.0008) on 404 lines.
 
 The engine's side on every line at the best closing price, by tier (all weeks):
 
@@ -121,9 +121,9 @@ The engine's side on every line at the best closing price, by tier (all weeks):
 | Picks, B or better | 403 | 239-164 | 59% | 53% to 65% | 59% | +16.5% |
 | Picks, C | 350 | 198-152 | 57% | 50% to 63% | 57% | +7.6% |
 | Leans (not staked) | 630 | 342-288 | 54% | 49% to 60% | 54% | +3.5% |
-| No pick | 2645 | 1388-1257 | 52% | 48% to 57% | 52% | -2.5% |
+| No pick | 2648 | 1389-1259 | 52% | 48% to 57% | 52% | -2.5% |
 
-Calibration of the engine's chance (its side on every line, all weeks): said 42%, hit 41% (452); said 48%, hit 46% (889); said 53%, hit 54% (973); said 58%, hit 58% (896); said 62%, hit 64% (565); said 68%, hit 66% (253).
+Calibration of the engine's chance (its side on every line, all weeks): said 42%, hit 41% (453); said 48%, hit 46% (889); said 53%, hit 54% (974); said 58%, hit 58% (897); said 62%, hit 64% (565); said 68%, hit 66% (253).
 
 ### Candidates in the shadow
 
@@ -131,9 +131,9 @@ Scored on the same lines and never used for a pick. Their numbers were fixed on 
 
 | Candidate | Log-loss | Against the engine, all weeks (in-sample included) | Since the engine, out of sample |
 | --- | --- | --- | --- |
-| The flat weight of 0.5 in both markets (the rule until 2026-11-09) | 0.6790 | -0.0002 (give or take 0.0003; t -0.7) | +0.0005 (give or take 0.0001; t +3.6) on 1217 lines, 4 week(s) |
-| The combined gap centred on the week's own mean | 0.6793 | -0.0004 (give or take 0.0003; t -1.5) | -0.0004 (give or take 0.0004; t -1.0) on 1217 lines, 4 week(s) |
-| The level for lined players on solo lines too | 0.6787 | +0.0002 (give or take 0.0002; t +0.8) | -0.0000 (give or take 0.0002; t -0.2) on 1217 lines, 4 week(s) |
+| The flat weight of 0.5 in both markets (the rule until 2026-11-09) | 0.6790 | -0.0002 (give or take 0.0003; t -0.7) | +0.0005 (give or take 0.0001; t +3.7) on 1220 lines, 4 week(s) |
+| The combined gap centred on the week's own mean | 0.6792 | -0.0004 (give or take 0.0003; t -1.5) | -0.0004 (give or take 0.0004; t -1.0) on 1220 lines, 4 week(s) |
+| The level for lined players on solo lines too | 0.6786 | +0.0002 (give or take 0.0002; t +0.8) | -0.0000 (give or take 0.0002; t -0.1) on 1220 lines, 4 week(s) |
 
 ### The whole board, no model
 
@@ -290,9 +290,9 @@ Every closing line of the week: how often the Over won, against the chance the b
 | 2026 wk 12 | assists | 159 | 47% | 50% |
 | 2026 wk 12 | combined | 169 | 47% | 49% |
 | 2026 wk 12 | solo | 159 | 48% | 49% |
-| 2026 wk 13 | assists | 10 | 70% | 49% |
-| 2026 wk 13 | combined | 10 | 50% | 49% |
-| 2026 wk 13 | solo | 10 | 60% | 54% |
+| 2026 wk 13 | assists | 11 | 64% | 49% |
+| 2026 wk 13 | combined | 11 | 45% | 49% |
+| 2026 wk 13 | solo | 11 | 55% | 53% |
 
 ## Since the engine (2026 week 10 on)
 
