@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-06 17:01 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-06 20:06 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 16-5 (76%), +6.91 units, 0 pending.**
 
@@ -351,7 +351,7 @@ Conditions of the decision register on trial:
 
 ## All plays to date (every rule set)
 
-**Record 303-269 (9 pending) (53%, likely range 46% to 60%), +10.45 units at 1 a bet.** No-vig closing-line value -2.70 points (give or take 0.24) on 594 bets.
+**Record 303-269 (9 pending) (53%, likely range 46% to 60%), +10.45 units at 1 a bet.** No-vig closing-line value -2.69 points (give or take 0.24) on 594 bets.
 
 | Grade | Record | Hit | Likely range | Chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
