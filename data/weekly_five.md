@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-06 21:07 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-06 21:22 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 16-5 (76%), +6.91 units, 0 pending.**
 
@@ -77,7 +77,7 @@ All plays by side: our hit rate against the share of every closing line on the b
 | 2026 wk 11 | Over | 15 | 40% | 57% | 45% of 349 lines | -5% | 100% | nothing added |
 | 2026 wk 11 | Under | 55 | 60% | 57% | 56% of 349 lines | +4% | 58% | the market went our way |
 | 2026 wk 12 | Under | 21 | 57% | 62% | 52% of 487 lines | +5% | 60% | the market went our way |
-| 2026 wk 13 | Under | 1 | 0% | 53% | 45% of 33 lines | -45% | 100% | we picked badly (few picks) |
+| 2026 wk 13 | Under | 5 | 20% | 61% | 51% of 33 lines | -31% | 100% | we picked badly (few picks) |
 
 ## Parlays
 
@@ -186,7 +186,7 @@ Every closing line of the week: how often the Over won, against the chance the b
 
 The picks the current rules chose, one bet per player, market and side. The decision register's conditions are read on these alone.
 
-**Record 103-87 (9 pending) (54%, likely range 44% to 64%), +9.32 units at 1 a bet, +5.49 on 71.6 units at the stakes; win chance said 58%.**
+**Record 104-90 (5 pending) (54%, likely range 44% to 63%), +7.06 units at 1 a bet, +4.42 on 73.1 units at the stakes; win chance said 58%.**
 Locks: 6-1 (86%, likely range 48% to 98%).
 
 | Week | Record | Hit | Win chance said | Units at 1 a bet | Staked | Units at the stakes |
@@ -194,58 +194,58 @@ Locks: 6-1 (86%, likely range 48% to 98%).
 | 2026 wk 10 | 52-46 | 53% | 57% | +2.46 | 34.8 | +3.12 |
 | 2026 wk 11 | 39-31 | 56% | 57% | +7.67 | 21.2 | +2.41 |
 | 2026 wk 12 | 12-9 | 57% | 62% | +0.18 | 15.2 | +0.20 |
-| 2026 wk 13 | 0-1 (9 pending) | 0% | 53% | -1.00 | 0.2 | -0.25 |
+| 2026 wk 13 | 1-4 (5 pending) | 20% | 61% | -3.26 | 1.8 | -1.31 |
 
 | Grade | Record | Hit | Likely range | Win chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 14-9 | 61% | 40% to 79% | 65% | +0.92 |
-| B | 21-9 (4 pending) | 70% | 51% to 84% | 60% | +9.60 |
-| C | 68-69 (5 pending) | 50% | 39% to 60% | 56% | -1.21 |
+| B | 21-11 (2 pending) | 66% | 47% to 80% | 60% | +7.60 |
+| C | 69-70 (3 pending) | 50% | 39% to 60% | 56% | -1.47 |
 
 | Side and market | Record | Hit | Likely range | Units at 1 a bet |
 | --- | --- | --- | --- | --- |
 | Over combined | 4-4 | 50% | 21% to 79% | -0.35 |
 | Over solo | 6-9 | 40% | 19% to 66% | -3.18 |
 | Over assists | 9-10 | 47% | 26% to 70% | +0.20 |
-| Under combined | 15-9 (5 pending) | 62% | 42% to 79% | +4.90 |
-| Under solo | 57-43 (4 pending) | 57% | 45% to 69% | +8.10 |
+| Under combined | 16-10 (3 pending) | 62% | 42% to 78% | +4.64 |
+| Under solo | 57-45 (2 pending) | 56% | 44% to 67% | +6.10 |
 | Under assists | 12-12 | 50% | 30% to 70% | -0.35 |
 
 | Position | Record | Hit | Likely range | Units at 1 a bet |
 | --- | --- | --- | --- | --- |
 | DL | 5-8 | 38% | 17% to 65% | -3.55 |
-| LB | 52-46 (5 pending) | 53% | 41% to 65% | +2.67 |
-| S | 24-20 (2 pending) | 55% | 38% to 70% | +3.73 |
+| LB | 53-48 (2 pending) | 52% | 41% to 64% | +1.41 |
+| S | 24-21 (1 pending) | 53% | 38% to 68% | +2.73 |
 | CB | 22-13 (2 pending) | 63% | 45% to 78% | +6.48 |
 
-Calibration of the win chance: 0% to 50%: said 48%, hit 38% of 32 (22% to 56%); 50% to 55%: said 52%, hit 58% of 45 (42% to 72%); 55% to 60%: said 57%, hit 63% of 38 (46% to 78%); 60% to 65%: said 63%, hit 58% of 38 (41% to 73%); 65% to 70%: said 67%, hit 50% of 30 (32% to 68%); 70% to 101%: said 72%, hit 57% of 7 (25% to 84%).
+Calibration of the win chance: 0% to 50%: said 48%, hit 38% of 32 (22% to 56%); 50% to 55%: said 52%, hit 57% of 46 (41% to 71%); 55% to 60%: said 57%, hit 63% of 38 (46% to 78%); 60% to 65%: said 62%, hit 57% of 40 (41% to 73%); 65% to 70%: said 67%, hit 50% of 30 (32% to 68%); 70% to 101%: said 72%, hit 50% of 8 (21% to 79%).
 
-Calibration of the model's own chance (the lock score and the A bar): 0% to 55%: said 52%, hit 37% of 38 (22% to 54%); 55% to 60%: said 58%, hit 56% of 32 (38% to 73%); 60% to 65%: said 63%, hit 65% of 31 (46% to 80%); 65% to 70%: said 67%, hit 56% of 36 (38% to 72%); 70% to 80%: said 75%, hit 58% of 50 (42% to 72%); 80% to 101%: said 83%, hit 67% of 3 (21% to 94%).
+Calibration of the model's own chance (the lock score and the A bar): 0% to 55%: said 52%, hit 37% of 38 (22% to 54%); 55% to 60%: said 58%, hit 56% of 32 (38% to 73%); 60% to 65%: said 63%, hit 65% of 31 (46% to 80%); 65% to 70%: said 67%, hit 54% of 37 (37% to 70%); 70% to 80%: said 75%, hit 57% of 53 (42% to 70%); 80% to 101%: said 83%, hit 67% of 3 (21% to 94%).
 
 Conditions of the decision register on trial:
 
 | Rule | Condition | So far | Record | Hit | Likely range | Model said | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | H1 A picks | A solo Under pick on a line the book set at 58% or more of its own combined line, also a sleeper, the checklist clear. Replayed on 21 weeks of two seasons: 106-35. Read at 30 graded: it stays only if these hit 60% or better and beat the B and C picks. | 23 of 30 picks | 14-9 | 61% | 40% to 79% | 70% | running |
-| H1 B picks | Every other solo Under pick on such a line. Replayed: 210-106. Read at 40: these must beat the C picks, or B and C become one grade. | 30 of 40 picks | 21-9 | 70% | 51% to 84% | 64% | running |
+| H1 B picks | Every other solo Under pick on such a line. Replayed: 210-106. Read at 40: these must beat the C picks, or B and C become one grade. | 32 of 40 picks | 21-11 | 66% | 47% to 80% | 64% | running |
 | H1 C picks | Every other pick. Replayed: 621-428 (59%; 55% on the 2026 weeks). Read at 100: under 52.4%, the break-even at the usual price, C picks are shown as leans and not staked. | 100 of 100 picks | 45-55 | 45% | 32% to 59% | 63% | applied 2026-11-24 |
-| H2 Combined Under C picks | Staked again since 2026-11-30 (week 13) when priced -140 or longer: +15%, +23% and +30% a bet in the three replayed seasons, +8% live in weeks 10 to 12. Read at 40 graded from week 13: under 54.5% (the break-even at -120, their usual price) they go back to leans. | 1 of 40 picks | 0-1 | 0% | 0% to 79% | 63% | running |
+| H2 Combined Under C picks | Staked again since 2026-11-30 (week 13) when priced -140 or longer: +15%, +23% and +30% a bet in the three replayed seasons, +8% live in weeks 10 to 12. Read at 40 graded from week 13: under 54.5% (the break-even at -120, their usual price) they go back to leans. | 3 of 40 picks | 1-2 | 33% | 6% to 80% | 70% | running |
 | E4 The A rules it replaced | Picks that are also a sleeper on the same side with a clear checklist (the A until 2026-11-10), whatever their grade now. | 19 of 30 picks | 13-6 | 68% | 45% to 85% | 69% | running |
 | E6 Over picks | Re-read at 40. The candidate is to show Overs as leans only. | 40 of 40 picks | 18-22 | 45% | 29% to 63% | 60% | read it now |
 | H1 Solo Under picks on an unflagged line | The other half of the hole: 207-165 replayed, 48-54 on the 2026 weeks. Read at 40: under 52.4%, they stop being picks. | 40 of 40 picks | 17-23 | 42% | 26% to 60% | 61% | applied 2026-11-24 |
-| S3 Stakes by grade | A 1 unit, B 0.5, C 0.25. Read after week 13: the units won at these stakes against the same picks at one size. | 190 picks | 103-87 | 54% | 44% to 64% | 64% | running |
+| S3 Stakes by grade | A 1 unit, B 0.5, C 0.25. Read after week 13: the units won at these stakes against the same picks at one size. | 194 picks | 104-90 | 54% | 44% to 63% | 64% | running |
 | E5 Locks | The target is 70% over the season. | 7 picks | 6-1 | 86% | 48% to 98% | 74% | running |
 | E2 The engine's weight (0.65 solo, 0.35 combined) | Moved toward the book if the engine's margin over the book since week 10 is negative by more than twice its give or take, read after week 13; raised only by the same test. | 4 of 4 weeks |  |  |  |  | holds: margin -0.0006, give or take 0.0020 |
 
 ## All plays to date (every rule set)
 
-**Record 303-270 (9 pending) (53%, likely range 46% to 59%), +9.45 units at 1 a bet.** No-vig closing-line value -2.69 points (give or take 0.24) on 595 bets.
+**Record 304-273 (5 pending) (53%, likely range 46% to 59%), +7.19 units at 1 a bet.** No-vig closing-line value -2.69 points (give or take 0.24) on 595 bets.
 
 | Grade | Record | Hit | Likely range | Chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 27-18 | 60% | 44% to 74% | 64% | +1.50 |
-| B | 95-72 (4 pending) | 57% | 47% to 66% | 59% | +11.41 |
-| C | 114-114 (5 pending) | 50% | 42% to 58% | 57% | +2.76 |
+| B | 95-74 (2 pending) | 56% | 47% to 65% | 59% | +9.41 |
+| C | 115-115 (3 pending) | 50% | 42% to 58% | 57% | +2.50 |
 | ungraded | 67-66 | 50% | 35% to 66% |  | -6.22 |
 
 | Side and market | Record | Hit | Likely range | Units at 1 a bet |
@@ -253,6 +253,6 @@ Conditions of the decision register on trial:
 | Over combined | 17-20 | 46% | 30% to 63% | -4.49 |
 | Over solo | 13-20 | 39% | 24% to 57% | -7.19 |
 | Over assists | 9-10 | 47% | 26% to 70% | +0.20 |
-| Under combined | 59-53 (5 pending) | 53% | 42% to 63% | +2.13 |
-| Under solo | 186-150 (4 pending) | 55% | 48% to 63% | +17.62 |
+| Under combined | 60-54 (3 pending) | 53% | 42% to 63% | +1.87 |
+| Under solo | 186-152 (2 pending) | 55% | 48% to 62% | +15.62 |
 | Under assists | 19-17 | 53% | 36% to 69% | +1.18 |
