@@ -514,6 +514,19 @@ record where they concern picks.
 - **A wider spread for thin histories** (2026-11-09; round 11): best-fit spread around the final projection by prior games 1.28 (2 games), 1.27 (3-4), 1.26 (5-7), 1.25 (8+): nothing to allow for.
 
 ### Pricing, calibration and pick rules
+- **Overs, any market, to recover the early edge** (2026-12-07, owner: "I'm fine to bet wherever you think there is
+  an edge ... solo overs or combined overs"). Every closing line of the replays of 2024, 2025, 2026 weeks 4-9 and the
+  live weeks 10-13, one unit at the best two-way price, pushes out; return a bet by period. The edge itself, for
+  reference: solo Unders on a flagged line (58%+), no model, +5.6 / +14.9 / +16.6 / +1.5% (58 / 63 / 66 / 59%;
+  live by week 62, 68, 61 and 37% in week 13, when the unflagged Unders also hit 42%: the board's level, not the
+  flag fading). Every Over idea fails in one period or more: combined Overs on a flagged line -11 / -19 / -7 / -5%;
+  solo Overs at a book share of 50% or less -1 / -7 / -7 / +2%; combined Unders at 50% or less -14 / -2 / +4 / +1%;
+  the engine's solo Overs (cautious edge 0+) -17 / +16 / 0 / -15%, its combined Overs -1 / -2 / -48% (8) / none; the
+  model alone at 60%+ on solo Overs -5 / -4 / -8 / -11%, on combined Overs +3 / +15 / -3 / -5%; every solo, combined
+  and assists Over loses in all four. **The engine's assists Overs** are the exception that is not one: -12.6% (33)
+  in 2024, +27.3% (87), +23.1% (37), +39.1% (17 live). 2024 is the season the assists projection ran 13% low (open
+  issue 21); a level for lined players on assists, tested on all three seasons, is the candidate that could make
+  2024 comparable. Not adopted; they stay leans.
 - **The solo weight toward the book after week 13** (2026-12-07, owner: "let's update the model, this week sucked";
   E2's read). On every closing solo line, book log-loss minus the engine's at solo weights 0.65 / 0.5 / 0.35 / 0.25,
   clustered by week: 2024 +0.0074 / +0.0073 / +0.0063 / +0.0050; 2025 +0.0217 / +0.0190 / +0.0150 / +0.0115; 2026
