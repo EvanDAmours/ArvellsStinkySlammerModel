@@ -728,6 +728,8 @@ def engine_era(Pc):
               applied="2026-11-24" if C.ENGINE.get("c_as_lean") else None),
         watch("H2", "Combined Under C picks", f"Staked again since 2026-11-30 (week 13) when priced {(C.ENGINE.get('c_stake') or {}).get('min_odds', -140)} or longer: +15%, +23% and +30% a bet in the three replayed seasons, +8% live in weeks 10 to 12. Read at 40 graded from week 13: under 54.5% (the break-even at -120, their usual price) they go back to leans.",
               E[(grade == "C") & (kind == "combined") & (side == "Under") & ((num(E, "season") > 2026) | ((num(E, "season") == 2026) & (num(E, "week") >= 13)))], of=40, bar=0.545),
+        watch("H3", "Assists Over C picks", "Staked since 2026-12-07 (week 14), priced with the assists level: +2%, +41% and +22% a bet in the three replayed seasons, +14% in weeks 10 to 13. Read at 40 graded from week 14: under 48% (the break-even at +108, their usual price) they go back to leans.",
+              E[(grade == "C") & (kind == "assists") & (side == "Over") & ((num(E, "season") > 2026) | ((num(E, "season") == 2026) & (num(E, "week") >= 14)))], of=40, bar=0.48),
         watch("E4", "The A rules it replaced", f"Picks that are also a sleeper on the same side with a clear checklist (the A until 2026-11-10), whatever their grade now.", E[old_sleeper_a], of=30),
         watch("E6", "Over picks", "Re-read at 40. The candidate is to show Overs as leans only.", E[side == "Over"], of=40),
         watch("H1", "Solo Under picks on an unflagged line", "The other half of the hole: 207-165 replayed, 48-54 on the 2026 weeks. Read at 40: under 52.4%, they stop being picks.", E[solo_under & ~flagged], of=40, bar=0.524,

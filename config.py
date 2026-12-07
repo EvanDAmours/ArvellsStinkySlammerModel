@@ -216,7 +216,11 @@ ENGINE = dict(beta=0.5, beta_low=0.25,
               # odds) or longer stay staked C picks (GRADE_UNITS C). On one bet per player and line at the best price, they paid
               # +14.6% (2024, out of sample), +23.5% (2025), +29.6% (2026 weeks 4-9) and +7.9% live (weeks 10-12); those priced
               # shorter than -140 lost in three of four. None restores every C to a lean.
-              c_stake=dict(market="player_tackles_assists", side="Under", min_odds=-140))
+              c_stake=dict(market="player_tackles_assists", side="Under", min_odds=-140),
+              # 2026-12-07 (owner's go-ahead, decision H3): the C picks that are assists Overs, priced with the assists level
+              # (LINED_LEVEL), are staked C picks too. On the closing lines with the level as the daily sets it: +2.4% a bet (96;
+              # 2024), +40.8% (69; 2025), +21.8% (53; 2026 weeks 4-9), +13.8% (40; weeks 10-13 live). None restores them to leans.
+              c_stake2=dict(market="player_assists", side="Over"))
 FROZEN_UNTIL = "2026-11-30"          # evidence rule: no bar, weight or cap in ENGINE, STAKE, FACTORS or GBM changes before this date unless a defect
                                      # is found; candidates are tested in the shadow on data/lines_log.csv and reported, not adopted. It was 2026-12-08;
                                      # the owner lifted the freeze on 2026-11-30 after week 12 (decision R4)
@@ -233,7 +237,9 @@ SHADOW = dict(beta_by_kind=dict(combined=0.5, solo=0.5),      # the flat weight 
 # The level for players who get lines: the model's combined number ran 3 to 4% under the box score of lined players in each of
 # weeks 7, 8 and 9. Each week's combined projections are multiplied by actual over projected on the season's earlier lined
 # games, shrunk n / (n + shrink) and clipped. Solo is left alone: there the model ran high two weeks and low the third.
-LINED_LEVEL = dict(kinds=("combined",), shrink=100, clip=(0.9, 1.1))
+# Since 2026-12-07 (owner's go-ahead, decision H3) assists too: the assists number ran 13% under the box score of lined players
+# in 2024 and the level found it (1.10 by week 11); with it the engine's assists Overs paid in all three replayed seasons and live.
+LINED_LEVEL = dict(kinds=("combined", "assists"), shrink=100, clip=(0.9, 1.1))
 
 # --- betting rules ---
 FADE_GAP = 3.0                     # last game this many tackles from his average counts as an outlier (the damping factor and the card's wording)

@@ -309,6 +309,23 @@ in-sample. The full write-up is Research round 11.
   less often than an A or a B and is staked a quarter as much. No parlay comes back with them (S3, parlays). Revert
   ("Rules on trial", read from week 13 on only, since weeks 10 to 12 helped choose it): under 54.5% (the break-even
   at -120, their usual price) over their first 40 graded, they go back to leans (`c_stake=None`).
+- **H3. Assists have a level for lined players, and the engine's assists Overs are staked C picks** (since 2026-12-07,
+  the owner's go-ahead after week 13: "Build and test"; `config.LINED_LEVEL` kinds combined and assists, the same
+  shrink 100 and clip 0.9 to 1.1 as combined, and `config.ENGINE["c_stake2"]`, 0.25 units). Evidence, every closing
+  assists line of the replays of 2024, 2025 and 2026 weeks 4 to 9 and the live weeks 10 to 13, the level for each
+  week from the same season's earlier weeks only (as the daily sets it), one unit at the best two-way price: the
+  engine's assists Overs (cautious edge 0+) **47-49 (+2.4% a bet) in 2024, 47-22 (+40.8%) in 2025, 32-21 (+21.8%) in
+  2026 weeks 4-9, 21-19 (+13.8%) live**, against 13-20 (-12.6%), 54-33 (+27.3%), 22-15 (+23.1%) and 11-6 (+39.1%)
+  without the level. Positive in all four at a clip of 1.2 (+4.4% in 2024) and at shrinks of 50 and 200 (+4.1%,
+  +3.5%): not a tuned setting. The level found 2024's assists running low (1.05 by week 5, the clip of 1.10 from
+  week 11); 2025 0.92 early to 1.04 late; 2026 1.00 to 1.08. On the assists scoreboard the level helps in 2024
+  (-0.0062 to -0.0025) and 2026 weeks 4-9 (+0.0087 to +0.0095) and costs a little in 2025 (+0.0095 to +0.0091) and
+  live (+0.0026 to +0.0022): it is adopted for the Overs it makes, not as a better forecast everywhere. Assists Unders
+  with the level stay leans (-6.3% in 2024). Assists stay out of A, the locks and the parlays (trial market). Revert
+  ("Rules on trial", from week 14 on): under 48% (the break-even at +108, their usual price) over their first 40
+  graded, they go back to leans (`c_stake2=None`); the level stays unless it is found to hurt the assists scoreboard
+  by two give-or-takes. Replays of past seasons run with every level at 1 (`tools/season_test.py`: the line log holds
+  this season only), so their assists Overs read without it; the evidence above is the closing-line test.
 - **E4 (replaced by H1). Grades: B at a cautious edge of 2%+, A with a model chance of 70%+ and a clear checklist.** The closing
   lines: 13-6. Replay of weeks 7 to 9: A 10-6, B 20-21, C 73-58: the order is not there yet (ranges overlap).
   Built only from numbers that cannot improve with the book's agreement (rule 5 above). Provisional.
@@ -768,7 +785,9 @@ and C9. What remains, and what the rebuild itself turned up:
     leans 14-7 (+5.95). **2024 fetched and replayed on 2026-12-01 (the December exploration): assists Unders
     246-289, -8.3% a bet on 535, out of sample.** The projection ran 13% low on 2024's lined players (1.90 against
     2.19). Under the evidence rule this does not qualify; the candidate left is a level for lined players on
-    assists, tested on all three seasons before any promotion is put to the owner.
+    assists, tested on all three seasons before any promotion is put to the owner. **Built and tested 2026-12-07
+    (decision H3): with the level the engine's assists Overs paid in all four periods (+2.4%, +40.8%, +21.8%, +13.8%)
+    and are staked C picks from week 14; assists Unders with the level still lose in 2024 (-6.3%) and stay leans.**
 22. **The engine's weight, on 25 weeks.** Solo 0.65 stands: the book alone is worse by 0.0179 (t -4.3), 0.5 by 0.0020
     (t -2.2), 0.8 no better. Combined 0.35 looks low: 0.5 is better by 0.0018 (t +2.3), the best weight leaving
     one week out is 0.70 (+0.0021, t +1.2), but weeks 7 to 9 of 2026 point the other way (-0.0010 at 0.5). Not
@@ -2143,6 +2162,33 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 ## Changelog
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
+
+### 2026-12-07, evening (decision H3: a level for assists, and the engine's assists Overs are staked C picks)
+
+**Why.** After week 13 (3-7 on Sunday) the owner asked for an edge in any market, Overs included ("I'm fine to bet
+wherever you think there is an edge"), then "Build and test" for the one lead the Over tests left: the engine's
+assists Overs, which paid in 2025, 2026 and live but lost in 2024, the season the assists projection ran 13% low.
+
+**Tested the same evening (rejected register: the solo weight, Overs in every market; P3: role shift).** Role shift's
+full test does not agree with the daily's flag (regulars -0.0011, t -0.6): stays out. The solo weight toward the book
+would satisfy E2 on the solo market alone (live -0.0062, t -6.8) but costs A and B units in every period: kept. No
+Over idea pays in every period except this one.
+
+**What.** `config.LINED_LEVEL["kinds"] = ("combined", "assists")` (the same shrink and clip as combined);
+`run.lined_level_now` returns every level and `run.set_lined_levels` puts them on the projections (`lined_level`,
+`lined_level_ast`); `model.price_lines` prices an assists line with the assists level. `config.ENGINE["c_stake2"]`:
+an assists Over C pick is a staked C (0.25 units). "Rules on trial" gains H3 (from week 14). The site's grade
+legend, stake line and glossary say so. Evidence and revert: decision H3.
+
+**Checked.** Smoke test (a new check: every line priced with its own market's level, solo with none; a staked C is a
+combined Under at -140 or longer or an assists Over; ten conditions on trial). The real daily in a scratch copy: the
+levels for week 13 are combined 1.005 and assists 1.041; Monday night's board has no assists Over pick. Browser test,
+both widths. The replays rewritten (`data/replay_seasons.json`, `data/retro_five.json`): every pick at the stakes 2024
+432-305 (+39.6u), 2025 401-200 (+79.1u), 2026 weeks 4-9 116-66 (+21.2u). Their assists Over C picks, priced without
+the level in the past seasons (every level is 1 there): 15-22 (-3.6u at one unit) in 2024, 38-17 (+20.9u) in 2025,
+31-22 (+10.8u) in 2026; with the level, as the daily now runs, 2024 is the +2.4% above. A and B differ a little from
+the replays of 2026-12-05 (2024 A 16-7 now, 15-10 then): drift in the feeds, as on 2026-12-05; the rule does not
+touch A or B.
 
 ### 2026-12-05, afternoon (the owner's go-ahead for this week: C-grade solo-Under sleepers come off the list; A and B unchanged)
 

@@ -146,7 +146,7 @@ if __name__ == "__main__":
     if not weeks:
         sys.exit(f"no stored lines for {a.season}")
     if a.season != C.SEASON:
-        R.lined_level_now = lambda H, week: 1.0          # the line log holds this season only
+        R.lined_level_now = lambda H, week: {}           # the line log holds this season only: every level 1.0
     loaded = R.load_all()
     picks, lines, sleeps = [], [], []
     scratch = Path(tempfile.mkdtemp()) / "retro.json"

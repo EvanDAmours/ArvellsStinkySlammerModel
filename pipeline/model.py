@@ -1462,7 +1462,8 @@ def price_lines(lines, P, segments=None, blend=None):
             rows.append({**base, "pick": "No projection", "why": "The model has no number for him this week"})
             continue
         # the level for players who get lines (config.LINED_LEVEL), set by the daily from the season's earlier lined games
-        level = float(p.get("lined_level", 1.0)) if kind in C.LINED_LEVEL["kinds"] and pd.notna(p.get("lined_level", np.nan)) else 1.0
+        lv_col = "lined_level_ast" if kind == "assists" else "lined_level"     # assists have their own level since 2026-12-07
+        level = float(p.get(lv_col, 1.0)) if kind in C.LINED_LEVEL["kinds"] and pd.notna(p.get(lv_col, np.nan)) else 1.0
         mu_model, line = float(mu_model) * level, float(r.line)
         fair = float(r.fair_cons) if pd.notna(r.fair_cons) else float("nan")
         ident = dict(team=p.team, opp=p.opp_team, group=p.group, jersey=None if pd.isna(p.get("jersey", np.nan)) else int(p.get("jersey")),
@@ -1585,9 +1586,11 @@ def price_lines(lines, P, segments=None, blend=None):
             sleeper, s_grade, s_p, s_note, s_med, s_ev = "", None, None, None, None, None
         # since 2026-11-24 a C pick is a lean (config.ENGINE["c_as_lean"]): shown with its numbers, logged in the line log, never staked
         # except the C picks named by config.ENGINE["c_stake"] since 2026-11-30: combined Unders at -140 or longer stay staked C picks
+        # and since 2026-12-07 those named by config.ENGINE["c_stake2"]: the assists Overs
         cs_ = e_.get("c_stake") or {}
         side_odds = r.over_odds if side == "Over" else r.under_odds
-        c_staked = bool(cs_) and r.market == cs_.get("market") and side == cs_.get("side") and pd.notna(side_odds) and float(side_odds) >= cs_.get("min_odds", -1e9)
+        c_staked = any(bool(c_) and r.market == c_.get("market") and side == c_.get("side") and pd.notna(side_odds) and float(side_odds) >= (c_.get("min_odds") if c_.get("min_odds") is not None else -1e9)
+                       for c_ in (cs_, e_.get("c_stake2") or {}))
         c_lean = tier == "pick" and grade == "C" and bool(e_.get("c_as_lean")) and not c_staked
         if c_lean:
             tier, pick, grade = "lean", "Pass", None
@@ -1612,7 +1615,8 @@ def price_lines(lines, P, segments=None, blend=None):
         elif c_lean:
             why = (f"Lean, not a pick: {side} {line:g}, {num}. It passes the pricing test but would be a C, and since 2026-11-24 C picks are shown, not staked: "
                    f"they went 46-54 over their first 100 (the break-even is 52.4%); only the solo Unders on a flagged line (A and B) are staked"
-                   + (f", and since 2026-11-30 the combined Unders priced {cs_['min_odds']} or longer (C)" if cs_ else ""))
+                   + (f", and since 2026-11-30 the combined Unders priced {cs_['min_odds']} or longer (C)" if cs_ else "")
+                   + (", and since 2026-12-07 the assists Overs (C)" if e_.get("c_stake2") else ""))
         elif tier == "lean":
             why = f"Lean, not a pick: {side} {line:g}, {num}. The edge is there only if the model's disagreement is worth half its size; a pick must survive a quarter"
         else:

@@ -532,15 +532,24 @@ def official_solo(H):
 
 
 def lined_level_now(H, week):
-    """The combined level for this week's lined players (config.LINED_LEVEL), 1.0 when it cannot be worked out."""
+    """{kind: level} for this week's lined players (config.LINED_LEVEL: combined, and assists since 2026-12-07); {} when it
+    cannot be worked out (every level then 1.0)."""
     try:
         Hg = official_solo(H)
         lv = EV.lined_level(EV.closing_frame(Hg[["season", "week", "team", "name_key", "comb", "solo_t"]], C.SEASON), week)
         print(f"daily: level for lined players this week: {lv}")
-        return float(lv.get("combined", 1.0))
+        return {k: float(v) for k, v in lv.items()}
     except Exception as e:  # noqa: BLE001
         print(f"daily: lined-player level skipped ({type(e).__name__}: {e})")
-        return 1.0
+        return {}
+
+
+def set_lined_levels(P, levels):
+    """The levels on the projections table, one column a kind, as model.price_lines reads them."""
+    levels = levels if isinstance(levels, dict) else {"combined": float(levels)}
+    P["lined_level"] = float(levels.get("combined", 1.0))
+    P["lined_level_ast"] = float(levels.get("assists", 1.0))
+    return P
 
 
 def replay_seasons():
@@ -721,7 +730,7 @@ def cmd_daily(auto=False):
         P = M.finalize_projections(F, phi, scale=scale, gbm=gbm)
         P = attach_game_logs(P, H, C.SEASON, week)
         P, status["fantasypros_rows"] = attach_consensus(P, C.SEASON, week)
-        P["lined_level"] = lined_level_now(H, week)       # the level for players who get lines, from the season's earlier lined games
+        P = set_lined_levels(P, lined_level_now(H, week))       # the levels for players who get lines, from the season's earlier lined games
     else:
         print(f"daily: no game left on the {C.SEASON} schedule (week {week}); the season is over, so the record is graded and nothing is projected")
         P, status["fantasypros_rows"] = pd.DataFrame(), 0

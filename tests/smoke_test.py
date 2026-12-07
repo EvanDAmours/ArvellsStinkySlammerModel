@@ -165,7 +165,9 @@ _E = C.ENGINE
 _guard = lambda b: b["side"] == "Under" and "next man up" in str(b.get("lock_block"))       # his Under is never a pick when he is expected under 60% of the snaps
 _c_lean = lambda b: _E.get("c_as_lean") and b["tier"] == "lean" and "would be a C" in str(b.get("why"))     # a C pick shown as a lean since 2026-11-24
 _CS = _E.get("c_stake") or {}
-_cst = lambda b: bool(_CS) and b["market"] == _CS["market"] and b["side"] == _CS["side"] and pd.notna(b.get("under_odds" if b["side"] == "Under" else "over_odds")) and float(b["under_odds" if b["side"] == "Under" else "over_odds"]) >= _CS["min_odds"]   # a C kept staked since 2026-11-30
+_CS2 = _E.get("c_stake2") or {}
+_cst1 = lambda b: bool(_CS) and b["market"] == _CS["market"] and b["side"] == _CS["side"] and pd.notna(b.get("under_odds" if b["side"] == "Under" else "over_odds")) and float(b["under_odds" if b["side"] == "Under" else "over_odds"]) >= _CS["min_odds"]   # a C kept staked since 2026-11-30
+_cst = lambda b: _cst1(b) or (bool(_CS2) and b["market"] == _CS2["market"] and b["side"] == _CS2["side"])      # and the assists Overs since 2026-12-07
 check(all((b["edge_low"] >= _E["pick_edge_low"] - 1e-9) == (b["tier"] == "pick") or b.get("status") or b["n_prev"] < C.MIN_GAMES_FOR_PICK or _guard(b) or _c_lean(b) for b in priced)
       and all((b["ev"] >= _E["lean_edge"] - 1e-9 and b["edge_low"] < _E["pick_edge_low"]) or _c_lean(b) for b in priced if b["tier"] == "lean")
       and (not _E.get("c_as_lean") or (all((b.get("grade") in ("A", "B") or (b.get("grade") == "C" and _cst(b))) and b.get("stake") for b in priced if b["tier"] == "pick")
@@ -207,7 +209,7 @@ parlays = pd.read_csv(tmp / "data/parlays.csv") if (tmp / "data/parlays.csv").ex
 # a parlay is built from combined-tackle picks; since 2026-11-24 no parlay is built (config.PARLAYS_ON), and since 2026-11-30 the only
 # combined picks are the C Unders at -140 or longer (config.ENGINE["c_stake"])
 _no_comb_picks = not getattr(C, "PARLAYS_ON", True)
-check((len(parlays) == 0 and any(b.get("tier") == "pick" and b.get("grade") == "C" and b.get("stake") for b in priced) and all(b.get("side") == "Under" and b.get("grade") == "C" and _cst(b) for b in priced if b.get("tier") == "pick" and b.get("market") == "player_tackles_assists")) if _no_comb_picks else
+check((len(parlays) == 0 and any(b.get("tier") == "pick" and b.get("grade") == "C" and b.get("stake") for b in priced) and all(b.get("side") == "Under" and b.get("grade") == "C" and _cst1(b) for b in priced if b.get("tier") == "pick" and b.get("market") == "player_tackles_assists")) if _no_comb_picks else
       (len(parlays) >= 2 and parlays.parlay_id.nunique() >= 1 and parlays.groupby("parlay_id").size().between(2, 4).all()),
       f"recommended parlay built from combined picks, and none while parlays are off; the only combined picks are C Unders at -140 or longer ({parlays.parlay_id.nunique() if len(parlays) else 0} parlay, {len(parlays)} legs)")
 check(_no_comb_picks or (len(parlays) and parlays.player.nunique() == len(parlays) and parlays.units.between(0.1, 1.0).all()), "parlay legs are distinct players with a stake between 0.1 and 1 unit")
@@ -480,6 +482,15 @@ _sh = _EV._shadow(_sv, C.ENGINE)
 _pm = np.clip([M.p_over(m, 1.2, 4.5) for m in _sv.proj_model], 0.02, 0.98); _lgt = lambda p: np.log(p / (1 - p)); _sgm = lambda z: 1 / (1 + np.exp(-z))
 _bc, _bs = M.engine_betas("combined")[0], M.engine_betas("solo")[0]
 _ratio_solo = min(C.LINED_LEVEL["clip"][1], 1 + (10.0 - 5.0) / 5.0 * 1 / (1 + C.SHADOW["level_shrink"]))          # week 1's solo line came in at twice its projection
+# since 2026-12-07 assists have their own level (config.LINED_LEVEL), set by the daily beside the combined one; every line is
+# priced with its own market's level, and the day's levels are what the daily set on the projections
+_Pl = pd.read_csv(tmp / "data/cache/projections.csv")
+_lvd = R.set_lined_levels(pd.DataFrame(dict(x=[0])), {"combined": 1.02, "assists": 1.05})
+check({"lined_level", "lined_level_ast"} <= set(_Pl.columns) and float(_lvd.lined_level.iloc[0]) == 1.02 and float(_lvd.lined_level_ast.iloc[0]) == 1.05
+      and float(R.set_lined_levels(pd.DataFrame(dict(x=[0])), {}).lined_level_ast.iloc[0]) == 1.0
+      and all(abs(float(b["level"]) - float(_Pl.lined_level_ast.iloc[0] if C.market_kind(b["market"]) == "assists" else _Pl.lined_level.iloc[0] if C.market_kind(b["market"]) == "combined" else 1.0)) < 1e-9
+              for b in priced if b.get("level") is not None and b.get("proj_model") is not None),
+      "assists lines are priced with the assists level and combined lines with the combined one (solo with none)")
 _lv = _EV.lined_level(_sv, 2)
 check(abs(_sh["beta_by_kind"][0] - _sgm(C.SHADOW["beta_by_kind"]["combined"] * _lgt(_pm[0]))) < 1e-9 and abs(_sh["beta_by_kind"][4] - _sgm(C.SHADOW["beta_by_kind"]["solo"] * _lgt(_pm[4]))) < 1e-9
       and abs(_sh["centred"][0] + _sh["centred"][1] - 1) < 1e-9 and abs(_sh["centred"][4] - M.engine_chance(_pm[4], 0.5, _bs)) < 1e-9
@@ -537,7 +548,7 @@ check(_era["bets"] == 4 and _era["wins"] == 2 and _era["losses"] == 2 and _era["
       and len(_era["by_week"]) == 2 and _wt["A picks"]["n"] == 2 and _wt["A picks"]["of"] == 30 and _wt["A picks"]["state"] == "running" and abs(_wt["A picks"]["model_said"] - 0.725) < 1e-9
       and _wt["B picks"]["n"] == 1 and _wt["B picks"]["wins"] == 1 and _wt["C picks"]["n"] == 1 and _wt["Over picks"]["n"] == 1 and _wt["Locks"]["wins"] == 1 and _wt["Locks"]["losses"] == 1 and _wt["Locks"]["state"] == "running"
       and _era["locks"]["bets"] == 2 and {g["grade"] for g in _era["by_grade"]} == {"A", "B", "C"} and sum(c["bets"] for c in _era["calibration"]) == 4
-      and _none["bets"] == 0 and len(_none["watches"]) == 9 and _wt["Combined Under C picks"]["state"] == "running" and all(w["state"] == "running" for w in _none["watches"])
+      and _none["bets"] == 0 and len(_none["watches"]) == 10 and _wt["Combined Under C picks"]["state"] == "running" and _wt["Assists Over C picks"]["state"] == "running" and all(w["state"] == "running" for w in _none["watches"])
       and _wt["Solo Under picks on an unflagged line"]["n"] == 0 and _wt["Stakes by grade"]["n"] == 4 and _wt["Stakes by grade"]["state"] == "running"
       and {w["name"]: w for w in G.engine_era(_ep.assign(week=[9, 10, 11, 12, 13, 13], result=["Win", "Win", "Loss", "Win", "Loss", "Win"]))["watches"]}["Stakes by grade"]["state"] == "read it now",
       f"the record since the engine leaves out the weeks before it and counts each condition of the decision register ({_era['wins']}-{_era['losses']}, {len(_era['watches'])} conditions)")
