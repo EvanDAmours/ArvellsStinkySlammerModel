@@ -248,7 +248,10 @@ in-sample. The full write-up is Research round 11.
   folds). Together, with P5: regulars -0.0089 (t -2.8) and everyone -0.0077 (t -3.2) against the old design, folds
   2025-26; over all three folds -0.0024 (t -0.6) and -0.0050 (t -2.4); the 2024 fold alone, where the corrector had
   one season to learn from, +0.0064 (t +0.9) for regulars. Each stays an input to the corrector. Back in: the daily
-  table calls it a "candidate" (t at or below -2 on the regulars it moves) and the full test agrees.
+  table calls it a "candidate" (t at or below -2 on the regulars it moves) and the full test agrees. **Role shift, full
+  test 2026-12-07** (the daily's "candidate" flag of week 13): the final projection with it, corrector retrained
+  walk-forward, regulars -0.0011 (t -0.6; 2024 -0.0046, 2025 +0.0009, 2026 +0.0017), everyone +0.0017 (t +1.4): the
+  full test does not agree; it stays out.
 - **P4. Corrector weight 0.6.** Tested against 0.8: for everyone the best weight by fold is 0.5, 0.9, 1.0; for regulars
   0.4, 0.6, 0.7, and 0.8 is no better than 0.6 on folds 2025-26 (-0.0085 against -0.0089) and worse on the 2024 fold
   (+0.024, t +2.3). Since 2026-10-27, kept 2026-11-09. Re-open: a full 2026 fold in which regulars prefer 0.8 by t -2.
@@ -511,6 +514,18 @@ record where they concern picks.
 - **A wider spread for thin histories** (2026-11-09; round 11): best-fit spread around the final projection by prior games 1.28 (2 games), 1.27 (3-4), 1.26 (5-7), 1.25 (8+): nothing to allow for.
 
 ### Pricing, calibration and pick rules
+- **The solo weight toward the book after week 13** (2026-12-07, owner: "let's update the model, this week sucked";
+  E2's read). On every closing solo line, book log-loss minus the engine's at solo weights 0.65 / 0.5 / 0.35 / 0.25,
+  clustered by week: 2024 +0.0074 / +0.0073 / +0.0063 / +0.0050; 2025 +0.0217 / +0.0190 / +0.0150 / +0.0115; 2026
+  weeks 4-9 +0.0074 / +0.0068 / +0.0056 / +0.0043; **live weeks 10-13 -0.0062 (t -6.8) / -0.0032 / -0.0011 / -0.0002**,
+  negative in each of the four weeks at 0.65. On the solo market alone E2's condition is met (negative by over twice
+  its give or take); pooled, as E2 is written, it is not (-0.0009, give or take 0.0019). The picks decide: replayed at
+  solo 0.35, A and B together went 35-10 (+10.5u) in 2024, 110-50 (+30.9u) in 2025, 11-8 (+2.5u) in 2026 weeks 4-9 and
+  8-6 (+1.0u) in weeks 10-13, against 180-96 (+32.0u), 256-120 (+63.8u), 68-30 (+18.8u) and 36-23 (+2.9u) at 0.65:
+  most picks gone, the hit rate up in 2024 only, units down in all four. Not changed. The solo forecast on the whole
+  board has slipped live while the flagged lines the picks come from still pay; open issue 1 carries it. Weeks 10-12
+  went Under on solo lines (Over 48%, 45%, 46%) with the model's mean near the line, so the slip is in which players
+  it disagrees on, not its level; week 13 ran Over (60%).
 - **Sleepers and A/B picks as one staked list** (2026-12-05, owner: "amalgamate sleepers and A&B graded pics"; the
   replays rewritten that afternoon and weeks 10 to 12). The sleepers that are not already A or B picks (grade A or B,
   solo Unders), at one unit: 31-17 (+12% a bet) in 2024, 36-26 (-0.1%) in 2025, 27-8 (+23%) in 2026 weeks 4-9,
