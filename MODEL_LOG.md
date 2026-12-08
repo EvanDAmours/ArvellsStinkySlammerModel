@@ -689,7 +689,10 @@ and C9. What remains, and what the rebuild itself turned up:
    -0.0006 (give or take 0.0010; t -0.6) on 1,217 lines, solo -0.0054, combined +0.0005, assists +0.0030.
    Week 13 through Sunday (2026-12-07): since the engine -0.0009 (give or take 0.0009; t -1.0) on 1,476 lines,
    solo -0.0048, combined -0.0003, assists +0.0022; week 13 -0.0029; picks 3-7 on Sunday (the solo board ran Over
-   61% against the book's 50%), 106-93 to date, +5.80 at 1 a bet, +4.01 on 74.8 staked.
+   61% against the book's 50%), 106-93 to date, +5.80 at 1 a bet, +4.01 on 74.8 staked. Week 13 closed (2026-12-08):
+   since the engine -0.0007 (give or take 0.0008; t -0.8) on 1,520 lines, solo -0.0054 (give or take 0.0007),
+   combined -0.0006, assists +0.0038; week 13 -0.0015; picks 5-9 in the week, 108-95 to date, +5.73 at 1 a bet,
+   +3.44 on 76.8 staked. E2 read after week 13: holds (-0.0007, give or take 0.0016).
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -720,6 +723,8 @@ and C9. What remains, and what the rebuild itself turned up:
    Thursday: no pick (grades unchanged); C leans 2-2, no assists Under; H2's count 0 of 40. Week 13 through
    Sunday (2026-12-07): A 14-9 (no A pick), B 22-12 (34 of 40; Sunday 1-3, the flagged solo board Under about 7 of
    25), H2's combined-Under C picks 2-4 (6 of 40); C leans 21-15 on Sunday (assists Unders 8-8; 22-15 since 11-24).
+   Week 13 closed (2026-12-08): A 14-10 (24 of 30; Jobe lost Monday), B 23-12 (35 of 40), C 71-73; H2 3-5 (8 of
+   40); C leans 25-21 in week 13, 61-61 since 11-24 (assists Unders 23-15, +4.74).
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
@@ -850,6 +855,11 @@ and C9. What remains, and what the rebuild itself turned up:
     share's own uncertainty is not in the solo spread. A same-game parlay's price is our estimate, not the book's.
     The regime-robust solo price (archive, 2026-11-08) has not been tried as the solo model. ESPN spells 9 of 528
     names differently from the stats feed. An outside heartbeat for the scheduler would cover a failed hand-over.
+    When the model rates a side below the book's fair chance, the cautious chance sits above the win chance (by
+    design), so a price gap between books can make a pick of a side the model likes less than the book does: 3
+    staked C combined Overs in weeks 10 and 11, 5 C leans since (week 13 post-mortem, closed, point 10c). With H3
+    staking assists Overs from week 14, the owner's call whether a pick should need the model's own chance at or
+    above the book's.
 
 ## The December exploration (plan; credits reset 2026-12-01, access ends 2026-12-10)
 
@@ -1010,7 +1020,119 @@ Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem sta
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
 
-### Week 13, opened Friday 2026-12-04 with Thursday's slate, Sunday added Monday 2026-12-07 (standing post-mortem; measures only, nothing changed)
+### Week 13, opened Friday 2026-12-04 with Thursday's slate, Sunday added Monday 2026-12-07, closed Tuesday 2026-12-08 (standing post-mortem; measures only, nothing changed)
+
+**The week closed: Monday night (written Tuesday 2026-12-08, 8:30 am MST). Cowboys at Seahawks: 2-2, -0.07 units at
+1 a bet, -0.58 on 2.0 staked. Week 13 closed 5-9 (36%), -4.59 at 1 a bet, -2.30 on 5.5 staked; the win chance said
+58%. A 0-1, B 2-3, H2's combined-Under C picks 3-5. The week's losses were mostly the market's level: the solo board
+went Over 59% against the book's 50%, the widest live gap since the engine. The scoreboard since week 10 is -0.0007
+(give or take 0.0008): nothing either way. E2 and S3 are read after week 13, and neither is met. No condition reached
+its count, no slate day lost 15 units, and there is no defect.** Grading had landed: `data/weekly_five.md` generated
+2026-12-08 10:16 UTC, nine hours after Monday's kickoff (01:15 UTC). Checked against a scratch daily (results.json,
+backtest.json; Python 3.12 venv): every figure below matches the weekly log.
+
+1. **Scoreboard since week 10 (out of sample): 1,520 lines, book 0.6820, model alone 0.6922, engine 0.6827: the
+   engine is worse than the book by 0.0007, give or take 0.0008 (t -0.8).** Week 13 closed on 332 lines: -0.0015
+   (it read -0.0029 on 288 before Monday, so Monday's 44 lines went the engine's way). By market since week 10:
+   solo -0.0054 (give or take 0.0007; 504), combined -0.0006 (0.0019; 494), assists +0.0038 (0.0012; 522). It
+   cannot be told apart from nothing overall. Solo trails the book by about eight of its give-or-takes and assists
+   leads by three; the solo weight was tested on 2026-12-07 and kept (rejected register). Background, in-sample:
+   all weeks +0.0044 (give or take 0.0019; t +2.3) on 4,331 lines.
+2. **The record.** Monday 2-2. A: Josh Jobe solo Under 3.5 (-130; 1 unit) lost with 5. B: Julian Love solo Under 3.5
+   (-132; 0.5) won with 2. C (H2): Julian Love combined Under 5.5 (+117; 0.25) won with 3; Shemar James combined
+   Under 6.5 (+113; 0.25) lost with 7. Jobe's lock score was 68.9, under the lock floor of 70, so the slate had no
+   lock. No parlay (none is built). **Week 13 closed: 5-9, -4.59 at 1 a bet, -2.30 on 5.5 staked**: A 0-1 (-1.00),
+   B 2-3 (-0.81 at the stakes), C 3-5 (-0.50).
+   - **Since the engine: 108-95 (53%, likely range 44% to 63%), +5.73 at 1 a bet (+2.8%), +3.44 on 76.8 staked
+     (+4.5%); the win chance said 58%.** A 14-10 (58%, 38% to 76%; -0.08 at 1 a bet), B 23-12 (66%, 48% to 80%;
+     +7.99), C 71-73 (49%, 39% to 60%; -2.19). B is ahead of C and A is behind B; all three ranges overlap. The
+     replays gave A 75%, B 66%, combined-Under C 59%.
+   - **Combined-Under C picks (H2, from week 13): 3-5 (38%, 13% to 71%), -1.98 at 1 a bet, -0.50 on 2.0 staked.**
+     The model's own chance said 67%. That is 8 of 40.
+   - Side and market: Under solo 59-47 (+5.49), Under combined 18-13 (+3.92), Under assists 12-12, Over solo 6-9,
+     Over combined 4-4, Over assists 9-10 (the Overs closed with C). Position: LB 55-49 (+2.15), S 26-22 (+3.65),
+     CB 22-16 (+3.48), DL 5-8 (-3.55).
+   - Locks: none in week 13. Since the engine 6-1, every lock 16-5 (+6.91). Assists trial: no bet (21-22). H3's
+     assists-Over C picks start in week 14 (0 of 40).
+   - **Sleepers:** Monday 0-1 (Jobe, sleeper B, the same bet as the A). Week 13 2-1. All since frozen 47-42 (-7.18):
+     solo Unders 25-20 (A 15-9, B 9-8, C 1-3; C off the list since 2026-12-05), combined Overs 22-22 (off).
+   - **The C leans, 1 unit each: Monday 2-4 (-2.38).** Assists Unders 1-0 (James Under 3.5, 2; +0.65); solo Unders
+     0-2 (James 3.5 and Dee Winters 2.5); combined Overs 1-2 (Caleb Downs won; Devon Witherspoon and Julian Love
+     lost). Love's Over 5.5 lean (Bally Bet +106) is the other side of his C pick (DraftKings Under 5.5 +117) from the
+     same pull, so the two cancel. **Week 13 closed 25-21 (+0.01); assists Unders 9-8 (-1.22).** Since 2026-11-24
+     (weeks 12 and 13): 61-61 (-7.60; one void). By kind: **assists Unders 23-15 (+4.74)**, assists Overs 3-2
+     (+0.48), solo Unders 21-24 (-3.75), combined Unders 4-5 (-1.83), solo Overs 9-10 (-3.21), combined Overs 1-5
+     (-4.03).
+   - **Stakes by slate day (no cap):** Thursday 0; Sunday 3.5 units, -1.72; Monday 2.0 on one game, -0.58. No slate
+     day lost more than 15 units.
+3. **Calibration since the engine (203 bets).** The win chance said 48 / 52 / 57 / 63 / 67 / 72% and hit 36 / 55 /
+   63 / 56 / 52 / 50% (33 / 49 / 41 / 41 / 31 / 8 bets); overall it said 58% and hit 53%. The model's own chance
+   said 52 / 58 / 63 / 67 / 75 / 83% and hit 37 / 55 / 63 / 52 / 57 / 67% (38 / 33 / 35 / 40 / 54 / 3); overall
+   it said 64% and hit 53%. The win chance runs five points high and the model's own chance eleven, all of it at
+   65% and above (open issue 24a). Monday: win chance 57%, model 66%, hit 50%.
+4. **Luck or skill (luck table, week 13 closed):** 14 Under picks hit 36% where 45% of 336 lines went Under: lift
+   -9, beat the close 60%. The table says "we picked badly". The board, no model, week 13: the Over won 59% on solo
+   (the book's fair chance 50%), 54% on assists (49%) and 51% on combined (50%). **Most of the week was the market's
+   level.** A nine-point Over on the solo board took the flagged solo Unders down with it: Sunday's flagged lines
+   went Under 7 of 25. Selection subtracted about nine points on top of that, from 14 picks, which is inside a
+   week's shock. No kind of pick has lift, the close and the record agreeing. The close is not read until open
+   issue 12 is settled.
+5. **Conditions on trial** (weekly log): H1 A 24 of 30, 14-10 (58%): running. At 30 it needs 4 of the next 6 to
+   reach 60%, and it must also pass B. H1 B 35 of 40, 23-12 (66%): running. H1 C 100 of 100: applied 2026-11-24. H1
+   unflagged solo Unders 40 of 40: applied 2026-11-24. **H2 combined-Under C picks 8 of 40, 3-5: running.** It fails
+   at 40 with 21 wins or fewer, so it needs 19 of the next 32. H3 assists-Over C picks 0 of 40 (from week 14). E4
+   20 of 30, 13-7. E5 locks 7, 6-1. E6 Overs 40 of 40, 18-22: "read it now", but every Over has been a lean since
+   11-24, so the candidate is already in effect. **The two reads due after week 13:** **E2 holds** (-0.0007, give or
+   take 0.0016, 4 of 4 weeks; not negative by twice its give or take). **S3 is read and not met:** the ladder made
+   +4.5% a unit staked against +2.8% at one size on the same 203 picks, so stakes stay by grade. R1: closed
+   (2026-11-30 and 12-05). Nothing has reached its count without being applied, passed or closed.
+6. **Candidates in the shadow, since week 10** (1,520 lines, 4 weeks): the flat weight of 0.5 +0.0004 (give or
+   take 0.0002; t +1.6), the centred combined gap -0.0003 (t -0.8), the solo level for lined players -0.0003
+   (t -0.9). None clears R6's two standard errors, and none is adopted.
+7. **The misses (Monday's two; box score from the grading, snaps from the stats feed, `data/cache/projections.csv`
+   as of the pre-kickoff pull):** one within one tackle and one lost by two; none blown out.
+   - Shemar James: 7 on a combined line of 6.5. He played 84% of Dallas's 63 snaps (53) against 86% of 66 expected
+     (57), so his snaps were about as expected.
+   - **Josh Jobe: 5 solo on 3.5** (model 2.8). He played 98% of Seattle's 56 snaps (55) against 97% of 66 expected
+     (64), 15% *fewer* snaps than projected. He had no role flag and no injury listing. Snaps cannot explain it, and
+     no cause can be shown.
+8. **Internal validation** (scratch daily: 33,732 games, 766 projections for week 14; level for lined players
+   combined 1.006 and assists 1.038). Final projection against the factor model, deviance: 2024 1.4079 against
+   1.4420, 2025 1.3407 against 1.3922, 2026 1.3180 against 1.3762. Overall -0.0466 (t -11.4), regulars -0.0173
+   (t -3.9). Regulars' bias is +0.022 overall and +0.132 in 2026. **Protocol flag, unchanged: "role-shift factors: a
+   candidate again"** (regulars -0.0318, t -2.13 on 423). The full test it calls for ran on 2026-12-07 and does not
+   agree (P3: regulars -0.0011, t -0.6), so role shift stays out. The flag will keep showing until the daily table
+   moves. No factor in the model "hurts". Snap trend is t -2.1 on everyone and -0.7 on regulars, so it stays out.
+   Next man up: 1,023 games, 12% low. Tails: 5.5% below the 5th percentile, 4.9% above the 95th.
+9. **Open issues 1 to 6:**
+   - (1) -0.0007 (t -0.8) on 1,520 lines; solo is still the losing market.
+   - (2) Week 13 was the books running low (the solo board went Over by nine points), the reverse of the issue's
+     premise. 2026 regulars' bias is +0.13 a game.
+   - (3) A 14-10, B 23-12, C 71-73: B over C holds; A is not ahead of B, and 6 A picks remain to H1's read.
+   - (4) Linemen: no bet; 5-8.
+   - (5) Next man up: no pick.
+   - (6) Overs: none staked; the Over leans went 1-2 on Monday.
+10. **What changed:** nothing; rule changes are the owner's. **For the owner:**
+    - (a) **The odds key ends 2026-12-10, in two days.** After that the live pulls need another key in
+      `ODDS_API_KEY` (open issue 7).
+    - (b) Open issue 21's assists decision after week 13 is due. The assists-Under leans are 23-15 (+4.74) since
+      11-24, beside 2024's out-of-sample -8.3% and -6.3% with the level. H3 has already staked the assists Overs
+      from week 14.
+    - (c) An observation, not a defect: when the model gives a side less than the book does, the cautious chance
+      sits *above* the win chance. This is by design (the smoke test asserts it sits nearer the book). So a
+      line-shop gap between books can make a side a pick that the model itself rates below the book. Julian Love's
+      combined Over 5.5 at Bally Bet (+106) is the case: the model gave it 39%, the win chance 49.0% and the
+      cautious chance 51.7%, a cautious edge of +6.5%. Since week 10 this produced 3 staked C combined Overs in weeks
+      10 and 11 (1-2) and 5 C leans (combined Overs, all at Bally Bet). From week 14 an assists Over picked this way would be
+      a staked C under H3. The owner can decide whether a pick should need the model's own chance at or above the
+      book's fair chance.
+
+    Watch in week 14:
+    - H3's first staked assists Overs.
+    - H2's count (8 of 40).
+    - A to 30 (needs 4 of 6).
+    - B to 40 (5 more).
+    - Whether the solo board's Over swing of week 13 holds.
 
 **Sunday's slate (written Monday 2026-12-07, 8:30 am MST). Twelve games, all on Sunday (no Friday or Saturday game
 this week). 3-7: -4.52 units at 1 a bet, -1.72 on 3.5 staked. B 1-3, and H2's first combined-Under C picks 2-4.
