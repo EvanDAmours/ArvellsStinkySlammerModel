@@ -1,114 +1,122 @@
 [
  {
-  "game_id": "2026_13_KC_LA",
-  "home": "LA",
-  "away": "KC",
-  "kickoff": "2026-12-04T01:15:00+00:00",
-  "edmonton": "Thu 2026-12-03 19:15",
-  "international": false
- },
- {
-  "game_id": "2026_13_DET_ATL",
-  "home": "ATL",
-  "away": "DET",
-  "kickoff": "2026-12-06T18:00:00+00:00",
-  "edmonton": "Sun 2026-12-06 12:00",
-  "international": false
- },
- {
-  "game_id": "2026_13_JAX_CHI",
-  "home": "CHI",
-  "away": "JAX",
-  "kickoff": "2026-12-06T18:00:00+00:00",
-  "edmonton": "Sun 2026-12-06 12:00",
-  "international": false
- },
- {
-  "game_id": "2026_13_CIN_CLE",
-  "home": "CLE",
-  "away": "CIN",
-  "kickoff": "2026-12-06T18:00:00+00:00",
-  "edmonton": "Sun 2026-12-06 12:00",
-  "international": false
- },
- {
-  "game_id": "2026_13_GB_NO",
-  "home": "NO",
-  "away": "GB",
-  "kickoff": "2026-12-06T18:00:00+00:00",
-  "edmonton": "Sun 2026-12-06 12:00",
-  "international": false
- },
- {
-  "game_id": "2026_13_SF_NYG",
-  "home": "NYG",
-  "away": "SF",
-  "kickoff": "2026-12-06T18:00:00+00:00",
-  "edmonton": "Sun 2026-12-06 12:00",
-  "international": false
- },
- {
-  "game_id": "2026_13_LAC_TB",
-  "home": "TB",
-  "away": "LAC",
-  "kickoff": "2026-12-06T18:00:00+00:00",
-  "edmonton": "Sun 2026-12-06 12:00",
-  "international": false
- },
- {
-  "game_id": "2026_13_WAS_TEN",
-  "home": "TEN",
-  "away": "WAS",
-  "kickoff": "2026-12-06T18:00:00+00:00",
-  "edmonton": "Sun 2026-12-06 12:00",
-  "international": false
- },
- {
-  "game_id": "2026_13_PHI_ARI",
-  "home": "ARI",
-  "away": "PHI",
-  "kickoff": "2026-12-06T21:05:00+00:00",
-  "edmonton": "Sun 2026-12-06 15:05",
-  "international": false
- },
- {
-  "game_id": "2026_13_MIA_DEN",
-  "home": "DEN",
-  "away": "MIA",
-  "kickoff": "2026-12-06T21:05:00+00:00",
-  "edmonton": "Sun 2026-12-06 15:05",
-  "international": false
- },
- {
-  "game_id": "2026_13_CAR_MIN",
-  "home": "MIN",
-  "away": "CAR",
-  "kickoff": "2026-12-06T21:25:00+00:00",
-  "edmonton": "Sun 2026-12-06 15:25",
-  "international": false
- },
- {
-  "game_id": "2026_13_BUF_NE",
+  "game_id": "2026_14_MIN_NE",
   "home": "NE",
-  "away": "BUF",
-  "kickoff": "2026-12-06T21:25:00+00:00",
-  "edmonton": "Sun 2026-12-06 15:25",
+  "away": "MIN",
+  "kickoff": "2026-12-11T01:15:00+00:00",
+  "edmonton": "Thu 2026-12-10 19:15",
   "international": false
  },
  {
-  "game_id": "2026_13_HOU_PIT",
-  "home": "PIT",
+  "game_id": "2026_14_TB_BAL",
+  "home": "BAL",
+  "away": "TB",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_NO_CAR",
+  "home": "CAR",
+  "away": "NO",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_ATL_CLE",
+  "home": "CLE",
+  "away": "ATL",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_TEN_DET",
+  "home": "DET",
+  "away": "TEN",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_CHI_MIA",
+  "home": "MIA",
+  "away": "CHI",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_DEN_NYJ",
+  "home": "NYJ",
+  "away": "DEN",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_IND_PHI",
+  "home": "PHI",
+  "away": "IND",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_HOU_WAS",
+  "home": "WAS",
   "away": "HOU",
-  "kickoff": "2026-12-07T01:20:00+00:00",
-  "edmonton": "Sun 2026-12-06 19:20",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
   "international": false
  },
  {
-  "game_id": "2026_13_DAL_SEA",
+  "game_id": "2026_14_LAC_LV",
+  "home": "LV",
+  "away": "LAC",
+  "kickoff": "2026-12-13T21:05:00+00:00",
+  "edmonton": "Sun 2026-12-13 15:05",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_KC_CIN",
+  "home": "CIN",
+  "away": "KC",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "edmonton": "Sun 2026-12-13 12:00",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_NYG_SEA",
   "home": "SEA",
-  "away": "DAL",
-  "kickoff": "2026-12-08T01:15:00+00:00",
-  "edmonton": "Mon 2026-12-07 19:15",
+  "away": "NYG",
+  "kickoff": "2026-12-13T21:25:00+00:00",
+  "edmonton": "Sun 2026-12-13 15:25",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_LA_SF",
+  "home": "SF",
+  "away": "LA",
+  "kickoff": "2026-12-13T21:25:00+00:00",
+  "edmonton": "Sun 2026-12-13 15:25",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_BUF_GB",
+  "home": "GB",
+  "away": "BUF",
+  "kickoff": "2026-12-14T01:20:00+00:00",
+  "edmonton": "Sun 2026-12-13 19:20",
+  "international": false
+ },
+ {
+  "game_id": "2026_14_PIT_JAX",
+  "home": "JAX",
+  "away": "PIT",
+  "kickoff": "2026-12-15T01:15:00+00:00",
+  "edmonton": "Mon 2026-12-14 19:15",
   "international": false
  }
 ]
