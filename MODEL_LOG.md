@@ -692,7 +692,10 @@ and C9. What remains, and what the rebuild itself turned up:
    61% against the book's 50%), 106-93 to date, +5.80 at 1 a bet, +4.01 on 74.8 staked. Week 13 closed (2026-12-08):
    since the engine -0.0007 (give or take 0.0008; t -0.8) on 1,520 lines, solo -0.0054 (give or take 0.0007),
    combined -0.0006, assists +0.0038; week 13 -0.0015; picks 5-9 in the week, 108-95 to date, +5.73 at 1 a bet,
-   +3.44 on 76.8 staked. E2 read after week 13: holds (-0.0007, give or take 0.0016).
+   +3.44 on 76.8 staked. E2 read after week 13: holds (-0.0007, give or take 0.0016). Week 14's Thursday
+   (2026-12-11): since the engine -0.0009 (give or take 0.0008; t -1.1) on 1,550 lines, solo -0.0059, combined
+   -0.0009, assists +0.0040; picks 1-0 on the slate (H3's first assists Over), 109-95 to date, +7.12 at 1 a bet,
+   +3.78 on 77.1 staked.
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -724,7 +727,9 @@ and C9. What remains, and what the rebuild itself turned up:
    Sunday (2026-12-07): A 14-9 (no A pick), B 22-12 (34 of 40; Sunday 1-3, the flagged solo board Under about 7 of
    25), H2's combined-Under C picks 2-4 (6 of 40); C leans 21-15 on Sunday (assists Unders 8-8; 22-15 since 11-24).
    Week 13 closed (2026-12-08): A 14-10 (24 of 30; Jobe lost Monday), B 23-12 (35 of 40), C 71-73; H2 3-5 (8 of
-   40); C leans 25-21 in week 13, 61-61 since 11-24 (assists Unders 23-15, +4.74).
+   40); C leans 25-21 in week 13, 61-61 since 11-24 (assists Unders 23-15, +4.74). Week 14's Thursday: no A or B;
+   C 72-73 (H3's first assists Over won; 1 of 40); H2 unchanged (8 of 40); C leans 0-3 (all Overs), 61-64 since
+   11-24.
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
@@ -1019,6 +1024,88 @@ the record is the week evidence about the model.
 Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem starts from the scoreboard (Track
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
+
+### Week 14, opened Friday 2026-12-11 with Thursday's slate (standing post-mortem; measures only, nothing changed)
+
+**Thursday's slate (written Friday 2026-12-11, 8:30 am MST). One game, Vikings at Patriots (Thursday 7:15 pm). One
+staked pick, and the first of decision H3: Jalen Redmond assists Over 1.5 (+139, DraftKings; 0.25 units) won with 2.
++1.39 at 1 a bet, +0.35 on 0.25 staked. No A or B pick (neither flagged solo line had the Under as the engine's
+side and a pick), no combined Under at -140 or longer, no lock, no parlay (none is built). The C leans 0-3 (-3.00),
+all Overs. The scoreboard since week 10 is -0.0009 (give or take 0.0008): nothing either way. No condition met, no
+slate day lost 15 units, no defect.** Grading had landed: `data/weekly_five.md` generated 2026-12-11 10:16 UTC, nine
+hours after kickoff (01:15 UTC). Three pulls priced the game (15:00 and 19:00 UTC on Thursday, and 00:16 UTC, the
+hour before kickoff): 33 closing lines on 11 players, 25 passes, 7 leans, 1 pick. Checked against a scratch daily
+(results.json, backtest.json; Python 3.12 venv): every figure below matches the weekly log.
+
+1. **Scoreboard since week 10 (out of sample): 1,550 lines, book 0.6825, model alone 0.6930, engine 0.6833: the
+   engine is worse than the book by 0.0009, give or take 0.0008 (t -1.1).** Thursday's 30 lines: -0.0111 (one game;
+   it moves the total by 0.0002). By market since week 10: solo -0.0059 (give or take 0.0009; 514), combined -0.0009
+   (0.0018; 503), assists +0.0040 (0.0011; 533). Not distinguishable from nothing overall; solo trails the book by
+   about six give-or-takes, assists leads by about three and a half. E2 holds (-0.0009, give or take 0.0016).
+   Background, in-sample: all weeks +0.0043 (give or take 0.0019; t +2.3) on 4,361 lines.
+2. **The record.** Thursday 1-0: Redmond assists Over 1.5 (+139 at the 9 am pull; +132 at the close), the model's
+   own chance 56%, the win chance 48%, the book's fair chance 41%; he had 6 combined, 4 solo, 2 assists. Of the 11
+   players' solo lines two were flagged (book share 58%+): Byron Murphy Jr. (2.5 on 3.5, 71%; the engine's side the
+   Over, so no pick) and Dallas Turner (2.5 on 2.5; Under at -450, a pass at that price). Both went Under (1 solo
+   each).
+   - **Since the engine: 109-95 (53%, likely range 44% to 62%), +7.12 at 1 a bet (+3.5%), +3.78 on 77.1 staked
+     (+4.9%); the win chance said 58%.** A 14-10 (58%, 38% to 76%; -0.08), B 23-12 (66%, 48% to 80%; +7.99), C
+     72-73 (50%, 40% to 60%; -0.80): unchanged but for C. B ahead of C, A behind B; all three ranges overlap. The
+     replays gave A 75%, B 66%, combined-Under C 59%.
+   - **Combined-Under C picks (H2, from week 13): none on the slate; 3-5 (8 of 40), -0.50 on 2.0 staked.**
+   - **H3 assists-Over C picks (from week 14): 1-0 (1 of 40), +0.35 on 0.25.**
+   - Side and market: Under solo 59-47 (+5.49), Under combined 18-13 (+3.92), Under assists 12-12 (-0.35), Over solo
+     6-9 (-3.18), Over combined 4-4 (-0.35), Over assists 10-10 (+1.59). Position: LB 55-49 (+2.15), S 26-22
+     (+3.65), CB 22-16 (+3.48), DL 6-8 (-2.16; Redmond).
+   - Locks: none (no A). 6-1 since the engine; 16-5 to date, +6.91. Assists, all rule sets: 29-27 to date.
+   - **Sleepers:** Dallas Turner solo Under 2.5 (sleeper A, a pass at -450) won with 1 (+0.22). All since frozen
+     48-42: solo Unders 26-20 (A 16-9, B 9-8, C 1-3; C off the list since 2026-12-05), combined Overs 22-22 (off).
+   - **The C leans, 1 unit each: Thursday 0-3 (-3.00)**, all Overs on players who played little: Eric Wilson solo
+     Over 2.5 (+100) and combined Over 5.5 (+119), 2 of each; Byron Murphy Jr. combined Over 3.5 (-137), 1. **No
+     assists Under on the slate.** Since 2026-11-24 (weeks 12 to 14): 61-64 (-10.60; one void). By kind: **assists
+     Unders 23-15 (+4.74)**, assists Overs 3-2 (+0.48), solo Unders 21-24 (-3.75), combined Unders 4-5 (-1.83),
+     solo Overs 9-11 (-4.21), combined Overs 1-7 (-6.03).
+   - **Stakes:** 0.25 units on the slate day, all on its one game, +0.35. No slate day lost more than 15 units.
+3. **Calibration since the engine (204 bets).** The win chance said 48 / 52 / 57 / 63 / 67 / 72% and hit 38 / 55 /
+   63 / 56 / 52 / 50% (34 / 49 / 41 / 41 / 31 / 8); overall it said 58% and hit 53%. The model's own chance said
+   52 / 58 / 63 / 67 / 75 / 83% and hit 37 / 56 / 63 / 52 / 57 / 67% (38 / 34 / 35 / 40 / 54 / 3); overall about
+   64% said, 53% hit. Five points high on the win chance and eleven on the model's own, all of it at 65% and above
+   (open issue 24a). Thursday: one bet, said 48%, hit.
+4. **Luck or skill (luck table, week 14):** 1 Over pick hit where 48% of 33 lines went Over: "we picked well (few
+   picks)"; it beat the close. One bet is no evidence. The board, no model (11 lines a market, one game): the Over
+   won 55% on solo (book's fair chance 50%), 45% on combined (49%) and 45% on assists (45%). One game's board says
+   nothing about the market's level. No kind of pick has lift, the close and the record agreeing; the close is not
+   read until open issue 12 is settled.
+5. **Conditions on trial** (weekly log): H1 A 24 of 30, 14-10: running (needs 4 of the next 6 to reach 60%, and must
+   pass B). H1 B 35 of 40, 23-12: running. H1 C 100 of 100 and the unflagged solo Unders 40 of 40: applied
+   2026-11-24. **H2 combined-Under C picks 8 of 40, 3-5: running** (needs 19 of the next 32). **H3 assists-Over C
+   picks 1 of 40, 1-0: running** (fails at 40 under 48%, i.e. 19 wins or fewer). E4 20 of 30, 13-7. E5 locks 7,
+   6-1. E6 Overs 40 of 40, 18-22: "read it now"; every Over but H3's is a lean since 11-24, so the candidate is in
+   effect. S3 "read it now": read after week 13 and not met (the ladder +4.9% a unit staked against +3.5% at one
+   size). E2 holds. Nothing at its count that is not applied, passed or closed.
+6. **Candidates in the shadow, since week 10** (1,550 lines, 5 weeks counted, week 14 one game): the flat weight of
+   0.5 +0.0004 (give or take 0.0002; t +1.8); the centred combined gap -0.0003 (t -0.8); the solo level for lined
+   players -0.0003 (t -1.0). None clears R6's two standard errors. None adopted.
+7. **The misses:** none; no staked pick lost. (The three Over leans lost with 1 or 2 tackles each.)
+8. **Internal validation** (scratch daily, 33,776 games, 767 projections for week 14; level for lined players
+   combined 1.006, assists 1.038). Final projection against the factor model, deviance: 2024 1.4090 against
+   1.4420, 2025 1.3404 against 1.3926, 2026 1.3177 against 1.3762; overall -0.0466 (t -12.6), regulars -0.0161
+   (t -3.5). Regulars' bias +0.019 overall, +0.115 in 2026. **Protocol flag, unchanged: "role-shift factors: a
+   candidate again"** (regulars -0.0324, t -2.20 on 426); the full test of 2026-12-07 did not agree (P3), so it
+   stays out. No factor in the model "hurts"; snap trend t -2.1 on everyone, -0.7 on regulars (stays out). Next man
+   up: 1,026 games, 12% low. Tails 5.3% below the 5th percentile, 4.9% above the 95th.
+9. **Open issues 1 to 6:** (1) -0.0009 (t -1.1) on 1,550 lines; solo the losing market, assists the winning one.
+   (2) one game's board says nothing about the level; 2026 regulars' bias +0.12 a game. (3) A 14-10, B 23-12, C
+   72-73: no A or B on the slate. (4) linemen: Redmond's assists Over won, 6-8 since the engine. (5) next man up: no
+   pick. (6) Overs: H3's first staked Over won; the Over leans went 0-3.
+10. **What changed:** nothing; rule changes are the owner's. **For the owner:** (a) **the odds key's access ended
+    on 2026-12-10** (open issue 7): Thursday's three pulls ran on it. Whether a new key is in `ODDS_API_KEY` shows at
+    the first pull of Sunday's slate; if no line is logged for week 14's Sunday games, the live pulls have stopped.
+    (b) Open issue 21's assists decision (due after week 13) is still the owner's: no assists Under on Thursday;
+    the leans stand at 23-15 (+4.74) since 11-24.
+
+    Watch on Sunday: that lines are pulled at all (the key); H3's count (1 of 40); H2's count (8 of 40); A to 30
+    (needs 4 of 6); B to 40 (5 more); whether the solo board's Over of week 13 holds.
 
 ### Week 13, opened Friday 2026-12-04 with Thursday's slate, Sunday added Monday 2026-12-07, closed Tuesday 2026-12-08 (standing post-mortem; measures only, nothing changed)
 
