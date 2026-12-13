@@ -2372,6 +2372,34 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-13, afternoon (the credits reinforce the alternate lines: DraftKings' ladders for 2024 and 2025, and 2023 finished)
+
+**Fetched** (the owner: "do the alt ladders and 2023"; credits 10,378 to 4,159, over 2,000 kept for the live pulls to
+the reset on 2027-01-01): DraftKings' alternate ladders at the close (`data/odds_alt`), 2025 weeks 6-18 solo and
+combined (3,590 credits; none posted in weeks 4-5) and 2024 weeks 9-18, combined only (1,350; none before week 9, no
+solo ladder that season); 2023 weeks 10-18 at the close (1,279; combined only, as weeks 2-9). The ladders are
+Over-only ("5+ tackles"): the complement of a rung is the alternate Under the owner bets at Stake.
+
+**What they show.**
+- *The book prices tail Overs high on every rung.* Every alternate Over at the close: hit 35.5% and -23.1% a bet
+  (2024), 33.6% and -20.3% (2025). A rung priced at 58% (margin included) went Over 50% (2024 combined), 49% (2025
+  combined), 46% (2025 solo); at 73%: 64%, 62%, 59%.
+- *The A and B picks of the 2025 replay, a tackle up (217):* the alternate Under hit **80.2%**; the ladder's
+  complement says at least 66.6%; the engine's chance read back and moved to the line (as the parlay form does)
+  77.4%. Two tackles up: **88.9%**, 80.5%, 87.9%.
+- *The combined-Under C picks, a tackle up:* 72.9% (2024, 277) and 74.0% (2025, 154) against 58.7% and 59.8% from the
+  ladder and 67.7% and 68.7% from the engine; two up 84.5% and 82.5% against 72.1% and 72.9% and 78.4% and 79.2%.
+- The engine's alternate-line chance is right to a little cautious (as the replays said on 2026-12-01); the book's
+  own ladder runs 10 to 15 points under what happens. The break-even prices that follow, for the owner's Stake bets:
+  an A or B a tackle up hits about 80% (break-even -400), two up about 89% (-800); a combined-Under C a tackle up
+  about 73% (-270), two up about 84% (-525). One season for solo, two for combined.
+- *2023, combined closing lines, no model (2,454 lines, weeks 2-18):* every Under 56.8% and +8.0% a bet, every Over
+  -18.5%; Unders at -140 or longer +8.6%, shorter +4.6%: the board leans the way H2's cut does, a fourth season of
+  background for it (not a test of the rule: 2023 has no model replay).
+
+Nothing in the model changes. The parlay form's chance already is the engine's; these numbers say it is, if anything,
+low for A and B legs and far above the book's ladder.
+
 ### 2026-12-13, morning (an experiment, not a rule: the "Stack" score for solo Unders, written down before week 14's Sunday)
 
 **Why.** Owner, with no A pick on week 14's Sunday board: "Invent a new grade and we'll try and test it for this
