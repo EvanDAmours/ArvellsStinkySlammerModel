@@ -901,3 +901,6 @@ season,week,player,market,side,line,book,actual,graded_by,settled_at
 2026,13,Julian Love,player_solo_tackles,Under,3.5,DraftKings,2.0,live,20261208T041732Z
 2026,13,Julian Love,player_tackles_assists,Under,5.5,DraftKings,3.0,live,20261208T041732Z
 2026,14,Jalen Redmond,player_assists,Over,1.5,DraftKings,2.0,live,20261211T043302Z
+2026,14,CJ Allen,player_tackles_assists,Under,8.5,DraftKings,4.0,live,20261213T205145Z
+2026,14,Justin Walley,player_solo_tackles,Under,3.5,theScore Bet,1.0,live,20261213T205145Z
+2026,14,Sauce Gardner,player_solo_tackles,Under,2.5,DraftKings,1.0,live,20261213T205145Z
