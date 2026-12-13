@@ -908,3 +908,5 @@ season,week,player,market,side,line,book,actual,graded_by,settled_at
 2026,14,Cedric Gray,player_tackles_assists,Under,8.5,theScore Bet,10.0,live,20261213T210657Z
 2026,14,Kool-Aid McKinstry,player_solo_tackles,Under,2.5,DraftKings,5.0,live,20261213T212211Z
 2026,14,Alohi Gilman,player_tackles_assists,Under,4.5,DraftKings,4.0,live,20261213T212211Z
+2026,14,David Bailey,player_assists,Over,1.5,DraftKings,1.0,live,20261213T213724Z
+2026,14,Mike Green,player_tackles_assists,Under,3.5,theScore Bet,7.0,live,20261213T213724Z
