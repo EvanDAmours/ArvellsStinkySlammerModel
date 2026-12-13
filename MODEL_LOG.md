@@ -2372,6 +2372,36 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-13, morning (an experiment, not a rule: the "Stack" score for solo Unders, written down before week 14's Sunday)
+
+**Why.** Owner, with no A pick on week 14's Sunday board: "Invent a new grade and we'll try and test it for this
+week ... completely do a new formula just for fun." Three formulas were tried on every closing line of the replays
+of 2024, 2025, 2026 weeks 4-9 and the live weeks 10-13 (one unit at the best two-way price, pushes out):
+- *The Triangle* (the book's solo + assists lines against its own combined line): the gap is within half a tackle on
+  97% of players; the half-tackle lean fails in at least one period on every market and side (best: solo Under where
+  solo + assists runs half a tackle high, +5.3 / +9.9 / +15.5 / -2.3%, mostly the flag again). Dead end.
+- *Assists share* (the assists line over the combined line): no side pays in all four periods (assists Under at 50%+
+  +7.1 / -9.7 / +7.2 / +10.9%).
+- **The Stack:** one point each for a solo Under (a) on a flagged line (the book's solo line 58%+ of its combined),
+  (b) with the model's own chance 55%+, (c) on a player expected under 95% of the snaps, (d) with the model's number
+  half a tackle or more under the line. Hit rate by score, 2024 / 2025 / 2026 weeks 4-9 / live: 0 points 46 / 47 / 47
+  / 49%; 1: 53 / 52 / 55 / 46%; 2: 54 / 60 / 60 / 48%; 3: 62 / 67 / 61 / 63%; 4: 68 / 67 / 79 / 59%. **Score 3 or more:
+  436-248 (+12.0% a bet), 301-149 (+19.6%), 107-55 (+13.7%), 85-53 (+8.5%)**: positive in all four, against +1.5%
+  live for the flag alone. The cuts are the ones already in use (58%, half a tackle) or natural (55%, 95%); the 95%
+  came from the filters of 2026-12-01 on the same data, so this is not out of sample. No price or book agreement
+  enters it (rule 0): the flag is the book against itself.
+
+**What.** Nothing in the model changes; nothing is staked by the site. Week 14's Sunday Stack list (3+), from the
+board of 2026-12-13 10:16 UTC, consensus solo line, best Under price, written before kickoff: score 4 Julian Love SEA
+U3.5 (-178), Xavier McKinney GB U3.5 (-174); score 3 CJ Allen IND U4.5 (-118), Jihaad Campbell PHI U4.5 (-117),
+Quincy Williams CLE U4.5 (-108), Nick Bolton KC U5.5 (-153), Micah McFadden NYG U4.5 (-105), Demetrius Knight Jr. CIN
+U4.5 (-144), Justin Walley IND U3.5 (-166), Cooper DeJean PHI U3.5 (-174), A.J. Haulcy IND U3.5 (-135), Chamarri
+Conner KC U3.5 (-180), Brandon Stephens NYJ U2.5 (-140), Brian Branch DET U3.5 (-170), Jacob Parrish TB U3.5 (-126),
+Devon Witherspoon SEA U3.5 (-147), David Bailey NYJ U2.5 (-145), Abdul Carter NYG U1.5 (-183), Ji'Ayir Brown SF U3.5
+(-135), Cole Bishop BUF U3.5 (-174), Sauce Gardner IND U2.5 (-110). Left out: Sam Williams CLE (a theScore line on
+the wrong player, open issue 26). **Read** at the season's end, or after 100 graded from week 14: it becomes a
+candidate for the validation protocol only if it pays in those live weeks too.
+
 ### 2026-12-07, evening (decision H3: a level for assists, and the engine's assists Overs are staked C picks)
 
 **Why.** After week 13 (3-7 on Sunday) the owner asked for an edge in any market, Overs included ("I'm fine to bet
