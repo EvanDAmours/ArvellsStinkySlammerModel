@@ -917,3 +917,6 @@ season,week,player,market,side,line,book,actual,graded_by,settled_at
 2026,14,Josh Jobe,player_solo_tackles,Under,2.5,DraftKings,2.0,live,20261214T003634Z
 2026,14,Paulson Adebo,player_assists,Over,1.5,DraftKings,2.0,live,20261214T003634Z
 2026,14,Nick Emmanwori,player_solo_tackles,Under,3.5,DraftKings,2.0,live,20261214T003634Z
+2026,14,Amani Hooker,player_assists,Over,1.5,DraftKings,3.0,live,20261214T045330Z
+2026,14,Evan Williams,player_solo_tackles,Under,4.5,DraftKings,2.0,live,20261214T045330Z
+2026,14,Zaire Franklin,player_tackles_assists,Under,8.5,DraftKings,6.0,live,20261214T045330Z
