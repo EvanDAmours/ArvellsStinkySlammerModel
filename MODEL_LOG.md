@@ -712,7 +712,9 @@ and C9. What remains, and what the rebuild itself turned up:
    -0.0009, assists +0.0040; picks 1-0 on the slate (H3's first assists Over), 109-95 to date, +7.12 at 1 a bet,
    +3.78 on 77.1 staked. Week 14 through Sunday (2026-12-14): since the engine +0.0007 (give or take 0.0015;
    t +0.5) on 1,887 lines, solo -0.0019 (give or take 0.0036), combined +0.0006, assists +0.0033; week 14 +0.0063;
-   picks 14-4 on Sunday, 123-99 to date, +16.13 at 1 a bet, +7.03 on 83.1 staked.
+   picks 14-4 on Sunday, 123-99 to date, +16.13 at 1 a bet, +7.03 on 83.1 staked. Week 14 closed (2026-12-15):
+   since the engine +0.0008 (give or take 0.0016; t +0.5) on 1,916 lines, solo -0.0020, combined +0.0008, assists
+   +0.0035; week 14 +0.0063; picks 15-5 in the week, 123-100 to date, +15.13 at 1 a bet, +6.78 on 83.3 staked.
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -748,7 +750,9 @@ and C9. What remains, and what the rebuild itself turned up:
    C 72-73 (H3's first assists Over won; 1 of 40); H2 unchanged (8 of 40); C leans 0-3 (all Overs), 61-64 since
    11-24. Week 14 through Sunday (2026-12-14): A 14-10 (no A), **B 28-13; H1 B read at its 40th, 27-13 (68%)
    against C's 45-55: holds, B and C stay apart**; C 81-76; H2 8-7 (15 of 40); H3 5-1 (6 of 40); C leans 17-11 on
-   Sunday, 78-75 since 11-24 (assists Unders 27-18, +5.24).
+   Sunday, 78-75 since 11-24 (assists Unders 27-18, +5.24). Week 14 closed (2026-12-15): A 14-10, B 28-13, C 81-77;
+   H2 8-8 (16 of 40; Everette lost Monday); H3 5-1 (6 of 40); H4 0 of 40 (from week 15); C leans 0-2 on Monday,
+   78-77 since 11-24 (assists Unders 27-19, +4.24).
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
@@ -1044,7 +1048,102 @@ Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem sta
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
 
-### Week 14, opened Friday 2026-12-11 with Thursday's slate, Sunday added Monday 2026-12-14 (standing post-mortem; measures only, nothing changed)
+### Week 14, opened Friday 2026-12-11 with Thursday's slate, Sunday added Monday 2026-12-14, closed Tuesday 2026-12-15 (standing post-mortem; measures only, nothing changed)
+
+**The week closed: Monday night (written Tuesday 2026-12-15, 8:30 am MST). Steelers at Jaguars: one staked pick,
+H2's Daylen Everette combined Under 4.5 (+115, theScore Bet; 0.25 units), lost with 7. 0-1, -1.00 at 1 a bet, -0.25
+on 0.25 staked. Week 14 closed 15-5 (75%), +9.40 at 1 a bet, +3.34 on 6.5 staked; the win chance said 55%. B 5-1,
+H2's combined-Under C picks 5-3, H3's assists-Over C picks 5-1; no A, no lock. The week was mostly selection, not the
+market's level: the board ended level (solo Over 50% against the book's 50%, combined 51% / 50%, assists 54% / 49%)
+while the Under picks went 10-4. The scoreboard since week 10 is +0.0008 (give or take 0.0016; t +0.5): still
+nothing either way. No condition reached its count, no slate day lost 15 units, no defect.** Grading had landed:
+`data/weekly_five.md` generated 2026-12-15 10:18 UTC, nine hours after Monday's kickoff (01:15 UTC). Three pulls
+priced the game (15:00 and 19:00 UTC on Monday, and 00:15 UTC, the hour before kickoff): 30 closing lines on 10
+players. Checked against a scratch daily (results.json, backtest.json; Python 3.13 venv with `requirements.txt`; the
+container's own Python lacks `nflreadpy` and the stats fallback answers 403, so the plain run fails): every figure
+below matches the weekly log.
+
+1. **Scoreboard since week 10 (out of sample): 1,916 lines, book 0.6816, model alone 0.6885, engine 0.6808: the
+   engine is better than the book by 0.0008, give or take 0.0016 (t +0.5).** Week 14 closed on 396 lines: +0.0063
+   (Monday's 29 lines left it where Sunday did), the best live week, and the model alone (0.6741) beat the book too.
+   By market since week 10: solo -0.0020 (give or take 0.0034; 638), combined +0.0008 (0.0020; 620), assists +0.0035
+   (0.0010; 658). Not distinguishable from nothing overall; assists stays about three and a half give-or-takes ahead,
+   solo under one behind. E2 holds. Background, in-sample: all weeks +0.0046 (give or take 0.0017; t +2.6) on 4,727
+   lines.
+2. **The record.** Monday 0-1: Everette combined Under 4.5 (+115 theScore, +111 DraftKings, one bet; the model's own
+   chance 60%, the win chance 50%, the book's fair chance 44%) lost with 7 (4 solo, 3 assists). No A or B: of the 10
+   players' solo lines two were flagged (book share 58%+): Everette (3.5 on 4.5, 78%; the Under at -174 was a lean,
+   under water at the cautious chance) went Over with 4, Montaric Brown (2.5 on 3.5, 71%; a pass) went Under with 2.
+   **Decision H4 (the Stack) was committed at 00:31 UTC, sixteen minutes after the last pull, so Monday's board ran
+   without it.** Read back: Everette's solo Under 3.5 scores 4 of 4 Stack points (flagged, model 68%, expected at 84%
+   of the snaps, 2.85 against 3.5) at a win chance of 65.2% against -174's 63.5%: it would have been a Stack B, and
+   lost. H4 counts from week 15, so this is a note, not a count. No lock, no parlay (none is built). **Week 14 closed:
+   15-5, +9.40 at 1 a bet, +3.34 on 6.5 staked**: B 5-1, C 10-4 (H2 5-3, H3 5-1).
+   - **Since the engine: 123-100 (55%, likely range 46% to 64%), +15.13 at 1 a bet (+6.8%), +6.78 on 83.3 staked
+     (+8.1%); the win chance said 57%.** A 14-10 (58%, 38% to 76%; -0.08), B 28-13 (68%, 52% to 81%; +11.96), C
+     81-77 (51%, 42% to 61%; +3.25). B ahead of C; A behind B (no A since week 12); all three ranges overlap. The
+     replays gave A 75%, B 66%, combined-Under C 59%.
+   - **Combined-Under C picks (H2, from week 13): Monday 0-1; 8-8 (50%, 27% to 73%; 16 of 40).** Week 14 5-3.
+   - **H3 assists-Over C picks (from week 14): none on Monday; 5-1 (83%, 42% to 97%; 6 of 40).**
+   - Side and market: Under solo 64-48 (+9.46), Under combined 23-16 (+5.91), Under assists 12-12 (-0.35), Over
+     assists 14-11 (+3.64), Over solo 6-9 (-3.18), Over combined 4-4 (-0.35). Position: LB 59-52 (+2.94), S 30-22
+     (+7.80), CB 27-18 (+5.79), DL 7-8 (-1.40).
+   - Locks: none (no A). 6-1 since the engine; 16-5 to date, +6.91. Assists picks since the engine: 26-23 (Overs
+     14-11, Unders 12-12).
+   - **Sleepers: none on Monday.** All since frozen 52-42: solo Unders 30-20 (A 19-9, B 10-8, C 1-3; C off the list
+     since 2026-12-05), combined Overs 22-22 (off).
+   - **The C leans, 1 unit each: Monday 0-2 (-2.00).** **Assists Unders 0-1** (Everette Under 1.5 at +102, 3),
+     solo Unders 0-1 (Josh Hines-Allen Under 1.5 at +136, 2). **Week 14 closed 17-16 (-0.07).** Since 2026-11-24
+     (weeks 12 to 14): 78-77, -7.67 (one void). By kind: **assists Unders 27-19 (+4.24)**, assists Overs 3-2 (+0.48;
+     staked since 12-07), solo Unders 29-29 (-0.44), combined Unders 4-5 (-1.83), solo Overs 13-14 (-4.32), combined
+     Overs 2-8 (-5.80).
+   - **Stakes:** Monday 0.25 units, all on its one game, -0.25. Week 14 by slate day: Thursday 0.25 (+0.35), Sunday
+     6.0 (+3.24), Monday 0.25 (-0.25). No slate day lost more than 15 units.
+3. **Calibration since the engine (223 bets).** The win chance said 48 / 52 / 57 / 62 / 67 / 72% and hit 41 / 54 /
+   66 / 60 / 53 / 50% (37 / 57 / 44 / 45 / 32 / 8); overall said 57%, hit 55%. The model's own chance said 52 / 58 /
+   63 / 67 / 75 / 83% and hit 39 / 55 / 62 / 58 / 60 / 67% (41 / 38 / 39 / 45 / 57 / 3); overall said 64%, hit 55%.
+   Two points high on the win chance, nine on the model's own, the gap at 65% and above (open issue 24a). Week 14:
+   the win chance said 55% and 75% hit.
+4. **Luck or skill (luck table, week 14 closed):** Unders 14 picks hit 71% where 50% of 403 lines went Under: lift
+   +22, beat the close 50%; Overs 6 picks hit 83% where 51% went Over: lift +32, beat the close 100% (few picks).
+   "We picked well" on both. **The board, no model (week 14 closed): the Over won 50% on solo (the book's fair chance
+   50%), 51% on combined (50%), 54% on assists (49%).** Monday's own board: combined went Over 2 of 10 (fair 49%),
+   solo 5 of 10 (50%), assists 6 of 10 (53%); the one combined Under picked was one of the two that went Over. So the
+   week's level was neutral and the profit was selection; the lift and the record agree, the close agrees for the
+   Overs only, and the close is not read until open issue 12 is settled. One week is one week.
+5. **Conditions on trial** (weekly log): H1 A 24 of 30, 14-10: running (needs 4 of the next 6, and must pass B). H1 B
+   40 of 40, 27-13: holds (read 2026-12-14). H1 C and the unflagged solo Unders: applied 2026-11-24. **H2
+   combined-Under C picks 16 of 40, 8-8 (50%): running** (fails at 40 with 21 wins or fewer; needs 14 of the next
+   24). **H3 assists-Over C picks 6 of 40, 5-1: running** (needs 15 of the next 34). **H4 Stack B picks 0 of 40:
+   running from week 15.** E4 20 of 30, 13-7. E5 locks 7, 6-1. E6 Overs 40 of 40, 18-22: "read it now"; every Over
+   but H3's is a lean since 11-24 (the candidate in effect). S3 "read it now": not met (the ladder +8.1% a unit staked
+   against +6.8% at one size). E2 holds (+0.0008). Nothing at its count that is not applied, passed, held or closed.
+6. **Candidates in the shadow, since week 10** (1,916 lines, 5 weeks): the flat weight of 0.5 +0.0003 (give or take
+   0.0002; t +1.6); the centred combined gap -0.0002 (t -0.7); the solo level for lined players -0.0003 (t -1.0). None
+   clears R6's two standard errors. None adopted.
+7. **The misses (Monday's one; box score from the grading, snaps from the stats feed, `data/cache/projections.csv` as
+   of the pre-kickoff run):** none within one tackle; one blown. **Daylen Everette, 7 combined on 4.5** (model 4.16):
+   64 snaps (100%) against about 53 expected (84% of 63.25), about 21% more, worth about 0.9 of the 2.8 tackles over
+   his projection. He carried the new-role flag (98% the game before against 54% for the season), which put him on
+   the checklist and widened his spread; the snaps explain about a third of the miss, the rest cannot be shown.
+8. **Internal validation** (scratch daily, 34,325 games, 825 projections for week 15; level for lined players
+   combined 1.006, assists 1.037). Final projection against the factor model, deviance: 2024 1.4079 against 1.4420,
+   2025 1.3404 against 1.3926, 2026 1.3198 against 1.3769; overall -0.0469 (t -12.7), regulars -0.0145 (t -2.8).
+   Regulars' bias +0.024 overall, +0.119 in 2026. **Protocol flag, unchanged: "role-shift factors: a candidate
+   again"** (regulars -0.0322, t -2.20 on 431); the full test of 2026-12-07 did not agree (P3), so it stays out. No
+   factor in the model "hurts"; snap trend t -2.1 on everyone, -0.8 on regulars (stays out). Next man up: 1,034
+   games, 12% low. Tails 5.4% below the 5th percentile, 4.7% above the 95th.
+9. **Open issues 1 to 6:** (1) +0.0008 (t +0.5) on 1,916 lines; week 14 the best live week. (2) the model below the
+   book: Monday's combined board went Under 8 of 10 and the model's Under on the one it picked was wrong; 2026
+   regulars' bias +0.12 a game. (3) A 14-10, B 28-13, C 81-77: B over C holds; no A for two weeks. (4) linemen: no
+   bet on Monday; DL 7-8. (5) next man up: no pick. (6) Overs: none on Monday; H3 5-1.
+10. **What changed:** nothing; rule changes are the owner's. **For the owner:** (a) H4 starts counting in week 15
+    (0 of 40); Monday's board predates it by sixteen minutes. (b) Open issue 21's assists decision (due after week
+    13) is still open: the assists-Under leans are 27-19 (+4.24) since 11-24. (c) The live pulls ran all three
+    Monday slots on the new key.
+
+    Watch in week 15: H4's first Stack B picks (and that the Plays tab shows them as B at 0.5); H2 (16 of 40, needs
+    14 of 24); H3 (6 of 40); A to 30 (needs 4 of 6); whether week 14's turn of the scoreboard holds.
 
 **Sunday's slate (written Monday 2026-12-14, 8:50 am MST). Thirteen games on Sunday (no Friday or Saturday game);
 Monday's game (Steelers at Jaguars) is added on Tuesday. 14-4: +9.02 units at 1 a bet, +3.24 on 6.0 staked. B 5-1,
