@@ -168,7 +168,8 @@ _CS = _E.get("c_stake") or {}
 _CS2 = _E.get("c_stake2") or {}
 _cst1 = lambda b: bool(_CS) and b["market"] == _CS["market"] and b["side"] == _CS["side"] and pd.notna(b.get("under_odds" if b["side"] == "Under" else "over_odds")) and float(b["under_odds" if b["side"] == "Under" else "over_odds"]) >= _CS["min_odds"]   # a C kept staked since 2026-11-30
 _cst = lambda b: _cst1(b) or (bool(_CS2) and b["market"] == _CS2["market"] and b["side"] == _CS2["side"])      # and the assists Overs since 2026-12-07
-check(all((b["edge_low"] >= _E["pick_edge_low"] - 1e-9) == (b["tier"] == "pick") or b.get("status") or b["n_prev"] < C.MIN_GAMES_FOR_PICK or _guard(b) or _c_lean(b) for b in priced)
+_stk = lambda b: bool(b.get("stack_pick"))        # a Stack B since 2026-12-14: a pick without the cautious edge (config.ENGINE["stack"])
+check(all((b["edge_low"] >= _E["pick_edge_low"] - 1e-9) == (b["tier"] == "pick") or b.get("status") or b["n_prev"] < C.MIN_GAMES_FOR_PICK or _guard(b) or _c_lean(b) or _stk(b) for b in priced)
       and all((b["ev"] >= _E["lean_edge"] - 1e-9 and b["edge_low"] < _E["pick_edge_low"]) or _c_lean(b) for b in priced if b["tier"] == "lean")
       and (not _E.get("c_as_lean") or (all((b.get("grade") in ("A", "B") or (b.get("grade") == "C" and _cst(b))) and b.get("stake") for b in priced if b["tier"] == "pick")
                                        and all(b.get("stake") is None for b in priced if b["tier"] == "lean") and not any(_cst(b) for b in priced if _c_lean(b))))
@@ -482,6 +483,15 @@ _sh = _EV._shadow(_sv, C.ENGINE)
 _pm = np.clip([M.p_over(m, 1.2, 4.5) for m in _sv.proj_model], 0.02, 0.98); _lgt = lambda p: np.log(p / (1 - p)); _sgm = lambda z: 1 / (1 + np.exp(-z))
 _bc, _bs = M.engine_betas("combined")[0], M.engine_betas("solo")[0]
 _ratio_solo = min(C.LINED_LEVEL["clip"][1], 1 + (10.0 - 5.0) / 5.0 * 1 / (1 + C.SHADOW["level_shrink"]))          # week 1's solo line came in at twice its projection
+# the Stack (decision H4): every Stack B is a solo Under scoring its points, priced so the win chance beats the price, graded B
+# and staked as one; with the rule on, the synthetic board has some
+_SK = _E.get("stack") or {}
+_stks = [b for b in priced if b.get("stack_pick")]
+_left = [b for b in priced if _SK and C.market_kind(b["market"]) == "solo" and b["side"] == "Under" and b["tier"] != "pick" and (b.get("stack") or 0) >= _SK["min_points"]
+         and b["ev"] >= 0 and not b.get("status") and b["n_prev"] >= C.MIN_GAMES_FOR_PICK and not b.get("misfit") and "next man up" not in str(b.get("why"))]
+check((not _SK and not _stks) or (all(C.market_kind(b["market"]) == "solo" and b["side"] == "Under" and b["tier"] == "pick" and b.get("grade") == "B" and b.get("stake")
+                                      and (b.get("stack") or 0) >= _SK["min_points"] and b["ev"] >= -1e-9 and "the Stack:" in str(b.get("why")) for b in _stks) and not _left),
+      f"a Stack pick is a solo Under at {_SK.get('min_points')}+ points whose price beats the win chance, staked as a B, and no such line is left unstaked ({len(_stks)} on the board)")
 # since 2026-12-07 assists have their own level (config.LINED_LEVEL), set by the daily beside the combined one; every line is
 # priced with its own market's level, and the day's levels are what the daily set on the projections
 _Pl = pd.read_csv(tmp / "data/cache/projections.csv")
@@ -548,7 +558,7 @@ check(_era["bets"] == 4 and _era["wins"] == 2 and _era["losses"] == 2 and _era["
       and len(_era["by_week"]) == 2 and _wt["A picks"]["n"] == 2 and _wt["A picks"]["of"] == 30 and _wt["A picks"]["state"] == "running" and abs(_wt["A picks"]["model_said"] - 0.725) < 1e-9
       and _wt["B picks"]["n"] == 1 and _wt["B picks"]["wins"] == 1 and _wt["C picks"]["n"] == 1 and _wt["Over picks"]["n"] == 1 and _wt["Locks"]["wins"] == 1 and _wt["Locks"]["losses"] == 1 and _wt["Locks"]["state"] == "running"
       and _era["locks"]["bets"] == 2 and {g["grade"] for g in _era["by_grade"]} == {"A", "B", "C"} and sum(c["bets"] for c in _era["calibration"]) == 4
-      and _none["bets"] == 0 and len(_none["watches"]) == 10 and _wt["Combined Under C picks"]["state"] == "running" and _wt["Assists Over C picks"]["state"] == "running" and all(w["state"] == "running" for w in _none["watches"])
+      and _none["bets"] == 0 and len(_none["watches"]) == 11 and _wt["Combined Under C picks"]["state"] == "running" and _wt["Assists Over C picks"]["state"] == "running" and _wt["Stack B picks"]["state"] == "running" and all(w["state"] == "running" for w in _none["watches"])
       and _wt["Solo Under picks on an unflagged line"]["n"] == 0 and _wt["Stakes by grade"]["n"] == 4 and _wt["Stakes by grade"]["state"] == "running"
       and {w["name"]: w for w in G.engine_era(_ep.assign(week=[9, 10, 11, 12, 13, 13], result=["Win", "Win", "Loss", "Win", "Loss", "Win"]))["watches"]}["Stakes by grade"]["state"] == "read it now",
       f"the record since the engine leaves out the weeks before it and counts each condition of the decision register ({_era['wins']}-{_era['losses']}, {len(_era['watches'])} conditions)")

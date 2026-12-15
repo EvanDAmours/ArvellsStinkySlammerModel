@@ -326,6 +326,21 @@ in-sample. The full write-up is Research round 11.
   graded, they go back to leans (`c_stake2=None`); the level stays unless it is found to hurt the assists scoreboard
   by two give-or-takes. Replays of past seasons run with every level at 1 (`tools/season_test.py`: the line log holds
   this season only), so their assists Overs read without it; the evidence above is the closing-line test.
+- **H4. The Stack: a solo Under the engine does not stake is a B pick when it scores 3 of 4 points at a price that
+  beats the win chance** (since 2026-12-14, the owner's go-ahead after week 14: "some of these picks should have been
+  As to reflect our true intel"; `config.ENGINE["stack"]`, 0.5 units). The points: the book's solo line flagged (58%+
+  of its own combined), the model's own chance 55%+, expected under 95% of the snaps, the model's number half a tackle
+  or more under the line. Written down as an experiment on 2026-12-13 before week 14's Sunday (changelog), where the
+  list went 9-0. Evidence, every closing solo line, one unit at the best price: Stack 3+ +12.0 / +19.6 / +13.7 / +8.5%
+  a bet (2024 / 2025 / 2026 weeks 4-9 / live weeks 10-13); at a price that beats the engine's win chance +13.4 /
+  +21.8 / +19.4 / +12.7%, and worse than it +6.6 / -1.6 / -9.4 / -4.3%. **The ones not already A or B** (what the rule
+  adds): 143-83 (63.3%, +10.6%), 81-39 (67.5%, +18.8%), 39-22 (63.9%, +9.6%), 38-24 (61.3%, +11.3%); A and B with
+  them gain units in every period at about the same hit rate (63.6 to 63.5%, 67.0 to 67.1%, 71.2 to 68.1%, 63.0 to
+  62.0%). Of those added, the flagged ones pay in all four (+10.5 / +21.4 / +16.2 / +4.4%); the unflagged lose in 2026
+  weeks 4-9 on 16 (-9.1%) and pay in the other three: adopted as written down. They hit like B, not A: the grade
+  is B. Not changed with it: no C pick moves to A (the combined Unders the model is surest of do not hit better: 70%+
+  67 / 59 / 25 / 63% against 54 / 67 / 73 / 58% under it). Revert ("Rules on trial", from week 15): under 56.5% (the
+  break-even at -130, their usual price) over their first 40 graded, they go back to leans (`stack=None`).
 - **E4 (replaced by H1). Grades: B at a cautious edge of 2%+, A with a model chance of 70%+ and a clear checklist.** The closing
   lines: 13-6. Replay of weeks 7 to 9: A 10-6, B 20-21, C 73-58: the order is not there yet (ranges overlap).
   Built only from numbers that cannot improve with the book's agreement (rule 5 above). Provisional.
@@ -2482,6 +2497,33 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 ## Changelog
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
+
+### 2026-12-14, evening (decision H4: the Stack's solo Unders are B picks)
+
+**Why.** Week 14 went 15-4 (+3.59 units at the stakes; B 5-1, C 10-3) with no A, and the Stack list written down
+before Sunday went 9-0 (the recommended ones; 2-4 on those flagged to skip at a price worse than fair). The owner: "We
+need to adjust ... some of these picks should have been As to reflect our true intel. There's no way we got this
+lucky off that many Cs." The C picks' 10-3 is about a one-in-ten week at their 58% (not a reason to call them A: the
+model's surest combined Unders do not hit better); the Stack's leans were the intel left on the table.
+
+**What.** `config.ENGINE["stack"]`; `model.price_lines` scores every solo Under (`stack`, 0 to 4) after the other
+grades are set and makes a B of one the engine does not stake at 3+ points with the win chance beating the price,
+unless he is out or doubtful, has too few games, is the next man up the share model expects under 60%, or the line
+is a misfit; its card names the points. "Rules on trial" gains H4 (from week 15). The site's grade legend says so.
+Evidence and revert: decision H4.
+
+**Checked.** Smoke test (a Stack B is a solo Under at 3+ points priced to beat the win chance, staked as a B, and no
+unguarded such line is left unstaked; eleven conditions on trial; the synthetic board has no Stack pick to add, its
+3+ solo Unders are all A or B already). Week 14 replayed with the rule on the real board (`tools/replay_five.py`):
+B 12-3 (+6.2u) against the 5-1 that ran, the Stack adding CJ Allen, Jihaad Campbell, Quincy Williams, Roger
+McCreary, A.J. Haulcy, Demetrius Knight Jr., Nick Bolton, Julian Love (at 3.5 on the first pull), and others.
+Browser test, both widths. The replays rewritten (`data/replay_seasons.json`, `data/retro_five.json`): every pick at
+the stakes 2024 554-365 (+51.4u, from +39.6u), 2025 490-256 (+85.6u, from +79.1u), 2026 weeks 4-9 165-92 (+23.0u,
+from +21.2u); B 282-158 (64%), 271-146 (65%), 86-47 (65%), about 28 a week against 17. Like with like (2026 weeks 4-9
+replayed the same evening with `stack=None`): +19.5u without, +23.0u with; 75 picks added. Four A picks of that
+replay are counted as Stack Bs instead (Turner, Davis, Nohl Williams, Oluokun; 3-1): the player was a Stack B at an
+earlier pull and an A at a later one, and one bet per player, market and side keeps the first (decision R2), so the
+earlier half-unit B holds the slot. Small and in the rule's favour on units; noted, not changed.
 
 ### 2026-12-13, afternoon (the credits reinforce the alternate lines: DraftKings' ladders for 2024 and 2025, and 2023 finished)
 

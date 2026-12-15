@@ -220,7 +220,13 @@ ENGINE = dict(beta=0.5, beta_low=0.25,
               # 2026-12-07 (owner's go-ahead, decision H3): the C picks that are assists Overs, priced with the assists level
               # (LINED_LEVEL), are staked C picks too. On the closing lines with the level as the daily sets it: +2.4% a bet (96;
               # 2024), +40.8% (69; 2025), +21.8% (53; 2026 weeks 4-9), +13.8% (40; weeks 10-13 live). None restores them to leans.
-              c_stake2=dict(market="player_assists", side="Over"))
+              c_stake2=dict(market="player_assists", side="Over"),
+              # 2026-12-14 (owner's go-ahead after week 14, decision H4): the Stack. A solo Under the engine does not stake, scoring
+              # min_points of four (the book's solo line flagged; the model's own chance `model`+; expected under `snaps` of the
+              # snaps; the model's number `gap`+ under the line) at a price that beats the engine's win chance, is a B pick. The ones
+              # not already A or B: +10.6% a bet (226; 2024), +18.8% (120; 2025), +9.6% (61; 2026 weeks 4-9), +11.3% (62; weeks
+              # 10-13); week 14, listed before kickoff, 9-0. None turns it off.
+              stack=dict(min_points=3, model=0.55, snaps=0.95, gap=0.5))
 FROZEN_UNTIL = "2026-11-30"          # evidence rule: no bar, weight or cap in ENGINE, STAKE, FACTORS or GBM changes before this date unless a defect
                                      # is found; candidates are tested in the shadow on data/lines_log.csv and reported, not adopted. It was 2026-12-08;
                                      # the owner lifted the freeze on 2026-11-30 after week 12 (decision R4)

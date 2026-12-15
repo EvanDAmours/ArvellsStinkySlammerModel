@@ -1594,6 +1594,17 @@ def price_lines(lines, P, segments=None, blend=None):
         c_lean = tier == "pick" and grade == "C" and bool(e_.get("c_as_lean")) and not c_staked
         if c_lean:
             tier, pick, grade = "lean", "Pass", None
+        # the Stack (config.ENGINE["stack"], since 2026-12-14, decision H4): a solo Under the engine does not stake becomes a B when it
+        # scores enough of four points and its price beats the engine's own win chance; the guards above still bar it
+        st_, stack_pts, stack_pick = e_.get("stack") or {}, None, False
+        if st_ and solo and side == "Under":
+            sp_v = p.get("share_pred", np.nan)
+            stack_pts = (int(bool(hole)) + int(p_model_side >= st_["model"]) + int(pd.notna(sp_v) and float(sp_v) < st_["snaps"])
+                         + int(line - mu_model >= st_["gap"]))
+            stack_pick = (tier != "pick" and stack_pts >= st_["min_points"] and ev >= 0
+                          and not (flagged or thin or blind_under or misfit))
+            if stack_pick:
+                tier, pick, grade, c_lean = "pick", "Under", "B", False
         by_hole = e_.get("a_rule") == "hole"
         not_a = tier == "pick" and grade != "A" and sleeper == side and (bool(block) or r.market not in C.A_GRADE_MARKETS) and (hole_under or not by_hole)   # an A but for the checklist or the market
         num = f"win chance {p_side:.0%} against {1 / dec:.0%} to break even at this price ({ev:+.0%}); at the cautious chance {p_low:.0%} ({edge_low:+.0%}). Model alone {p_model_side:.0%}, the book's fair price {fair_side:.0%}"
@@ -1643,6 +1654,11 @@ def price_lines(lines, P, segments=None, blend=None):
                 why += "; not lock-eligible: " + ", ".join(block)
             if not_a:
                 why += f"; a sleeper on this side too, which would make it an A, shown as a {grade}: " + ("the lock checklist is not clear" if block else "this market cannot carry an A yet")
+            if stack_pick:
+                pts = [t for ok, t in ((hole, "the book's solo line set high"), (p_model_side >= st_["model"], f"the model's own chance {p_model_side:.0%}"),
+                                       (pd.notna(p.get("share_pred", np.nan)) and float(p.get("share_pred")) < st_["snaps"], f"expected at {float(p.get('share_pred', np.nan)):.0%} of the snaps"),
+                                       (line - mu_model >= st_["gap"], f"the model's number {mu_model:.1f}, {line - mu_model:.1f} under the line")) if ok]
+                why += f"; the Stack: {stack_pts} of 4 ({', '.join(pts)}) at a price that beats the win chance: that is what makes this a B"
         if sleeper:
             why += f"; sleeper ({sleeper}, grade {s_grade}): the model's own number is {mu_model:.1f} against a line of {line:g}"
         # the book's own solo share, named on the card (config.HOLES; MODEL_LOG decision H1): it sets the grade of a solo Under
@@ -1650,7 +1666,7 @@ def price_lines(lines, P, segments=None, blend=None):
             own_txt = f" (he has made {own_share:.0%} of his tackles solo)" if own_share is not None else ""
             why += (f"; solo share: the book's solo line is {book_share:.0%} of its own combined line for him{own_txt}, and solo Unders on lines "
                     f"at {C.HOLES['book_share']:.0%} or more have won about two in three over the last two seasons"
-                    + (": that is what makes this a " + str(grade) if by_hole and grade in ("A", "B") else "" if by_hole else " (a measurement on trial, in no grade)"))
+                    + (": that is what makes this a " + str(grade) if by_hole and grade in ("A", "B") and not stack_pick else "" if by_hole else " (a measurement on trial, in no grade)"))
         lg_steps, lg_text = logic_steps(p, kind)
         mu_eng = implied_mean(po, phi_use, line)                       # the engine's win chance read back as a number of tackles
         mkt_mean = implied_mean(fair, phi_use, line)                   # the book's fair price read back the same way
@@ -1658,7 +1674,7 @@ def price_lines(lines, P, segments=None, blend=None):
         rows.append({**base, **ident, "proj": float(mu_eng), "proj_model": mu_model, "level": level, "misfit": bool(misfit), "share_gap": share_gap, "mkt_mean": float(mkt_mean),
                      "exp_opps": None if pd.isna(p.get("exp_opps", np.nan)) else float(p.get("exp_opps")),
                      "mkt_line": float(r.mkt_line), "books_n": int(r.books_n), "phi": phi_use, "model_over": po, "model_over_low": po_low, "model_over_own": po_model, "market_over": fair,
-                     "ev": ev, "side": side, "far_from_line": bool(far_from_line),
+                     "ev": ev, "side": side, "far_from_line": bool(far_from_line), "stack": stack_pts, "stack_pick": bool(stack_pick),
                      "p_claim": float(p_side), "p_low": float(p_low), "p_model": float(p_model_side), "claim_ev": float(ev), "edge_low": float(edge_low),
                      "kelly_low": kelly_fraction(p_low, dec), "tier": tier, "segment": f"{side} {kind} {p.group}",
                      "pick": pick, "why": why, "signal_fade": bool(fade), "signal_role": role, "status": p.status,
