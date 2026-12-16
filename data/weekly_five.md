@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-15 10:18 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-16 10:17 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 16-5 (76%), +6.91 units, 0 pending.**
 
@@ -77,7 +77,7 @@ All plays by side: our hit rate against the share of every closing line on the b
 | 2026 wk 11 | Over | 15 | 40% | 57% | 45% of 349 lines | -5% | 100% | nothing added |
 | 2026 wk 11 | Under | 55 | 60% | 57% | 56% of 349 lines | +4% | 58% | the market went our way |
 | 2026 wk 12 | Under | 21 | 57% | 62% | 52% of 490 lines | +5% | 60% | we picked well |
-| 2026 wk 13 | Under | 14 | 36% | 58% | 45% of 336 lines | -9% | 60% | we picked badly |
+| 2026 wk 13 | Under | 14 | 36% | 58% | 46% of 336 lines | -10% | 60% | we picked badly |
 | 2026 wk 14 | Over | 6 | 83% | 58% | 51% of 403 lines | +32% | 100% | we picked well (few picks) |
 | 2026 wk 14 | Under | 14 | 71% | 53% | 50% of 403 lines | +22% | 50% | we picked well |
 
@@ -110,24 +110,24 @@ The chance each gives the Over on every line the model had a number for, picked 
 | wk 10 | 380 | 0.6821 | 0.6964 | 0.6838 | -0.0018 |
 | wk 11 | 338 | 0.6823 | 0.6849 | 0.6802 | +0.0021 |
 | wk 12 | 470 | 0.6820 | 0.6927 | 0.6832 | -0.0012 |
-| wk 13 | 332 | 0.6816 | 0.6943 | 0.6830 | -0.0015 |
+| wk 13 | 332 | 0.6820 | 0.6921 | 0.6825 | -0.0005 |
 | wk 14 | 396 | 0.6799 | 0.6741 | 0.6737 | +0.0063 |
-| All weeks | 4727 | 0.6834 | 0.6834 | 0.6788 | +0.0046 (give or take 0.0017; t +2.6) |
-| **Since week 10 (out of sample)** | 1916 | 0.6816 | 0.6885 | 0.6808 | **+0.0008 (give or take 0.0016; t +0.5)** |
+| All weeks | 4727 | 0.6834 | 0.6832 | 0.6787 | +0.0047 (give or take 0.0017; t +2.7) |
+| **Since week 10 (out of sample)** | 1916 | 0.6816 | 0.6881 | 0.6807 | **+0.0009 (give or take 0.0015; t +0.6)** |
 
-By market, all weeks: assists +0.0060 (give or take 0.0013) on 1623 lines; combined +0.0016 (give or take 0.0015) on 1536 lines; solo +0.0061 (give or take 0.0038) on 1568 lines.
-By market, since week 10: assists +0.0035 (give or take 0.0010) on 658 lines; combined +0.0008 (give or take 0.0020) on 620 lines; solo -0.0020 (give or take 0.0034) on 638 lines.
+By market, all weeks: assists +0.0060 (give or take 0.0013) on 1623 lines; combined +0.0018 (give or take 0.0015) on 1536 lines; solo +0.0061 (give or take 0.0038) on 1568 lines.
+By market, since week 10: assists +0.0035 (give or take 0.0010) on 658 lines; combined +0.0013 (give or take 0.0017) on 620 lines; solo -0.0020 (give or take 0.0034) on 638 lines.
 
 The engine's side on every line at the best closing price, by tier (all weeks):
 
 | Tier | Lines | Record | Hit | Likely range | Chance said | Return a bet |
 | --- | --- | --- | --- | --- | --- | --- |
-| Picks, B or better | 456 | 268-188 | 59% | 53% to 64% | 59% | +16.3% |
+| Picks, B or better | 456 | 269-187 | 59% | 53% to 65% | 59% | +16.8% |
 | Picks, C | 411 | 232-179 | 56% | 50% to 62% | 57% | +7.3% |
 | Leans (not staked) | 739 | 392-347 | 53% | 48% to 58% | 54% | +1.3% |
 | No pick | 3121 | 1647-1474 | 53% | 49% to 57% | 52% | -2.0% |
 
-Calibration of the engine's chance (its side on every line, all weeks): said 42%, hit 41% (521); said 48%, hit 46% (1054); said 53%, hit 53% (1160); said 57%, hit 58% (1073); said 62%, hit 65% (642); said 68%, hit 66% (277).
+Calibration of the engine's chance (its side on every line, all weeks): said 42%, hit 41% (521); said 48%, hit 46% (1054); said 53%, hit 54% (1160); said 57%, hit 58% (1073); said 62%, hit 65% (642); said 68%, hit 66% (277).
 
 ### Candidates in the shadow
 
@@ -135,8 +135,8 @@ Scored on the same lines and never used for a pick. Their numbers were fixed on 
 
 | Candidate | Log-loss | Against the engine, all weeks (in-sample included) | Since the engine, out of sample |
 | --- | --- | --- | --- |
-| The flat weight of 0.5 in both markets (the rule until 2026-11-09) | 0.6789 | -0.0002 (give or take 0.0002; t -0.7) | +0.0003 (give or take 0.0002; t +1.6) on 1916 lines, 5 week(s) |
-| The combined gap centred on the week's own mean | 0.6791 | -0.0003 (give or take 0.0002; t -1.4) | -0.0002 (give or take 0.0003; t -0.7) on 1916 lines, 5 week(s) |
+| The flat weight of 0.5 in both markets (the rule until 2026-11-09) | 0.6789 | -0.0001 (give or take 0.0002; t -0.6) | +0.0004 (give or take 0.0001; t +2.6) on 1916 lines, 5 week(s) |
+| The combined gap centred on the week's own mean | 0.6791 | -0.0003 (give or take 0.0002; t -1.4) | -0.0002 (give or take 0.0003; t -0.8) on 1916 lines, 5 week(s) |
 | The level for lined players on solo lines too | 0.6787 | +0.0001 (give or take 0.0002; t +0.3) | -0.0003 (give or take 0.0003; t -1.0) on 1916 lines, 5 week(s) |
 
 ### The whole board, no model
@@ -304,7 +304,7 @@ Every closing line of the week: how often the Over won, against the chance the b
 | 2026 wk 12 | combined | 170 | 46% | 49% |
 | 2026 wk 12 | solo | 160 | 48% | 49% |
 | 2026 wk 13 | assists | 112 | 54% | 49% |
-| 2026 wk 13 | combined | 113 | 51% | 50% |
+| 2026 wk 13 | combined | 113 | 50% | 50% |
 | 2026 wk 13 | solo | 111 | 59% | 50% |
 | 2026 wk 14 | assists | 134 | 54% | 49% |
 | 2026 wk 14 | combined | 134 | 51% | 50% |
@@ -366,11 +366,11 @@ Conditions of the decision register on trial:
 | H1 Solo Under picks on an unflagged line | The other half of the hole: 207-165 replayed, 48-54 on the 2026 weeks. Read at 40: under 52.4%, they stop being picks. | 40 of 40 picks | 17-23 | 42% | 26% to 60% | 61% | applied 2026-11-24 |
 | S3 Stakes by grade | A 1 unit, B 0.5, C 0.25. Read after week 13: the units won at these stakes against the same picks at one size. | 223 picks | 123-100 | 55% | 46% to 64% | 64% | read it now |
 | E5 Locks | The target is 70% over the season. | 7 picks | 6-1 | 86% | 48% to 98% | 74% | running |
-| E2 The engine's weight (0.65 solo, 0.35 combined) | Moved toward the book if the engine's margin over the book since week 10 is negative by more than twice its give or take, read after week 13; raised only by the same test. | 5 of 4 weeks |  |  |  |  | holds: margin +0.0008, give or take 0.0031 |
+| E2 The engine's weight (0.65 solo, 0.35 combined) | Moved toward the book if the engine's margin over the book since week 10 is negative by more than twice its give or take, read after week 13; raised only by the same test. | 5 of 4 weeks |  |  |  |  | holds: margin +0.0009, give or take 0.0031 |
 
 ## All plays to date (every rule set)
 
-**Record 323-283 (53%, likely range 47% to 59%), +15.27 units at 1 a bet.** No-vig closing-line value -2.67 points (give or take 0.23) on 619 bets.
+**Record 323-283 (53%, likely range 47% to 59%), +15.27 units at 1 a bet.** No-vig closing-line value -2.67 points (give or take 0.23) on 619 bets. Later stat corrections counted and not applied: 1.
 
 | Grade | Record | Hit | Likely range | Chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
