@@ -715,6 +715,9 @@ and C9. What remains, and what the rebuild itself turned up:
    picks 14-4 on Sunday, 123-99 to date, +16.13 at 1 a bet, +7.03 on 83.1 staked. Week 14 closed (2026-12-15):
    since the engine +0.0008 (give or take 0.0016; t +0.5) on 1,916 lines, solo -0.0020, combined +0.0008, assists
    +0.0035; week 14 +0.0063; picks 15-5 in the week, 123-100 to date, +15.13 at 1 a bet, +6.78 on 83.3 staked.
+   Week 15's Thursday (2026-12-18): since the engine +0.0009 (give or take 0.0015; t +0.6) on 1,943 lines, solo
+   -0.0019, combined +0.0011, assists +0.0033; picks 0-2 on the slate, 123-102 to date, +13.13 at 1 a bet, +5.53 on
+   84.6 staked. The flat weight of 0.5 in the shadow: +0.0003 over the engine (t +2.4), at R6's bar on its face.
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -752,7 +755,9 @@ and C9. What remains, and what the rebuild itself turned up:
    against C's 45-55: holds, B and C stay apart**; C 81-76; H2 8-7 (15 of 40); H3 5-1 (6 of 40); C leans 17-11 on
    Sunday, 78-75 since 11-24 (assists Unders 27-18, +5.24). Week 14 closed (2026-12-15): A 14-10, B 28-13, C 81-77;
    H2 8-8 (16 of 40; Everette lost Monday); H3 5-1 (6 of 40); H4 0 of 40 (from week 15); C leans 0-2 on Monday,
-   78-77 since 11-24 (assists Unders 27-19, +4.24).
+   78-77 since 11-24 (assists Unders 27-19, +4.24). Week 15's Thursday (2026-12-18): A 14-11 (25 of 30; Sigle lost;
+   at 5-0 it would be 63%, behind B's 68%), B 28-13, C 81-78; H2 8-8 (16 of 40); H3 5-2 (7 of 40; Buckner lost); H4
+   0 of 40; no C lean.
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
@@ -1047,6 +1052,112 @@ the record is the week evidence about the model.
 Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem starts from the scoreboard (Track
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
+
+### Week 15, opened Friday 2026-12-18 with Thursday's slate (standing post-mortem; measures only, nothing changed)
+
+**Thursday's slate (written Friday 2026-12-18, 8:30 am MST). One game, 49ers at Chargers (Thursday 7:15 pm). Two staked
+picks, both lost: Marques Sigle solo Under 3.5 (-153, DraftKings; A, 1 unit) with 6, and DeForest Buckner assists Over
+1.5 (-106, DraftKings; H3's C, 0.25) with 1. 0-2, -2.00 at 1 a bet, -1.25 on 1.25 staked. No lock (Sigle's model
+chance 68.6%, under the 70% a lock needs), no H2 or H4 pick, no C lean, no parlay (none is built). Both losses were on
+the side the game's board ran against (its solo lines went Over 7 of 9, its assists lines Under 8 of 9); one game's
+board says nothing about the market's level. The scoreboard since week 10 is +0.0009 (give or take 0.0015; t +0.6):
+nothing either way. **New: the flat weight of 0.5 in the shadow now reads +0.0003 over the engine since week 10 (give
+or take 0.0001; t +2.4), positive in weeks 10 to 14 and negative on week 15's one game: on its face it meets R6's bar
+(two standard errors, three of four weeks). Adoption is the owner's; nothing is adopted (point 6). H1's A count is 25
+of 30 at 14-11: it needs 4 of the next 5 to reach 60%, and even 5-0 (19-11, 63%) would leave it behind B's 68%
+(point 5).** No slate day lost 15 units, no defect. Grading had landed: `data/weekly_five.md` generated 2026-12-18
+10:16 UTC, nine hours after kickoff (01:15 UTC). Three pulls priced the game (15:00 and 19:00 UTC on Thursday, and
+00:17 UTC, the hour before kickoff): 27 closing lines on 9 players at the last pull, 2 picks, 4 leans, 21 passes.
+Checked against a scratch daily (results.json, backtest.json; Python 3.13 venv with `requirements.txt`): every figure
+below matches the weekly log.
+
+1. **Scoreboard since week 10 (out of sample): 1,943 lines, book 0.6822, model alone 0.6888, engine 0.6813: the
+   engine is better than the book by 0.0009, give or take 0.0015 (t +0.6).** Thursday's 27 lines: -0.0039 (book
+   0.7219, model alone 0.7387, engine 0.7258; one game, a lopsided board). By market since week 10: solo -0.0019 (give
+   or take 0.0033; 647), combined +0.0011 (0.0016; 629), assists +0.0033 (0.0010; 667). Not distinguishable from
+   nothing overall; assists about three give-or-takes ahead, solo under one behind. E2 holds (+0.0009). Background,
+   in-sample: all weeks +0.0046 (give or take 0.0017; t +2.7) on 4,754 lines.
+2. **The record.** Thursday 0-2. Sigle solo Under 3.5 (A; the win chance 65%, the model's own 69%, the book's fair
+   57%; book share 64%, a sleeper A on a defence expected under 50 opportunities) lost with 8 combined, 6 solo, 2
+   assists. Buckner assists Over 1.5 (H3; win chance 56%, model 64%, fair 48%) lost with 2 combined, 1 solo, 1 assist.
+   **Week 15 so far: 0-2, -2.00 at 1 a bet, -1.25 on 1.25 staked**; the win chance said 61%.
+   - **Since the engine: 123-102 (55%, likely range 46% to 63%), +13.13 at 1 a bet (+5.8%), +5.53 on 84.6 staked
+     (+6.5%); the win chance said 57%.** A 14-11 (56%, 36% to 74%; -1.08), B 28-13 (68%, 52% to 81%; +11.96), C
+     81-78 (51%, 42% to 60%; +2.25). B ahead of C; A behind B (A's first loss since week 13, its first pick since
+     week 12); all three ranges overlap. The replays gave A 75%, B 66%, combined-Under C 59%.
+   - **Combined-Under C picks (H2, from week 13): none on the slate; 8-8 (50%, 27% to 73%; 16 of 40).**
+   - **H3 assists-Over C picks (from week 14): Thursday 0-1; 5-2 (71%, 35% to 92%; 7 of 40).**
+   - **H4 Stack B picks (from week 15): none on the slate (0 of 40).** The one unstaked solo Under the engine leaned
+     on, Fred Warner 4.5 (-135; 53% book share, expected at 97% of the snaps, the model 4.1), scores 1 Stack point.
+   - Side and market: Under solo 64-49 (+8.46), Under combined 23-16 (+5.91), Under assists 12-12 (-0.35), Over
+     assists 14-12 (+2.64), Over solo 6-9 (-3.18), Over combined 4-4 (-0.35). Position: LB 59-52 (+2.94), S 30-23
+     (+6.80), CB 27-18 (+5.79), DL 7-9 (-2.40).
+   - Locks: none (Sigle under 70%). 6-1 since the engine; 16-5 to date, +6.91. Assists picks since the engine: 26-24
+     (Overs 14-12, Unders 12-12).
+   - **Sleepers: Thursday 0-1** (Sigle, sleeper A, also the A pick). All since frozen 52-43: solo Unders 30-21 (A
+     19-10, B 10-8, C 1-3; C off the list since 2026-12-05), combined Overs 22-22 (off).
+   - **The C leans: none on the slate** (`data/leans.csv` has no week 15 row; the four leans of the last pull were
+     under water at the cautious chance, not "would be a C"). Since 2026-11-24 unchanged: 78-77, -7.67 (one void). By
+     kind: **assists Unders 27-19 (+4.24)**, assists Overs 3-2 (+0.48), solo Unders 29-29 (-0.44), combined Unders 4-5
+     (-1.83), solo Overs 13-14 (-4.32), combined Overs 2-8 (-5.80).
+   - **Stakes:** Thursday 1.25 units, all on its one game, returned -1.25. No slate day lost more than 15 units.
+3. **Calibration since the engine (225 bets).** The win chance said 48 / 52 / 57 / 62 / 67 / 72% and hit 41 / 54 /
+   64 / 59 / 53 / 50% (37 / 57 / 45 / 46 / 32 / 8); overall said 57%, hit 55%. The model's own chance said 52 / 58 /
+   63 / 67 / 75 / 83% and hit 39 / 55 / 60 / 57 / 60 / 67% (41 / 38 / 40 / 46 / 57 / 3); overall said 64%, hit 55%.
+   Two points high on the win chance, nine on the model's own, the gap at 65% and above (open issue 24a). Thursday:
+   said 61%, hit 0 of 2.
+4. **Luck or skill (luck table, week 15 so far):** 1 Under pick, 0%, where 52% of 27 lines went Under; 1 Over pick,
+   0%, where 48% went Over: "we picked badly (few picks)"; neither beat the close (no-vig CLV -3.4 and -3.1 points; the
+   close is not read until open issue 12 is settled). **The board, no model (one game, 9 lines a market): solo Over 78%
+   (book's fair 45%), combined 56% (49%), assists 11% (52%).** Both picks were on the side the game ran against, the
+   solo Under against a board that went Over 7 of 9 and the assists Over against one that went Under 8 of 9. One game
+   is no evidence about the model or the market's level.
+5. **Conditions on trial** (weekly log): **H1 A 25 of 30, 14-11 (56%, 36% to 74%): running.** It reaches 60% only at
+   4 of the next 5 (18-12); the register also asks it to beat B, and at 5-0 it would be 19-11 (63%) against B's 27-13
+   (68%) at its 40th and 28-13 now. Unless B falls, the read at 30 will say "back to the sleeper rule"
+   (`a_rule="sleeper"`): the owner's decision then, not before. H1 B 40 of 40, 27-13: holds (read 2026-12-14). H1 C
+   and the unflagged solo Unders: applied 2026-11-24. **H2 combined-Under C picks 16 of 40, 8-8: running** (fails at
+   40 with 21 wins or fewer; needs 14 of the next 24). **H3 assists-Over C picks 7 of 40, 5-2: running** (fails with
+   19 or fewer; needs 15 of the next 33). **H4 Stack B picks 0 of 40: running.** E4 21 of 30, 13-8. E5 locks 7, 6-1.
+   E6 Overs 40 of 40, 18-22: "read it now"; every Over but H3's is a lean since 11-24. S3 "read it now": not met (the
+   ladder +6.5% a unit staked against +5.8% at one size). E2 holds (+0.0009). Nothing at its count that is not
+   applied, passed, held or closed.
+6. **Candidates in the shadow, since week 10** (1,943 lines, 6 weeks, week 15 one game): **the flat weight of 0.5
+   +0.0003 (give or take 0.0001; t +2.4)**, by week +0.0005, +0.0009, +0.0004, +0.0001, +0.0001, -0.0021 (weeks 10 to
+   15); the centred combined gap -0.0002 (t -0.8); the solo level for lined players -0.0003 (t -1.2). **The flat
+   weight meets R6's bar as written** (positive by two standard errors with weeks as the unit; positive in five of
+   six weeks). Read it with what R6 itself says: a t of 2 on so few weeks is weak (the 95% point at five degrees of
+   freedom is 2.57), the gain is three ten-thousandths of log-loss, and an adopted candidate is provisional. Its t
+   went from +1.6 in Tuesday's daily to +2.6 in Wednesday's on the same 1,916 lines (the combined scoreboard moved
+   with it, +0.0008 to +0.0013); `data/lines_log.csv` changed only in number formatting between the two, so the
+   cause is outside the logged lines and is not shown here. What adopting it would do to the picks is in the rejected
+   register (combined at 0.5 by replay, 2026-11-10: 289 more picks at +5.6% a bet; the solo weight toward the book,
+   2026-12-07: A and B units down at 0.35). Not adopted: R6's adoption and E2's weights are the owner's.
+7. **The misses (two losing bets; box scores from the grading, snaps from the stats feed, `data/cache/projections.csv`
+   as of the pre-kickoff run):** one within one tackle, one blown. **Buckner, 1 assist on Over 1.5** (model 2.2): 39
+   snaps (55%) against about 47 expected (72% of 64.4), about 17% fewer. **Sigle, 6 solo on 3.5** (model 2.8): 55
+   snaps (77%) against about 56 expected (86% of 64.4): his share was as expected. The 49ers' defence was on the field
+   about 71 snaps against 64.4 expected (+10%, worth about 0.3 solo), and he had no role flag. About 2.9 of the 3.2
+   solo tackles over his number cannot be shown from the box score or the projection.
+8. **Internal validation** (scratch daily, 34,369 games, 825 projections for week 15; level for lined players
+   combined 1.006, assists 1.037). Final projection against the factor model, deviance: 2024 1.4062 against 1.4420,
+   2025 1.3420 against 1.3926, 2026 1.3212 against 1.3794; overall -0.0472 (t -12.2), regulars -0.0174 (t -3.7).
+   Regulars' bias +0.020 overall, +0.126 in 2026. **Protocol flag, unchanged: "role-shift factors: a candidate
+   again"** (regulars -0.0322, t -2.18 on 427); the full test of 2026-12-07 did not agree (P3), so it stays out. No
+   factor in the model "hurts"; snap trend t -2.2 on everyone, -0.8 on regulars (stays out). Next man up: 1,034
+   games, 11% low. Tails 5.2% below the 5th percentile, 5.1% above the 95th.
+9. **Open issues 1 to 6:** (1) +0.0009 (t +0.6) on 1,943 lines; Thursday's one game -0.0039. (2) the model below
+   the book: this game's solo board ran Over 7 of 9 against a fair 45% and the Under pick lost; 2026 regulars' bias
+   +0.13 a game. (3) A 14-11, B 28-13, C 81-78; A cannot pass B at 30 unless B falls. (4) linemen: Buckner's assists
+   Over lost; DL 7-9. (5) next man up: no pick. (6) Overs: H3 5-2.
+10. **What changed:** nothing; rule changes are the owner's. **For the owner:** (a) the flat weight of 0.5 meets R6's
+    bar on its face (point 6): adopt, wait, or decline is yours. (b) H1's A read at 30 is five picks away and will
+    most likely fail the "beat B" leg (point 5). (c) Open issue 21's assists decision (due after week 13) is still
+    open: no assists Under on Thursday; the leans 27-19 (+4.24) since 11-24. (d) The live pulls ran all three
+    Thursday slots.
+
+    Watch this weekend (Saturday's two games, Sunday's slate): H4's first Stack B picks; A to 30 (needs 4 of 5); H2
+    (16 of 40, needs 14 of 24); H3 (7 of 40); whether the flat weight's t holds over a full week.
 
 ### Week 14, opened Friday 2026-12-11 with Thursday's slate, Sunday added Monday 2026-12-14, closed Tuesday 2026-12-15 (standing post-mortem; measures only, nothing changed)
 
