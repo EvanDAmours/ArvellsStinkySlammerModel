@@ -67,7 +67,37 @@ Losing picks are not mistakes. Tackle props are high-variance and a good bet los
 made without evidence, a change not tested, a change not recorded, or a known pitfall repeated. This file exists
 to prevent those.
 
-## How the model works (current; rebuilt 2026-11-09, live from week 10)
+## The Slammer: how the picks are made (from 2026 week 16; rebuilt from scratch 2026-12-21)
+
+The owner, after week 15: "completely rewrite your entire algorithm ... an entirely new formula ... rework everything
+down from the absolute baseboards and forget everything from the past." The rules below replace every pick, grade and
+stake rule of the engine (the section after this one, kept because the engine still fills the card's other numbers:
+tags, game logs, the injury and role flags). No old rule is carried over: no book-share holes, no sleepers, no leans,
+no Stack, no blend of the book's chance with the model's. The past was kept only as data to test on.
+Code: `pipeline/slammer.py`; settings: `config.SLAMMER`; evidence: `tools/slammer_study.py` and the changelog entry
+of 2026-12-21.
+
+1. **Count.** A gradient-boosted Poisson model (scikit-learn `HistGradientBoostingRegressor`, 300 trees, 15 leaves,
+   80 games a leaf) predicts the next game's count in the line's market (combined, official solo or official
+   assists) from 22 inputs, every one from earlier games only: the count over the last 1, 3, 8 and 17 games and
+   the season; per snap over the last 8; per snap x recent snaps; snap share last game, last 3, last 8 and its
+   trend; snaps last 3; games played (career, season) and weeks since the last; the defence's opportunities faced
+   (carries + completions + sacks) over its last 8; the opponent's opportunities generated over its last 8; the
+   spread for his team, the total and home. It never sees a line or a price. Trained each morning on every lined
+   game since 2023 before the week (19,094 rows on 2026-12-21; every game when the saved lines are too few, as on
+   synthetic data).
+2. **Chance.** The count becomes the chance of beating the line through a negative binomial with the market's
+   spread (variance over mean, measured on the training games of starters), then a calibration per market
+   (`config.SLAMMER["cal"]`, logit slope 0.27 combined, 0.38 solo, 0.47 assists: the raw tails were about three
+   times too sure of themselves).
+3. **Pick, grade, stake.** For each line the side with the better return at its own price. A pick: a win chance
+   of 58% or more and a positive return at the price. Grade by the chance alone: A 64%+, B 60% to 64%, C 58% to
+   60%; stakes 1, 0.5 and 0.25 units. Never an Over on combined or solo tackles. Locks: the A picks with the
+   highest chance (the lock score is the chance out of 100), every market. Rule 0 holds by construction: the
+   chance never looks at the book; a price only decides whether a side pays (a shorter price can cost a pick its
+   place, never raise its grade; the smoke test checks both).
+
+## How the old engine works (rebuilt 2026-11-09, live weeks 10 to 15; its picks retired 2026-12-21)
 
 Standing rule (2026-10-30): **a lock must come from where the model is reliable.** A player whose season history
 does not describe his current role, or who may not play, can be a pick, never a lock, an A or a parlay leg.
@@ -232,6 +262,25 @@ players expected at 80%+ of the snaps. "Folds": the final projection out of samp
 better. "The closing lines": 745 lines of weeks 7 to 9, one per player and market, official box scores, the model
 numbers logged at the time; these are the weeks the pricing rules were chosen on, so every figure from them is
 in-sample. The full write-up is Research round 11.
+
+**The Slammer (from 2026 week 16; supersedes every pick, grade and stake rule below for the picks it makes)**
+- **SL1. The Slammer makes the picks** (count model, calibration, chance bands; "The Slammer" above). Evidence
+  (`tools/slammer_study.py`, walk-forward: blocks of four weeks, each trained only on earlier games; calibration of
+  each week fitted only on earlier weeks' out-of-sample calls; DraftKings' own closing line and price, no shopping
+  across books): at the grade stakes 2024 +43.6 units on 518.0 staked (+8.4%), 2025 +77.5 on 357.5 (+21.7%), 2026
+  weeks 1 to 15 +40.0 on 454.8 (+8.8%); 85% of the 48 weeks up. A 64%+: +11.7%, +11.4%, +15.1% a bet; B: +10.7%,
+  +25.3%, +2.3%; C: -2.4%, +21.6%, +11.5%. Weeks 10 to 15 of 2026, at the close: +11.2 on 154.8 (+7.2%), against
+  the engine's +5.47 on 100.6 (+5.4%) at the prices it took. Since 2026-12-21. **Revert** to the engine's rules
+  (config.SLAMMER_ON = False) if, over the first 150 decided Slammer picks, the units at the stakes are below -10,
+  or the hit rate's likely range lies wholly under 55%; re-open the bars if A does not beat C over 150.
+- **SL2. Bands: A 64%, B 60%, C 58%; nothing under 58%.** Under 58% the picks returned -4.6%, +4.5%, -3.3%
+  (walk-forward, one band 56-58% was +9.0%, +5.0%, +4.5% and stays out to keep the slate to about 60 picks a
+  week). Revert: a band's live return below -5% over 100 of its picks.
+- **SL3. No Over on combined or solo tackles.** In the first test (before the sides were fixed) those Overs lost
+  in every season (combined -6.7%, -9.8%, +5.9% only on 181 in 2026; solo -20.6%, -13.2%, -7.1%). Assists Overs
+  stay (+2.4%, +11.3%, +9.2%). Re-open: a new season's walk-forward with those Overs positive.
+- **SL4. Calibration frozen** at the walk-forward's fit (2026-12-21). Refit with `tools/slammer_study.py` at the
+  start of a season or after 300 new graded lines, never on the live record alone.
 
 **Projection**
 - **P1. Two bases, 60% per game and 40% per snap.** Removing the per-snap base costs regulars +0.0138 (t +2.9, folds
@@ -455,6 +504,16 @@ Everything measured or tested and not adopted, one line each, so nothing is repe
 named in each line is in MODEL_LOG_ARCHIVE.md unless it is round 11 (below). Do not repeat one without new evidence
 (new data, a new season, or the condition the line names). Figures from before 2026-11-09 are on the uncorrected
 record where they concern picks.
+
+- **The Slammer trained on every defender-game rather than lined games** (2026-12-21): +7.4%, +17.9%, +7.0% at the
+  stakes against +8.4%, +21.7%, +8.8%, and its A band only +3.2% in 2026. Kept only as the fallback for synthetic
+  data.
+- **A direct classifier of the Over from features and the line** (2026-12-21, the first walk-forward): -3.1%,
+  +4.9%, +3.0% at the edge bar where the count model made +1.0%, +8.6%, +5.1%.
+- **Picking by return at the price after calibration** (2026-12-21): it picks long prices, -2% to +3% in two of
+  three seasons; ranking by win chance (the rule) made +4.5% to +19.8%.
+- **A guard on picks far from the line** (2026-12-21, after Sam Williams Under 4.5 solo at an expected 1.2): picks
+  2+ tackles from the line returned +21.8%, +2.8%, +21.4%; no guard, and one would choose by the book (rule 0).
 
 ### Projection: inputs and factors
 - **Wind and temperature** (2026-10-26, round 1; 2026-10-30, round 4): wind 15+ mph DL +3%, CB flat; 40F or below DL +2%, CB -2%; no test gain. By position again: DL +1% in 2023-24 but +11% in 2025-26; the halves disagree.
@@ -2853,6 +2912,36 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-21, afternoon (the rebuild: the Slammer replaces the engine's picks from week 16)
+
+**Why.** The owner, after week 15 (20-21, -1.31 units at the stakes; since the engine 143-121, +5.47 on 100.6, A
+17-12 for -0.12 at 1 a bet): "Go back to the drawing board and completely rewrite your entire algorithm ... I want an
+entirely new formula ... forget everything from the past." Everything of the old rules was dropped; the past was kept
+as test data only, because a formula nobody has tested on past lines is a guess.
+
+**What.** `pipeline/slammer.py` (the formula, "The Slammer" above), `config.SLAMMER` and `SLAMMER_ON`/`SLAMMER_LIVE`,
+`run.priced` (every board, the daily, each odds pull and My board's week lines, goes through the Slammer after the
+engine fills the card) and `run.train_slammer` (trained in the daily, saved to `data/cache/slammer.pkl` and
+`slammer_feats.csv` for the odds pulls). The engine's leans, sleepers, Stack and holes make no pick; parlays stay off.
+Locks: the A picks with the highest chance, all three markets (`LOCK_MIN_SCORE` 64). The weekly log gains "Since the
+rebuild" (the Slammer's record from week 16, `grade.engine_era(start=...)`); the site's legend explains the Slammer
+when the meta carries it (`grading.slammer`); the card's "why" names the expected count, the last 8 games, the snap
+share, the win chance against break-even and the grade's bar.
+
+**Evidence.** Decision SL1 to SL4 and the rejected register. Built from raw nflverse stats, snaps, schedules and team
+volume and the saved closing lines of 2023 to 2026 (20,041 lines with a result). Two formulas walked forward first
+(a classifier of the Over, a count model); the count model won on every season. Its raw chances were far too sure
+(claimed returns of +50% on its top picks against about +20% real), hence the calibration and the bands. Week 15 scored
+out of sample by the trained model on its closing lines: 34-20, +2.05 units on 29.25 staked (A 10-6, B 8-7, C 16-7),
+against the engine's 20-21. Prices: DraftKings' only; with the best price across books the same picks read 2 to 4
+points better (pitfall added).
+
+**Checked.** Smoke test: the old engine's rule checks stand down under the Slammer and five new ones run (a pick's
+grade is its band, it pays at its price, its stake is its grade's units; no leans or sleepers; never a combined or
+solo Over; the lock score is the chance and only an A is a lock; rule 0: moving every price leaves the chance and the
+count unchanged and never raises a grade). Browser test, both widths (a week without leans is allowed under the
+Slammer). A real daily in a scratch copy: trained on 19,094 lined rows, 855 players. **Revert:** decision SL1.
+
 ### 2026-12-14, evening (decision H4: the Stack's solo Unders are B picks)
 
 **Why.** Week 14 went 15-4 (+3.59 units at the stakes; B 5-1, C 10-3) with no A, and the Stack list written down
@@ -4670,6 +4759,10 @@ Never tested; each with what would justify it. Anything tested and dropped is in
 - **A better no-vig split** (review, A12): the proportional split is off by about a point at very short and long prices; test a power or log-odds split on the scoreboard once there are more lines at long prices.
 
 ## Known pitfalls
+
+- **Best price across books flatters a backtest.** Taking the best Over and the best Under across books lifted the
+  Slammer's test returns by 2 to 4 points a bet (2026-12-21). Score a study at one book's own line and price
+  (DraftKings), the book the picks are mostly taken at.
 
 - Codespaces secrets are invisible to Actions. Only Actions secrets work.
 - A library the pipeline imports must be in requirements.txt; the runner installs only that file (the seal step

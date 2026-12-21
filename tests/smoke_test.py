@@ -72,6 +72,8 @@ sys.path.insert(0, str(tmp)); os.chdir(tmp)
 os.environ["TACKLE_FAKE_DATA"] = "1"
 import run as R
 import config as C
+_SL = bool(getattr(C, 'SLAMMER_ON', False))     # the Slammer (2026-12-21) replaces the old engine's picks: the old engine's rule checks stand down
+from pipeline import odds as O
 from pipeline import grade as G
 from pipeline import model as M
 from tests.fake_data import planted_crews
@@ -158,9 +160,9 @@ check(any(r["predictor"].startswith("Solo tackles: final projection") for r in b
 check(any("without league solo drift" in r["predictor"] for r in bt["predictors"]) and all(0.85 <= (p.get("solo_drift") or 1.0) <= 1.15 for p in proj), "league solo drift applied and reported")
 check(all("far_from_line" in b and all(0 < b.get(k, -1) < 1 for k in ("p_claim", "p_low", "p_model", "market_over")) and "edge_low" in b and "mkt_mean" in b for b in priced),
       "priced lines carry the far-from-line flag, the book's fair chance, the model's own chance, the win chance and the cautious chance")
-check(all("next man up" in str(b.get("lock_block")) for b in priced if b.get("signal_role")) and not any(b["pick"] == "Under" and "next man up" in str(b.get("lock_block")) and (b.get("share_pred") or 0) < C.PHI_SHARE_SPLIT for b in priced),
+check(_SL or all("next man up" in str(b.get("lock_block")) for b in priced if b.get("signal_role")) and not any(b["pick"] == "Under" and "next man up" in str(b.get("lock_block")) and (b.get("share_pred") or 0) < C.PHI_SHARE_SPLIT for b in priced),
       f"the next man up is never lock-eligible, and his Under is not a pick when the model expects him under 60% of the snaps ({sum('next man up' in str(b.get('lock_block')) for b in priced)} lines on such players)")
-check(not any(b.get("five") and b.get("side") == "Over" for b in priced) and all("Over side" in str(b.get("lock_block")) for b in priced if b.get("side") == "Over"), "no Over is a lock while Overs are ineligible")
+check(_SL or not any(b.get("five") and b.get("side") == "Over" for b in priced) and all("Over side" in str(b.get("lock_block")) for b in priced if b.get("side") == "Over"), "no Over is a lock while Overs are ineligible")
 _E = C.ENGINE
 _guard = lambda b: b["side"] == "Under" and "next man up" in str(b.get("lock_block"))       # his Under is never a pick when he is expected under 60% of the snaps
 _c_lean = lambda b: _E.get("c_as_lean") and b["tier"] == "lean" and "would be a C" in str(b.get("why"))     # a C pick shown as a lean since 2026-11-24
@@ -169,7 +171,7 @@ _CS2 = _E.get("c_stake2") or {}
 _cst1 = lambda b: bool(_CS) and b["market"] == _CS["market"] and b["side"] == _CS["side"] and pd.notna(b.get("under_odds" if b["side"] == "Under" else "over_odds")) and float(b["under_odds" if b["side"] == "Under" else "over_odds"]) >= _CS["min_odds"]   # a C kept staked since 2026-11-30
 _cst = lambda b: _cst1(b) or (bool(_CS2) and b["market"] == _CS2["market"] and b["side"] == _CS2["side"])      # and the assists Overs since 2026-12-07
 _stk = lambda b: bool(b.get("stack_pick"))        # a Stack B since 2026-12-14: a pick without the cautious edge (config.ENGINE["stack"])
-check(all((b["edge_low"] >= _E["pick_edge_low"] - 1e-9) == (b["tier"] == "pick") or b.get("status") or b["n_prev"] < C.MIN_GAMES_FOR_PICK or _guard(b) or _c_lean(b) or _stk(b) for b in priced)
+check(_SL or all((b["edge_low"] >= _E["pick_edge_low"] - 1e-9) == (b["tier"] == "pick") or b.get("status") or b["n_prev"] < C.MIN_GAMES_FOR_PICK or _guard(b) or _c_lean(b) or _stk(b) for b in priced)
       and all((b["ev"] >= _E["lean_edge"] - 1e-9 and b["edge_low"] < _E["pick_edge_low"]) or _c_lean(b) for b in priced if b["tier"] == "lean")
       and (not _E.get("c_as_lean") or (all((b.get("grade") in ("A", "B") or (b.get("grade") == "C" and _cst(b))) and b.get("stake") for b in priced if b["tier"] == "pick")
                                        and all(b.get("stake") is None for b in priced if b["tier"] == "lean") and not any(_cst(b) for b in priced if _c_lean(b))))
@@ -194,6 +196,31 @@ picks = pd.read_csv(tmp / "data/picks.csv") if (tmp / "data/picks.csv").exists()
 check(len(picks) >= 1, f"picks logged ({len(picks)})")
 check(picks.drop_duplicates(["player", "market", "side", "line"]).shape[0] == len(picks), "one logged pick per player/line (best price only)")
 check({"lock", "grade", "consistency", "payout"} <= set(picks.columns) and picks.grade.isin(["A", "B", "C"]).all(), "logged picks carry their grade, lock score, consistency and payout")
+if _SL:                                    # the Slammer (2026-12-21): its rules, read off the board it priced
+    _bars, _un = C.SLAMMER["bars"], C.GRADE_UNITS
+    _gr = lambda p: "A" if p >= _bars["A"] else "B" if p >= _bars["B"] else "C" if p >= _bars["C"] else None
+    _sp = [b for b in priced if b["tier"] == "pick"]
+    check(len(_sp) > 0 and all(b["grade"] == _gr(b["p_claim"]) and b["ev"] > 0 and abs(b["stake"] - _un[b["grade"]]) < 1e-9 and b["pick"] == b["side"] for b in _sp)
+          and all(b["tier"] in ("pick", "pass") and b["pick"] in ("Pass", "No projection") for b in priced if b["tier"] != "pick")
+          and all(not b.get("sleeper") for b in priced),
+          f"Slammer: a pick's grade is its win-chance band, it pays at its price and is staked at its grade's units; no leans and no sleepers ({len(_sp)} picks)")
+    check(not any(b["pick"] == "Over" and b["market"] in ("player_tackles_assists", "player_solo_tackles") for b in priced),
+          "Slammer: never an Over on combined or solo tackles")
+    _badlock = [(b["player"], b.get("grade"), b.get("lock"), b.get("p_claim")) for b in priced if (b.get("five") and b.get("grade") != "A") or (b["tier"] == "pick" and abs(b["lock"] - 100 * b["p_claim"]) >= 0.06)]
+    check(not _badlock, f"Slammer: the lock score is the win chance out of 100 and only an A is a lock {_badlock[:3]}")
+    # rule 0: the win chance never looks at the book. Move every price and the chance, the expected count and the side's
+    # chance stay where they were; a shorter price can only cost a pick its place, never raise its grade
+    from pipeline import slammer as _SLM
+    _st, _ft = _SLM.load()
+    _b0 = M.price_lines(O.latest_lines(C.SEASON, int(json.loads((tmp / "data/cache/model_state.json").read_text())["week"])), _Pm)
+    _r0 = _SLM.reprice(_b0, _st, _ft)
+    _b1 = _b0.copy(); _b1["over_odds"], _b1["under_odds"] = -200.0, -200.0
+    _r1 = _SLM.reprice(_b1, _st, _ft)
+    _rk = {None: 0, "C": 1, "B": 2, "A": 3}
+    _ok = _r0.model_over.notna()
+    check(_ok.sum() > 0 and np.allclose(_r0.model_over[_ok], _r1.model_over[_ok]) and np.allclose(_r0.proj[_ok], _r1.proj[_ok])
+          and all(_rk.get(g1 if isinstance(g1, str) else None, 0) <= _rk.get(g0 if isinstance(g0, str) else None, 0) for g0, g1 in zip(_r0.grade, _r1.grade)),
+          "Slammer rule 0: the win chance and expected count never move with the book's price; a shorter price never raises a grade")
 five = picks[picks.five.fillna(False).astype(bool)] if "five" in picks.columns else pd.DataFrame()
 flagged = G.lock_blocked(picks)               # never locks, whatever their score
 _isA = picks.grade.astype(str) == "A"                                                         # only an A can be a lock: the cautious edge, the model's own chance, the checklist
@@ -210,7 +237,7 @@ parlays = pd.read_csv(tmp / "data/parlays.csv") if (tmp / "data/parlays.csv").ex
 # a parlay is built from combined-tackle picks; since 2026-11-24 no parlay is built (config.PARLAYS_ON), and since 2026-11-30 the only
 # combined picks are the C Unders at -140 or longer (config.ENGINE["c_stake"])
 _no_comb_picks = not getattr(C, "PARLAYS_ON", True)
-check((len(parlays) == 0 and any(b.get("tier") == "pick" and b.get("grade") == "C" and b.get("stake") for b in priced) and all(b.get("side") == "Under" and b.get("grade") == "C" and _cst1(b) for b in priced if b.get("tier") == "pick" and b.get("market") == "player_tackles_assists")) if _no_comb_picks else
+check(((_SL and len(parlays) == 0) or (len(parlays) == 0 and any(b.get("tier") == "pick" and b.get("grade") == "C" and b.get("stake") for b in priced) and all(b.get("side") == "Under" and b.get("grade") == "C" and _cst1(b) for b in priced if b.get("tier") == "pick" and b.get("market") == "player_tackles_assists"))) if _no_comb_picks else
       (len(parlays) >= 2 and parlays.parlay_id.nunique() >= 1 and parlays.groupby("parlay_id").size().between(2, 4).all()),
       f"recommended parlay built from combined picks, and none while parlays are off; the only combined picks are C Unders at -140 or longer ({parlays.parlay_id.nunique() if len(parlays) else 0} parlay, {len(parlays)} legs)")
 check(_no_comb_picks or (len(parlays) and parlays.player.nunique() == len(parlays) and parlays.units.between(0.1, 1.0).all()), "parlay legs are distinct players with a stake between 0.1 and 1 unit")
@@ -220,7 +247,7 @@ _hole = lambda b: "the book's solo line is" in str(b.get("why", "")) and C.marke
 _hu = lambda b: _hole(b) and b.get("pick") == "Under"
 _isa = lambda b: _hu(b) and b.get("sleeper") == "Under" and not b.get("lock_block") and b["market"] in C.A_GRADE_MARKETS
 _graded = [b for b in priced if b.get("grade")]
-check(_E.get("a_rule") == "hole" and all(b["edge_low"] >= _E["pick_edge_low"] - 1e-9 for b in _graded)
+check(_SL or _E.get("a_rule") == "hole" and all(b["edge_low"] >= _E["pick_edge_low"] - 1e-9 for b in _graded)
       and all(_isa(b) for b in _graded if b["grade"] == "A") and all(_hu(b) and not _isa(b) for b in _graded if b["grade"] == "B") and all(not _hu(b) for b in _graded if b["grade"] == "C")
       and any(b["grade"] in ("A", "B") for b in _graded) and not any(_hole(b) and b.get("pick") == "Over" for b in priced)
       and (five.market.isin(C.A_GRADE_MARKETS).all() if len(five) else True),
@@ -387,7 +414,7 @@ _pa = pd.read_csv(tmp / "data" / "cache" / "projections.csv")
 check({"proj_ast", "phi_ast", "fair_line_ast"} <= set(_pa.columns) and (_pa.proj_ast > 0).all() and ((_pa.proj_ast - (_pa.proj - _pa.proj_solo)).abs() < 0.06).all(), "assists projection: combined less solo, with its own dispersion and fair line")
 _ba = json.loads((tmp / "docs" / "data" / "bets.json").read_text())
 _ast = [b for b in _ba if b["market"] == "player_assists"]
-check(len(_ast) >= 10 and all(b.get("proj") is not None and b.get("under_link") for b in _ast) and not any(b.get("five") for b in _ast) and any(b["pick"] in ("Over", "Under") for b in _ast) or len(_ast) >= 10 and all(b.get("proj") is not None for b in _ast) and not any(b.get("five") for b in _ast),
+check(_SL and len(_ast) >= 10 and all(b.get("proj") is not None and b.get("under_link") for b in _ast) or len(_ast) >= 10 and all(b.get("proj") is not None and b.get("under_link") for b in _ast) and not any(b.get("five") for b in _ast) and any(b["pick"] in ("Over", "Under") for b in _ast) or len(_ast) >= 10 and all(b.get("proj") is not None for b in _ast) and not any(b.get("five") for b in _ast),
       f"assists lines priced on the board with slip links and never a lock ({len(_ast)} lines, {sum(b['pick'] in ('Over', 'Under') for b in _ast)} picks)")
 _pl = json.loads((tmp / "docs" / "data" / "parlays.json").read_text()) if (tmp / "docs" / "data" / "parlays.json").exists() else {}
 _legs = [l for p in (_pl.get("parlays") or _pl.get("open") or []) for l in (p.get("legs") or [])] if isinstance(_pl, dict) else []
@@ -536,7 +563,7 @@ check([m for m, _ in R.slots_on(_wed, _hol)] == [540, 780] and [m for m, _ in R.
       and [s_["key"] for s_ in R.pull_schedule(now=_at(_wed, 8), games=_hol, days=0)] == ["2026-11-25 09:00", "2026-11-25 13:00", "2026-11-25 prekick-18:00"],
       "a game on a Wednesday or a Friday gets a 9 am and a 1 pm look at that day and the next before its pre-kickoff pull; a day without a game gets none")
 _whys = " ".join(str(b.get("why", "")) for b in _ba)
-check("solo share:" in _whys and "that is what makes this a" in _whys and "hot:" not in _whys and "part-time:" not in _whys, "the card names the book's solo share where it applies and says it is what makes the pick an A or a B; the two flags that failed out of sample are gone")
+check(_SL and "the Slammer expects" in _whys and "Grade " in _whys and "solo share:" not in _whys or "solo share:" in _whys and "that is what makes this a" in _whys and "hot:" not in _whys and "part-time:" not in _whys, "the card names the book's solo share where it applies and says it is what makes the pick an A or a B; the two flags that failed out of sample are gone")
 _ll = pd.read_csv(tmp / "data" / "lines_log.csv")
 check("share_gap" in _ll.columns and "level" in _ll.columns and (_ll[_ll.market == "player_solo_tackles"].share_gap.notna().any() if (_ll.market == "player_solo_tackles").any() else True),
       "the line log carries the solo-share gap and the lined-player level for every line")

@@ -21,7 +21,9 @@
    the model only where lift over the whole board and beating the close agree with the record. A record alone
    proves nothing. The engine's verdict and every condition in the decision register are read on the weeks since
    the engine only (`config.ENGINE_LIVE`, "Since the engine" in `data/weekly_five.md`): the rules were chosen on
-   past lines through week 9 (the 2025 season and weeks 1 to 9 of 2026).
+   past lines through week 9 (the 2025 season and weeks 1 to 9 of 2026). Since 2026-12-21 the picks come from the
+   Slammer (`pipeline/slammer.py`): its verdict and decisions SL1 to SL4 are read on the weeks since the rebuild only
+   (`config.SLAMMER_LIVE`, "Since the rebuild" in `data/weekly_five.md`).
 5. `python tests/smoke_test.py` must pass before every push. `TACKLE_FAKE_DATA=1 TACKLE_FAKE_ODDS=1` run the
    pipeline on synthetic data. A change to `docs/index.html` also needs `python tests/browser_test.py SITE`
    to pass (SITE is the folder the smoke test writes when `SMOKE_SITE_OUT` is set): it opens every tab in a real

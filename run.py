@@ -28,6 +28,7 @@ from pipeline import patchlog as PATCH
 from pipeline import grade as G
 from pipeline import model as M
 from pipeline import odds as O
+from pipeline import slammer as SL
 from pipeline import sources as S
 
 SITE = Path("docs/data")
@@ -701,6 +702,35 @@ def cmd_sleep(now=None):
     return int(max(60, min(900, secs + 15)))
 
 
+def priced(lines, P):
+    """Every posted line priced for the board: the old engine's numbers for the card, then the Slammer's call (pick,
+    grade, stake, win chance) on top of them when config.SLAMMER_ON, sized for the slate."""
+    bets = M.price_lines(lines, P)
+    if C.SLAMMER_ON and len(bets):
+        state, feats = SL.load()
+        bets = SL.reprice(bets, state, feats)
+    return G.size_stakes(bets)
+
+
+def train_slammer(pw, snaps, sched, vol, P, week, status):
+    """Train the Slammer on every lined game before this week and save it with this week's inputs (cmd_odds reuses them)."""
+    if not C.SLAMMER_ON or P is None or len(P) == 0:
+        return
+    try:
+        state, feats = SL.build_for_week(pw, snaps, sched, vol, P, C.SEASON, week)
+    except Exception as e:  # noqa: BLE001
+        status["slammer"] = dict(error=f"{type(e).__name__}: {e}")
+        print(f"daily: SLAMMER NOT TRAINED ({type(e).__name__}: {e})")
+        return
+    if state is None:
+        status["slammer"] = dict(error="too few games to train on")
+        print("daily: SLAMMER NOT TRAINED (too few games)")
+        return
+    SL.save(state, feats)
+    status["slammer"] = dict(trained_on=state["trained_on"], rows=state["rows"], phi=state["phi"], players=int(feats.player_id.nunique()))
+    print(f"daily: Slammer trained on {state['rows']} {state['trained_on']} rows, {feats.player_id.nunique()} players this week")
+
+
 def cmd_daily(auto=False):
     if auto and daily_is_fresh():
         print("daily: a run already succeeded in the last 8 hours; nothing to do (fallback schedule)")
@@ -731,6 +761,7 @@ def cmd_daily(auto=False):
         P = attach_game_logs(P, H, C.SEASON, week)
         P, status["fantasypros_rows"] = attach_consensus(P, C.SEASON, week)
         P = set_lined_levels(P, lined_level_now(H, week))       # the levels for players who get lines, from the season's earlier lined games
+        train_slammer(pw, snaps, sched, src["vol"], P, week, status)
     else:
         print(f"daily: no game left on the {C.SEASON} schedule (week {week}); the season is over, so the record is graded and nothing is projected")
         P, status["fantasypros_rows"] = pd.DataFrame(), 0
@@ -762,7 +793,7 @@ def cmd_daily(auto=False):
     summary["parlays"] = psum
     G.write_five_log(graded, summary, Path("data/weekly_five.md"), parlays)
     lines = O.upcoming_only(O.latest_lines(C.SEASON, week))
-    bets = G.size_stakes(M.price_lines(lines, P)) if len(lines) else pd.DataFrame()
+    bets = priced(lines, P) if len(lines) else pd.DataFrame()
     if len(bets):
         _stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         LL.log_model_numbers(bets, C.SEASON, week, _stamp)
@@ -916,7 +947,7 @@ def cmd_odds(hours=None, auto=False):
     if auto:
         log_pull(pulled_key, skipped=skipped_keys, games=len({r.get("event_id") for r in rows}) if rows else 0)
     lines = O.upcoming_only(O.latest_lines(C.SEASON, week))
-    bets = G.size_stakes(M.price_lines(lines, P))
+    bets = priced(lines, P)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     LL.log_model_numbers(bets, C.SEASON, week, stamp)
     n_new = G.log_picks(bets, C.SEASON, week, stamp)
@@ -1006,7 +1037,7 @@ def write_week_lines(P, season, week):
     if lines is None or len(lines) == 0 or P is None or len(P) == 0:
         _json(SITE / "lines_week.json", [])
         return
-    bets = G.size_stakes(M.price_lines(lines, P))
+    bets = priced(lines, P)
     _json(SITE / "lines_week.json", records(bets[[c for c in WEEK_LINE_COLS if c in bets.columns]]) if len(bets) else [])
 
 
@@ -1036,7 +1067,7 @@ def write_site(P, bets, bt, graded, summary, week, status, lines_pulled, parlays
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     games = json.load(open(CACHE / "games.json")) if (CACHE / "games.json").exists() else []
     meta = dict(generated_at=now, season=C.SEASON, week=week, lines_pulled=lines_pulled, next_pull=next_pull(games=games), pull_schedule=pull_schedule(games=games), **status,
-                grading=dict(engine=C.ENGINE, bars=C.GRADE_BARS, units=C.GRADE_UNITS, hole_share=C.HOLES["book_share"], locks=C.LOCKS_PER_SLATE, lock_min=C.LOCK_MIN_SCORE, clv=C.CLV_BARS, clv_pct=C.CLV_PCT_BARS,
+                grading=dict(slammer=(dict(bars=C.SLAMMER["bars"], sides=sorted(f"{k} {sd}" for k, sd in C.SLAMMER["sides"]), live=list(C.SLAMMER_LIVE)) if C.SLAMMER_ON else None), engine=C.ENGINE, bars=C.GRADE_BARS, units=C.GRADE_UNITS, hole_share=C.HOLES["book_share"], locks=C.LOCKS_PER_SLATE, lock_min=C.LOCK_MIN_SCORE, clv=C.CLV_BARS, clv_pct=C.CLV_PCT_BARS,
                              stake=C.STAKE, frozen_until=C.FROZEN_UNTIL, corrector_weight=C.GBM["weight"], factors=C.FACTORS,
                              parlay=dict(min_model=C.PARLAY_MIN_PROB, fallback=C.PARLAY_FALLBACK_PROB, legs=list(C.PARLAY_LEGS))))
     prev = SEAL.read_json(SITE / "meta.json")

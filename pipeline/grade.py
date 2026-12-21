@@ -644,11 +644,11 @@ def record_by_grade(P):
     return out
 
 
-def engine_era(Pc):
+def engine_era(Pc, start=None):
     """The record of the weeks the current rules chose (config.ENGINE_LIVE on), by itself. The picks before it were made
     under other rules and say nothing about these, and the rules themselves were chosen on those weeks; the decision
     register's revert conditions are read here. Pc: the counted picks, graded. Always returns the same keys."""
-    s0, w0 = C.ENGINE_LIVE["season"], C.ENGINE_LIVE["week"]
+    s0, w0 = start or (C.ENGINE_LIVE["season"], C.ENGINE_LIVE["week"])
     E = Pc[(Pc.season > s0) | ((Pc.season == s0) & (Pc.week >= w0))] if Pc is not None and len(Pc) and "result" in Pc.columns else pd.DataFrame(columns=["season", "week", "result", "units"])
     num = lambda d, c: pd.to_numeric(d[c], errors="coerce") if c in d.columns else pd.Series(np.nan, index=d.index)
 
@@ -975,6 +975,10 @@ def grade(pw_comb, live=None):
         summary["era"] = engine_era(Pc)        # the weeks the current rules chose, by themselves
     except Exception as e:  # noqa: BLE001
         print(f"grade: the engine-era record was skipped ({type(e).__name__}: {e})"); summary["era"] = None
+    try:
+        summary["rebuild"] = engine_era(Pc, start=C.SLAMMER_LIVE) if getattr(C, "SLAMMER_ON", False) else None   # the Slammer's weeks, by themselves
+    except Exception as e:  # noqa: BLE001
+        print(f"grade: the rebuild record was skipped ({type(e).__name__}: {e})"); summary["rebuild"] = None
     return P.drop(columns=["name_key"]), summary
 
 
@@ -1097,6 +1101,21 @@ def _evidence_sections(summary):
                 "Every closing line of the week: how often the Over won, against the chance the book's fair price gave it. A gap here is the level of the whole market that week; no choice of lines explains it, and a side that won because of it was not picked by skill.", "",
                 "| Week | Market | Lines | Over won | Book's fair chance of the Over |", "| --- | --- | --- | --- | --- |"]
         out += [f"| {r['season']} wk {r['week']} | {C.market_kind(r['market'])} | {r['lines']} | {pct(r.get('over_rate'))} | {pct(r.get('market_p_over'))} |" for r in mw]
+    rb = summary.get("rebuild") or {}
+    if getattr(C, "SLAMMER_ON", False):
+        s0, w0 = C.SLAMMER_LIVE
+        out += ["", f"## Since the rebuild ({s0} week {w0} on)", "",
+                "The Slammer's picks (pipeline/slammer.py), one bet per player, market and side. The model was rebuilt from scratch on 2026-12-21 and is judged on these weeks alone.", ""]
+        if not rb or not (rb.get("bets") or rb.get("pending")):
+            out.append("No pick graded yet.")
+        else:
+            out += [f"**Record {rec(rb)}" + (f" ({pct(rb['hit'])}, likely range {rng(rb.get('hit_lo'), rb.get('hit_hi'))})" if rb.get("hit") is not None else "")
+                    + f", {rb.get('units', 0):+.2f} units at 1 a bet, {rb.get('units_at_stake', 0):+.2f} on {rb.get('staked', 0):.1f} units at the stakes"
+                    + (f"; win chance said {pct(rb.get('claimed'))}" if rb.get("claimed") is not None else "") + ".**", "",
+                    "| Week | Record | Hit | Win chance said | Units at 1 a bet | Staked | Units at the stakes |", "| --- | --- | --- | --- | --- | --- | --- |"]
+            out += [f"| {w['season']} wk {w['week']} | {rec(w)} | {pct(w['hit'])} | {pct(w.get('claimed'))} | {w['units']:+.2f} | {w['staked']:.1f} | {w['units_at_stake']:+.2f} |" for w in rb.get("by_week") or []]
+            out += ["", "| Grade | Record | Hit | Likely range | Win chance said | Units at 1 a bet |", "| --- | --- | --- | --- | --- | --- |"]
+            out += [f"| {g['grade']} | {rec(g)} | {pct(g['hit'])} | {rng(g.get('hit_lo'), g.get('hit_hi'))} | {pct(g.get('claimed'))} | {g['units']:+.2f} |" for g in rb.get("by_grade") or []]
     era = summary.get("era") or {}
     out += ["", f"## Since the engine ({live['season']} week {live['week']} on)", "",
             "The picks the current rules chose, one bet per player, market and side. The decision register's conditions are read on these alone.", ""]

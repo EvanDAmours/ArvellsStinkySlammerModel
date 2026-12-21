@@ -894,6 +894,7 @@ function legend() {
   const g = DATA.meta?.grading || {}, e = ENGINE(), byHole = e.a_rule === "hole", byGrade = (g.stake || {}).mode === "grade", un = g.units || { A: 1, B: 0.5, C: 0.25 };
   const st = g.stake || { kelly_fraction: 0.25, bankroll: 100, min: 0.1, max: 3, game_cap: 4, kind_cap: 10, slate_cap: 15 }, cl = g.clv || { decent: 0.52, good: 0.56, great: 0.6 }, cp = g.clv_pct || { good: 0.01, excellent: 0.03, elite: 0.05 };
   const row = (grade, cut, what) => el("tr", {}, el("td", {}, el("span", { class: `grade ${grade}` }, grade)), el("td", {}, cut), el("td", {}, what));
+  if (g.slammer) return el("details", { class: "legend" }, el("summary", {}, "How to read this board"), ...slammerParts(g.slammer, un, row), ...clvParts(cl, cp));
   return el("details", { class: "legend" },
     el("summary", {}, "How to read this board"),
     el("h4", {}, "One chance per line, from two opinions"),
@@ -917,6 +918,27 @@ function legend() {
     byGrade ? el("p", {}, `The stake is the grade: ${un.A} unit${un.A === 1 ? "" : "s"} on an A, ${un.B} on a B${e.c_as_lean ? (e.c_stake ? `, ${un.C} on a C, and only a combined Under priced ${e.c_stake.min_odds} or longer${e.c_stake2 ? " or an assists Over" : ""} is a staked C; every other C is a lean` : "; a C is a lean and is not staked") : `, ${un.C} on a C`}. A unit is whatever you choose it to be, about 1% of what you have set aside. ${st.slate_cap != null || st.kind_cap != null || st.game_cap != null ? `On a very large day the stakes are scaled down together to stay within ${st.slate_cap ?? "any number of"} units on the day, ${st.kind_cap ?? "any number"} on one kind of pick (side and market) and ${st.game_cap ?? "any number"} on one game.` : "Nothing trims it: however many picks a game or a day has, each is staked at its grade. Until 2026-11-16 a day was held to 25 units, one kind of pick to 20 and one game to 5, and a busy game's A picks were cut with the rest; the owner took the caps off. The picks of one game or one Sunday still win and lose together, so a busy day is a larger bet than its picks look one by one."} Before 2026-11-10 the stake followed the size of the cautious edge; on 21 replayed weeks that returned exactly what one size for every pick did, and the ladder returned more with steadier weeks.`)
       : el("p", {}, `Each pick starts at ${Math.round((st.kelly_fraction || 0.25) * 100)}% of the Kelly fraction of a ${st.bankroll || 100}-unit bankroll at its cautious chance, so a pick that only just survives the cautious test gets the minimum (${st.min ?? 0.1} units) and nothing gets more than ${st.max ?? 3}. Then the slate is sized together, because its picks are not independent bets: the solo Unders of one Sunday rise and fall as a group (in week 9 nearly 60 of 100 units were out on one Sunday, almost all on solo Unders). Each stake is divided by 1 + (N - 1) x ${e.rho} for the N picks of its kind (side and market) that day, and stakes are scaled down together to stay within ${st.game_cap ?? 4} units on one game, ${st.kind_cap ?? 10} on one kind a day and ${st.slate_cap ?? 15} on a day.`),
     el("p", {}, `Stakes are a guide, not a promise. The rules above were set on 2026-11-10 from two seasons of past lines ${freezeOver(g.frozen_until) ? `and were frozen until ${g.frozen_until}, when the owner reviewed them on the graded weeks; each change since is written down with the result that would undo it` : `and are frozen until ${g.frozen_until || "four weeks are graded"} so they can be measured on live weeks`}; the Track record tab ("Rules on trial") counts each of them from week 10.`),
+    ...clvParts(cl, cp));
+}
+// the Slammer (2026-12-21): the model rebuilt from scratch; its legend replaces the old engine's
+const slammerParts = (sl, un, row) => {
+  const b = sl.bars || { A: 0.64, B: 0.6, C: 0.58 }, wk = (sl.live || [2026, 16])[1];
+  return [
+    el("h4", {}, "The Slammer: one formula, three steps"),
+    el("p", {}, "The model was rebuilt from scratch on 2026-12-21. Nothing of the old rules is left: no sleepers, no leans, no book-share holes, no Stack."),
+    el("p", {}, "1. Count. A machine-learned count model predicts how many tackles (combined, solo or assists) a defender makes in his next game, from his own recent games (per game and per snap), his share of the snaps and its trend, his defence's recent workload, the opponent's offensive volume and the game's spread and total. It never sees a betting line."),
+    el("p", {}, "2. Chance. The count becomes a chance of clearing the line, calibrated on the model's own past calls so that a 64% means about 64%."),
+    el("p", {}, `3. Pick. A side is a pick when its chance clears the C bar and the price pays for it. The book's price only decides whether a bet pays; it never chooses, ranks or grades a pick. Overs on combined and solo tackles are never picks: they lost in every season tested. Bets: ${(sl.sides || []).join(", ")}.`),
+    el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Grade"), el("th", {}, "Win chance"), el("th", {}, "Stake and record in testing"))),
+      el("tbody", {},
+        row("A", `${pct(b.A)} or more`, `${un.A} unit${un.A === 1 ? "" : "s"}. Tested at DraftKings' closing prices with the model trained only on earlier weeks: +12%, +11% and +15% a bet in 2024, 2025 and 2026. The locks come from here.`),
+        row("B", `${pct(b.B)} to ${pct(b.A)}`, `${un.B} units. +11%, +25% and +2% a bet.`),
+        row("C", `${pct(b.C)} to ${pct(b.B)}`, `${un.C} units. -2%, +22% and +12% a bet.`))),
+    el("p", {}, `All grades together: +8%, +22% and +9% on the units staked in the three test seasons, and 85% of test weeks finished up. The Slammer's own record counts from week ${wk} on the Track record tab ("Since the rebuild" in the weekly log). The projection shown on a card is the Slammer's expected count for that market.`),
+  ];
+};
+// the closing-line part of the legend, shared by both models
+const clvParts = (cl, cp) => [
     el("h4", {}, "Beating the closing line"),
     el("p", {}, "A line moves between the time we bet it and kickoff as money comes in and the book sharpens its number. The last number before kickoff, the closing line, is the market's best estimate with everything priced in. If we took Under 3.5 and it closed at Under 2.5, we got a number a point better than the market's considered view: we beat the close. If it closed at 4.5, the market moved against us. One bet's result is mostly luck, but the direction the line moves is the whole market's judgement on whether we were right, and over a few hundred bets the share of picks that beat the close predicts profit better than the win-loss record does."),
     el("p", {}, `How it is measured here: every pick is logged with the line and price at the time, and the morning after it is compared with the last pull before kickoff at the same book (about an hour out, not the true close). A pick beats the close if the line moved our way, or the line held and the no-vig price moved our way. Picks whose number did not change at all are left out of the share, because tackle lines only move in half points and most never move between our pulls.`),
@@ -935,8 +957,7 @@ function legend() {
         el("tr", {}, el("td", {}, `0 to ${signedPct(cp.good)}`), el("td", {}, "Beating the vig, barely: real only over a season.")),
         el("tr", {}, el("td", {}, `${signedPct(cp.good)} to ${signedPct(cp.excellent)}`), el("td", {}, "Good: what sustained winners show.")),
         el("tr", {}, el("td", {}, `${signedPct(cp.excellent)} to ${signedPct(cp.elite)}`), el("td", {}, "Excellent: the books are consistently late to what the model sees.")),
-        el("tr", {}, el("td", {}, `${signedPct(cp.elite)} and up`), el("td", {}, "Elite, and short-lived: the books will move first next time.")))));
-}
+        el("tr", {}, el("td", {}, `${signedPct(cp.elite)} and up`), el("td", {}, "Elite, and short-lived: the books will move first next time."))))];
 const clvBars = () => DATA.meta?.grading?.clv || { decent: 0.52, good: 0.56, great: 0.6 };
 const clvWord = (x) => { const c = clvBars(); return x == null ? "no moved lines graded yet" : x >= c.great ? "great so far" : x >= c.good ? "good so far" : x >= c.decent ? "decent so far" : "no edge visible yet"; };
 const clvClass = (x) => { const c = clvBars(); return x == null ? "" : x >= c.good ? "pos" : x < c.decent ? "neg" : ""; };

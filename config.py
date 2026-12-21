@@ -305,3 +305,22 @@ PARLAY_UNITS = (0.1, 1.0)                   # stake bounds, in units
 # Trade watch (pipeline/watch.py): the owner is notified (a GitHub issue that mentions them, so GitHub emails and
 # pushes) the first time a trade appears on the team's ESPN transaction wire. On every ticker beat until `until`.
 TRADE_WATCH = dict(team="NYG", espn_team_id=19, notify="EvanDAmours", until="2026-11-11T06:00:00+00:00")   # deadline: Tue 2026-11-10, 4 pm ET
+
+# The Slammer (pipeline/slammer.py): the model rebuilt from scratch on 2026-12-21 at the owner's request. It replaces the
+# engine's pick, grade and stake on every line from week 16 of 2026. Evidence: tools/slammer_study.py; MODEL_LOG.md.
+SLAMMER_ON = True
+SLAMMER_LIVE = (2026, 16)                    # the record of the rebuild is read from this week on
+SLAMMER = dict(
+    gbm=dict(max_iter=300, learning_rate=0.04, max_leaf_nodes=15, min_samples_leaf=80, l2_regularization=0.0),
+    min_games=3,                             # a defender needs three earlier games for a call
+    lines_from=2023, min_lined=2000,         # trained on the saved lined games from 2023 (every game when fewer than min_lined)
+    # calibration of the raw chance of the Over, per count: logit(p) -> a + b x logit(p), fitted on the walk-forward's
+    # out-of-sample calls (the raw negative-binomial tails are far too confident)
+    cal=dict(comb=(-0.0781, 0.2666), solo=(-0.1744, 0.3756), ast=(-0.007, 0.4714)),   # tools/slammer_study.py --train lined, 2026-12-21
+    bars=dict(A=0.64, B=0.60, C=0.58),       # the grade is the calibrated win chance of the side
+    sides={("comb", "Under"), ("solo", "Under"), ("ast", "Over"), ("ast", "Under")},   # combined and solo Overs lost in every season tested
+)
+if SLAMMER_ON:                               # the locks are the A picks with the highest win chance, in every market the Slammer bets
+    LOCK_MIN_SCORE = 100 * SLAMMER["bars"]["A"]
+    GRADE_BARS = dict(A=LOCK_MIN_SCORE, B=100 * SLAMMER["bars"]["B"])
+    LOCK_MARKETS = ("player_solo_tackles", "player_tackles_assists", "player_assists")
