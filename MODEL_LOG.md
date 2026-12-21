@@ -718,6 +718,9 @@ and C9. What remains, and what the rebuild itself turned up:
    Week 15's Thursday (2026-12-18): since the engine +0.0009 (give or take 0.0015; t +0.6) on 1,943 lines, solo
    -0.0019, combined +0.0011, assists +0.0033; picks 0-2 on the slate, 123-102 to date, +13.13 at 1 a bet, +5.53 on
    84.6 staked. The flat weight of 0.5 in the shadow: +0.0003 over the engine (t +2.4), at R6's bar on its face.
+   Week 15 through Sunday (2026-12-21): since the engine +0.0017 (give or take 0.0015; t +1.2) on 2,306 lines, solo
+   -0.0010, combined +0.0011, assists +0.0049; week 15 +0.0057; picks 20-19 on Saturday and Sunday, 143-121 to date,
+   +12.35 at 1 a bet, +5.47 on 100.6 staked. The flat weight back to t +1.5: under R6's bar.
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -757,7 +760,9 @@ and C9. What remains, and what the rebuild itself turned up:
    H2 8-8 (16 of 40; Everette lost Monday); H3 5-1 (6 of 40); H4 0 of 40 (from week 15); C leans 0-2 on Monday,
    78-77 since 11-24 (assists Unders 27-19, +4.24). Week 15's Thursday (2026-12-18): A 14-11 (25 of 30; Sigle lost;
    at 5-0 it would be 63%, behind B's 68%), B 28-13, C 81-78; H2 8-8 (16 of 40); H3 5-2 (7 of 40; Buckner lost); H4
-   0 of 40; no C lean.
+   0 of 40; no C lean. Week 15 through Sunday (2026-12-21): A 17-12 (29 of 30; a win at 30 gives 60% but not "beat
+   B"), B 34-20, C 92-89; H2 16-15 (31 of 40, needs 6 of 9); H3 8-6 (14 of 40); H4 5-5 (10 of 40); C leans 22-8 on the
+   weekend, 100-85 (+5.68) since 11-24 (assists Unders 38-23, +10.98).
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
@@ -1053,7 +1058,147 @@ Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem sta
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
 
-### Week 15, opened Friday 2026-12-18 with Thursday's slate (standing post-mortem; measures only, nothing changed)
+### Week 15, opened Friday 2026-12-18 with Thursday's slate, Saturday and Sunday added Monday 2026-12-21 (standing post-mortem; measures only, nothing changed)
+
+**Saturday and Sunday (written Monday 2026-12-21, 8:40 am MST). Two games on Saturday (Seahawks at Eagles, Bears at
+Bills) and twelve on Sunday; Monday's game (Patriots at Chiefs) is added on Tuesday. 20-19: -0.79 units at 1 a bet,
+-0.06 on 16.0 staked. A 3-1 (Dee Winters, the week's one lock, won), B 6-7 (H4's first Stack B picks 5-5), H2's
+combined-Under C picks 8-7, H3's assists-Over C picks 3-4. The staked list broke even while the unstaked C leans went
+22-8 (+13.35), most of it assists Unders (11-4) on an assists board that ran Under 58%: the market's level, not
+selection. The combined-Under picks went 8-7 on a combined board that ran Over 56%: that part was selection. The
+scoreboard since week 10 is +0.0017 (give or take 0.0015; t +1.2), its best read yet and still not distinguishable
+from nothing. **H1's A count is 29 of 30 at 17-12: one more A pick reads it, and even a win (18-12, 60%) leaves A
+behind B (34-20, 63%), so the read will most likely say "back to the sleeper rule" (the owner's decision then).** The
+flat weight of 0.5 in the shadow fell back to t +1.5: it no longer meets R6's bar (it did on Friday). No slate day
+lost 15 units, no defect.** Grading had landed: `data/weekly_five.md` generated 2026-12-21 10:16 UTC, nine hours after
+the last Sunday kickoff (Lions at Vikings, 01:20 UTC). Picks were logged from pulls on Saturday (15:00, 19:00 UTC),
+Sunday (02:00, 10:16, 16:00, 17:01 UTC); the last pull read lines at 00:20 UTC on Monday. Checked against a scratch
+daily (results.json, backtest.json; Python 3.13 venv with `requirements.txt`): every figure below matches the weekly
+log.
+
+1. **Scoreboard since week 10 (out of sample): 2,306 lines, book 0.6832, model alone 0.6885, engine 0.6815: the
+   engine is better than the book by 0.0017, give or take 0.0015 (t +1.2).** Week 15 (390 lines): +0.0057, the second
+   good week running (week 14 +0.0063); the model alone (0.6906) beat the book too (0.6910). By market since week 10:
+   assists +0.0049 (give or take 0.0017; 792), combined +0.0011 (0.0014; 747), solo -0.0010 (0.0029; 767). Not
+   distinguishable from nothing overall; assists about three give-or-takes ahead, solo inside one behind. E2 holds
+   (+0.0017; the weekly log's E2 row gives 0.0030 as its give or take). Background, in-sample: all weeks +0.0047
+   (give or take 0.0016; t +3.0) on 5,117 lines.
+2. **The record.** Saturday 3-3 (-0.16 at 1 a bet, -0.35 at the stakes), Sunday 17-16 (-0.63, +0.29). By pick, the
+   actual in brackets:
+   - A (1): Quincy Williams solo Under 4.5 (-154; 4), Keisean Nixon 3.5 (-135; 3), **Dee Winters 3.5 (-175; 2; the
+     lock, model 77%)** won; Jeremy Reaves 4.5 (-124; 5) lost.
+   - B on a flagged line, the engine's pick (0.5): Jacob Parrish solo Under 3.5 (+115; 2) won; Jeremiah Trotter Jr.
+     6.5 (-140; 11) and Chau Smith-Wade 2.5 (-118; 3) lost.
+   - **H4 Stack B (0.5), the first ten:** Tyrel Dodson 4.5 (-148; 3), Jihaad Campbell 4.5 (-135; 4), Cedric Gray 4.5
+     (-125; 4), A.J. Terrell 3.5 (-157; 3), Jamien Sherwood 4.5 (-155; 3) won; Jalen Carter 1.5 (-155; 2), Zakee
+     Wheatley 4.5 (-180; 5), Micah McFadden 4.5 (-121; 6), Bryce Boettcher 3.5 (-139; 5), Shemar James 3.5 (-140; 4)
+     lost. 5-5, -1.50 at 1 a bet, -0.75 at the stakes.
+   - H2 combined Unders (0.25): Dillon Thieneman 7.5 (+115; 5), T.J. Edwards 6.5 (-105; 5), Bobby Okereke 7.5 (+103;
+     6), Tyrel Dodson 7.5 (+115; 5), Zakee Wheatley 6.5 (+106; 6), CJ Allen 8.5 (-104; 4), Cedric Gray 8.5 (+110; 7),
+     Dee Winters 5.5 (-130; 3) won; Trotter 10.5 (+108; 16), Chau Smith-Wade 4.5 (-140; 5), Boettcher 7.5 (+115; 8),
+     McFadden 8.5 (-110; 9), Zaire Franklin 6.5 (+115; 8), Easton Mascarenas-Arnold 8.5 (-122; 9), Shemar James 6.5
+     (-115; 8) lost. 8-7, +1.17 at 1 a bet, +0.29 at the stakes.
+   - H3 assists Overs (0.25): Payton Wilson 3.5 (+113; 6), Calen Bullock 1.5 (+152; 4), Quinnen Williams 1.5 (-128;
+     2) won; Montaric Brown 0.5 (+124; 0), David Bailey 1.5 (+115; 1), Brandon Stephens 0.5 (-122; 0), Trent McDuffie
+     1.5 (+183; 0) lost. 3-4, -0.57 at 1 a bet, -0.14 at the stakes.
+   By grade on the two days: A 3-1 (+0.96), B 6-7 (-2.35 at 1 a bet, -1.18 at the stakes), C 11-11 (+0.60, +0.15).
+   Side and market: Under solo 9-8 (-1.39), Under combined 8-7 (+1.17), Over assists 3-4 (-0.57). Position: LB 13-11
+   (+0.18), S 4-2 (+2.47), CB 2-5 (-3.21), DL 1-1 (-0.22). The win chance said 58.5%, the model's own 67%; 51% hit.
+   **Week 15 so far 20-21, -2.79 at 1 a bet, -1.31 on 17.25 staked; the win chance said 59%.**
+   - **Since the engine: 143-121 (54%, likely range 46% to 62%), +12.35 at 1 a bet (+4.7%), +5.47 on 100.6 staked
+     (+5.4%); the win chance said 58%.** A 17-12 (59%, 40% to 75%; -0.12), B 34-20 (63%, 49% to 75%; +9.61), C 92-89
+     (51%, 42% to 60%; +2.85). B ahead of C, A behind B; all three ranges overlap. The replays gave A 75%, B 66%,
+     combined-Under C 59%.
+   - **Combined-Under C picks (H2, from week 13): the two days 8-7; 16-15 (52%, 34% to 69%; 31 of 40).**
+   - **H3 assists-Over C picks (from week 14): 3-4; 8-6 (57%, 31% to 80%; 14 of 40).**
+   - **H4 Stack B picks (from week 15): 5-5 (50%, 22% to 78%; 10 of 40).** Four of the ten were on a flagged line
+     (Carter, Wheatley, Terrell, Sherwood: 2-2), six unflagged (3-3).
+   - Since the engine by side and market: Under solo 73-57 (+7.07), Under combined 31-23 (+7.09), Under assists 12-12
+     (-0.35), Over assists 17-16 (+2.07), Over solo 6-9 (-3.18), Over combined 4-4 (-0.35). Position: LB 72-63
+     (+3.11), S 34-25 (+9.27), CB 29-23 (+2.58), DL 8-10 (-2.62).
+   - Locks: Winters 1-0 (+0.57). 7-1 since the engine; 17-5 to date, +7.48. Assists picks since the engine: 29-28
+     (Overs 17-16, Unders 12-12).
+   - **Sleepers: the two days 4-3** (A: Quincy Williams, Nixon, Winters won, McFadden lost; B: Campbell won, Reaves
+     and James lost). All since frozen 56-46: solo Unders 34-24 (A 22-11, B 11-10, C 1-3; C off the list since
+     2026-12-05), combined Overs 22-22 (off).
+   - **The C leans, 1 unit each: Saturday and Sunday 22-8, +13.35.** **Assists Unders 11-4 (+6.74)** (Thieneman,
+     T.J. Edwards, CJ Allen, Boettcher, Franklin, Dodson, Wheatley, Tony Adams, Jordan Howden, Jevon Holland, Brian
+     Branch won; Trotter, Cooper DeJean, Mascarenas-Arnold, Shemar James lost), solo Unders 6-2 (+4.49), solo Overs
+     4-2 (+1.45), combined Under 1-0 (+0.67; Dodson 8.5 at -149, shorter than H2's -140). Since 2026-11-24 (weeks 12
+     to 15): 100-85, +5.68 (one void). By kind: **assists Unders 38-23 (62%, 48% to 75%; +10.98)**, assists Overs 3-2
+     (+0.48), solo Unders 35-31 (+4.05), combined Unders 5-5 (-1.16), solo Overs 17-16 (-2.87), combined Overs 2-8
+     (-5.80).
+   - **Stakes:** Saturday 2.25 units, -0.35 (largest game Seahawks at Eagles, 1.75 units, 1-3, -0.88); Sunday 13.75
+     units on 33 bets, +0.29 (largest games Bengals at Panthers, 2.5 units, 4-3, -0.10, and Cowboys at Rams, 2.5, 3-3,
+     -0.04). No slate day lost more than 15 units.
+3. **Calibration since the engine (264 bets).** The win chance said 47 / 52 / 57 / 62 / 67 / 73% and hit 41 / 57 /
+   62 / 53 / 53 / 55% (41 / 65 / 55 / 58 / 34 / 11); overall said 58%, hit 54%. The model's own chance said 51 / 58 /
+   63 / 67 / 75 / 84% and hit 40 / 57 / 60 / 53 / 61 / 33% (43 / 40 / 52 / 59 / 64 / 6); overall said 64%, hit 54%.
+   Four points high on the win chance, ten on the model's own, the gap at 60% and above (open issue 24a). The
+   weekend: said 58.5% (model 67%), hit 51%. Trotter's two lines carried model chances of 89% and 88% (B and C; the
+   reduced-role flag kept them from A) and both lost by four tackles or more.
+4. **Luck or skill (luck table, week 15 so far):** Unders 33 picks hit 52% where 45% of 397 lines went Under: lift
+   +6, beat the close 44%, "we picked well"; Overs 8 picks hit 38% where 51% went Over: lift -13, beat the close 80%,
+   "we picked badly". **The board, no model (week 15): the Over won 54% on solo (the book's fair chance 49%), 56% on
+   combined (49%), 42% on assists (50%).** So the market ran against the tackle Unders and with the assists Unders.
+   The staked Unders' lift is selection against the level (combined-Under picks 8-7 where 44% of combined lines went
+   Under; solo Under picks 9-8 where 46% did); the C leans' 22-8 is mostly the level (the assists-Under leans 11-4 on
+   a board that went Under 58%). The flag itself (my count from each line's last pull, median line across books,
+   against the box score's solo, week 15 with Thursday): flagged solo lines went Under 24 of 45 (53%), unflagged 39
+   of 88 (44%); the weekend's picks on flagged lines (A, the engine's B, the flagged Stack Bs) went 6-5, about the
+   flagged board's rate. Lift and
+   the record agree only weakly for the Unders; the close disagrees and is not read until open issue 12 is settled.
+5. **Conditions on trial** (weekly log): **H1 A 29 of 30, 17-12 (59%, 40% to 75%): running.** The next A pick reads
+   it: a win makes 18-12 (60%), which meets the 60% but not "beat B" (34-20, 63%; 27-13 at its 40th); a loss makes
+   17-13 (57%). Either way the register's step is "back to the sleeper rule" (`a_rule="sleeper"`) unless B falls
+   below A first; the owner's decision at the read, not before. H1 B 40 of 40, 27-13: holds (read 2026-12-14). H1 C
+   and the unflagged solo Unders: applied 2026-11-24. **H2 combined-Under C picks 31 of 40, 16-15 (52%): running**
+   (fails at 40 with 21 wins or fewer; needs 6 of the next 9). **H3 assists-Over C picks 14 of 40, 8-6: running**
+   (needs 12 of the next 26). **H4 Stack B picks 10 of 40, 5-5: running** (under 56.5% at 40 fails, i.e. 22 wins or
+   fewer; needs 18 of the next 30). E4 28 of 30, 17-11. E5 locks 8, 7-1. E6 Overs 40 of 40, 18-22: "read it now";
+   every Over but H3's is a lean since 11-24. S3 "read it now": not met (the ladder +5.4% a unit staked against +4.7%
+   at one size). E2 holds (+0.0017). Nothing at its count that is not applied, passed, held or closed.
+6. **Candidates in the shadow, since week 10** (2,306 lines, 6 weeks): **the flat weight of 0.5 +0.0002 (give or take
+   0.0002; t +1.5)**, by week +0.0005, +0.0009, +0.0004, +0.0001, +0.0001, -0.0004 (weeks 10 to 15): five of six
+   positive but short of two standard errors, so **it no longer meets R6's bar** (Friday's t +2.4 rested on one game
+   of week 15); the centred combined gap -0.0001 (t -0.4); the solo level for lined players -0.0004 (t -1.5). None
+   adopted.
+7. **The misses (19 losing bets; box scores from the grading, snaps from the stats feed, `data/cache/projections.csv`
+   as of this morning's run, which still projects week 15):** 12 within one tackle (Carter, Smith-Wade solo and
+   combined, Boettcher combined, McFadden combined, Mascarenas-Arnold, Wheatley solo, Reaves, Shemar James solo, and
+   the assists Overs of Brown, Bailey and Stephens), 5 by two (Boettcher solo, McFadden solo, Franklin, James combined,
+   McDuffie), 2 blown, both one player. **Jeremiah Trotter Jr., 16 combined on 10.5 and 11 solo on 6.5** (model 6.9
+   and 3.9): 60 snaps (100% of the Eagles' 60) against about 42 expected (62% of 67.3), about 43% more, worth about
+   3 combined and 1.7 solo of the 9.1 and 7.0 over his numbers. He carried the reduced-role flag (33% in his last game,
+   week 13, against 59% for the season), which kept him off A and the locks; the projection expected him back near
+   his season share and he played every snap. The snaps explain about a third of the combined miss and a quarter of
+   the solo; the rest cannot be shown. Of the "by two": Boettcher played 68 snaps (94%) against about 37 expected (59%
+   of 61.6), worth about 3 combined: the snaps explain his two losses; Franklin played 41 snaps against about 64
+   expected and still had 8, so snaps do not explain his.
+8. **Internal validation** (scratch daily, 34,918 games, 827 projections for week 15; level for lined players
+   combined 1.006, assists 1.037). Final projection against the factor model, deviance: 2024 1.4071 against 1.4420,
+   2025 1.3420 against 1.3926, 2026 1.3207 against 1.3783; overall -0.0469 (t -12.4), regulars -0.0189 (t -4.3).
+   Regulars' bias +0.025 overall, +0.134 in 2026. **Protocol flag, unchanged: "role-shift factors: a candidate
+   again"** (regulars -0.0323, t -2.19 on 428; the daily's log line prints the all-player t, +0.8 on 7,609); the full
+   test of 2026-12-07 did not agree (P3), so it stays out. No factor in the model "hurts"; snap trend t -2.1 on
+   everyone, -0.9 on regulars (stays out). Next man up: 1,043 games, 11% low. Tails 5.3% below the 5th percentile,
+   4.8% above the 95th.
+9. **Open issues 1 to 6:** (1) +0.0017 (t +1.2) on 2,306 lines, two good weeks running; assists still the market
+   that leads. (2) the model below the book: the tackle boards ran Over (solo 54%, combined 56%) against a fair 49%,
+   and the Under picks still beat the board by seven to nine points; 2026 regulars' bias +0.13 a game. (3) A 17-12, B
+   34-20, C 92-89: B over C holds, A still behind B with one pick to its read. (4) linemen: Carter's solo Under lost
+   and Quinnen Williams' assists Over won; DL 8-10. (5) next man up: no pick carried the flag; Trotter's reduced-role
+   rebound was the weekend's biggest miss. (6) Overs: H3 3-4 on the weekend, 8-6 since week 14; the solo-Over leans
+   4-2.
+10. **What changed:** nothing; rule changes are the owner's. **For the owner:** (a) H1's A read is one pick away and
+    will most likely call for the sleeper rule (point 5). (b) Open issue 21's assists decision (due after week 13)
+    is still open, and the assists-Under leans are now 38-23 (+10.98) since 11-24; read it with this week's assists
+    board, which ran Under 58% (the level carried most of the 11-4). (c) The flat weight of 0.5 is back under R6's
+    bar; nothing to decide on it now. (d) H4's first ten went 5-5; the Stack Bs that lost were five of the weekend's
+    seven B losses.
+
+    Watch on Monday night (Patriots at Chiefs): an A pick (it reads H1's A at 30); H2 (31 of 40, needs 6 of 9); H3 (14
+    of 40); H4 (10 of 40); whether the scoreboard's +0.0017 holds once the week closes.
 
 **Thursday's slate (written Friday 2026-12-18, 8:30 am MST). One game, 49ers at Chargers (Thursday 7:15 pm). Two staked
 picks, both lost: Marques Sigle solo Under 3.5 (-153, DraftKings; A, 1 unit) with 6, and DeForest Buckner assists Over
