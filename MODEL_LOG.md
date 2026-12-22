@@ -780,6 +780,9 @@ and C9. What remains, and what the rebuild itself turned up:
    Week 15 through Sunday (2026-12-21): since the engine +0.0017 (give or take 0.0015; t +1.2) on 2,306 lines, solo
    -0.0010, combined +0.0011, assists +0.0049; week 15 +0.0057; picks 20-19 on Saturday and Sunday, 143-121 to date,
    +12.35 at 1 a bet, +5.47 on 100.6 staked. The flat weight back to t +1.5: under R6's bar.
+   Week 15 closed (2026-12-22): since the engine +0.0016 as logged (give or take 0.0014; t +1.1) on 2,342 lines, about
+   +0.0018 on the engine's own numbers (open issue 31); the engine's last picks are Sunday's, final record 143-121,
+   +5.47 on 100.6 staked. The Slammer's first two picks (Monday, week 15) lost. From week 16 the edge to show is the Slammer's.
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -822,6 +825,8 @@ and C9. What remains, and what the rebuild itself turned up:
    0 of 40; no C lean. Week 15 through Sunday (2026-12-21): A 17-12 (29 of 30; a win at 30 gives 60% but not "beat
    B"), B 34-20, C 92-89; H2 16-15 (31 of 40, needs 6 of 9); H3 8-6 (14 of 40); H4 5-5 (10 of 40); C leans 22-8 on the
    weekend, 100-85 (+5.68) since 11-24 (assists Unders 38-23, +10.98).
+   Week 15 closed (2026-12-22): no engine pick on Monday, so these are final: A 17-12 (29 of 30, never read), B 34-20, C
+   92-89, H2 16-15, H3 8-6, H4 5-5. The grades to watch are now the Slammer's (SL1, SL2).
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
@@ -948,6 +953,23 @@ and C9. What remains, and what the rebuild itself turned up:
     Texans' box score is in, his row is not. Leans are unstaked and W-L counts leave Pending out, so no record is
     wrong; the leans' pending count never clears. Fix: void a lean as a pick is voided (team in the books, player
     absent).
+30. **"Since the engine" does not end where the Slammer starts** (found 2026-12-22, standing post-mortem; a defect in the
+    record, not fixed: for the owner's session). `grade.engine_era` takes a first week and no last one, and its conditions
+    select on grade, market and side alone, so every Slammer pick is counted in the old engine's record. Already in it:
+    Monday's Bolton (B) and Byard (C), 0-2, which made 143-121 into 143-123 and +5.47 into +4.72. Shown on a scratch copy:
+    one Slammer A win and nine combined-Under C losses in week 16 turn H1 A into "30 of 30, 18-12, holds" and H2 into "40
+    of 40, 16-24, fails", verdicts on rules that made none of those picks. Fix: an end to the era (picks before the
+    Slammer's first, by `pulled_at`, since week 15 holds both), and SL1 and SL2 counted under "Since the rebuild". Decide
+    with it whether the two week 15 picks are the Slammer's (`config.SLAMMER_LIVE` is week 16: today they are not).
+31. **The scoreboard prices the Slammer's count as if it were the engine's** (found 2026-12-22, standing post-mortem; a
+    defect in the measurement, not fixed: for the owner's session). `slammer.reprice` overwrites `proj_model`, the line log
+    keeps it, and `evaluate.scoreboard` turns it into a chance with the engine's spread, no calibration, and the engine's
+    blend with the book's price. The result is neither model. Monday's 36 lines, log-loss: book 0.7132, the engine's own
+    0.7038, the Slammer's calibrated chance 0.7073, the mixture as logged 0.7214. It moves the total by 0.0002 to 0.0003 now
+    and will be all of it from week 16: E2, the shadow candidates and "Model alone" then read a number nobody bets on, and
+    the Slammer's own chance is never scored against the book. The level for lined players reads the same column (1.010
+    combined either way today; it divides by a level the Slammer's count never had). Fix: log both models' numbers in
+    their own columns, end the engine's scoreboard at week 15, and score the Slammer's `p_claim` from week 16.
 14. **Smaller.** The proportional no-vig split is off by about a point at very short and long prices. The solo
     share's own uncertainty is not in the solo spread. A same-game parlay's price is our estimate, not the book's.
     The regime-robust solo price (archive, 2026-11-08) has not been tried as the solo model. ESPN spells 9 of 528
@@ -1117,7 +1139,108 @@ Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem sta
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
 
-### Week 15, opened Friday 2026-12-18 with Thursday's slate, Saturday and Sunday added Monday 2026-12-21 (standing post-mortem; measures only, nothing changed)
+### Week 15, opened Friday 2026-12-18 with Thursday's slate, Saturday and Sunday added Monday 2026-12-21, closed Tuesday 2026-12-22 (standing post-mortem; measures only, nothing changed)
+
+**The week closed: Monday night (written Tuesday 2026-12-22, 8:50 am MST). Patriots at Chiefs, and the Slammer's first
+two picks, both lost by one tackle: Nick Bolton solo Under 4.5 (B; 5) and Kevin Byard solo Under 3.5 (C; 4). 0-2, -2.00
+at 1 a bet, -0.75 on 0.75 staked; two bets say nothing about the Slammer. Week 15 closed 20-23 (47%), -4.79 at 1 a bet,
+-2.06 on 18.0 staked: the engine's own picks 20-21 (-1.31 on 17.25), the Slammer's 0-2 (-0.75 on 0.75). The scoreboard
+since week 10 is +0.0016 (give or take 0.0014; t +1.1): still not distinguishable from nothing. TWO DEFECTS IN THE
+MEASUREMENT, both from the change of model, neither in a pick, grade or stake, and both to grow from Thursday's game
+on: (1) "Since the engine" has no last week, so the Slammer's picks count in the old engine's record and conditions
+(open issue 30); (2) the line log now holds the Slammer's count, which the scoreboard prices through the old engine's
+blend, so the "Engine" row is becoming neither model (open issue 31). No condition met, no slate day lost 15 units.**
+Grading had landed: `data/weekly_five.md` generated 2026-12-22 10:16 UTC, nine hours after kickoff (01:15 UTC). Four
+pulls priced the game (15:00 UTC under the engine; 16:58, 19:00 and 00:15 UTC under the Slammer): 36 closing lines on 12
+players. Checked against a scratch daily (Python 3.13 venv with `requirements.txt`): its weekly log is the repo's, line
+for line.
+
+1. **Scoreboard since week 10 (out of sample), as logged: 2,342 lines, book 0.6837, model alone 0.6891, engine 0.6821:
+   better than the book by 0.0016, give or take 0.0014 (t +1.1).** Week 15 closed (426 lines): +0.0045. By market since
+   week 10: assists +0.0054 (give or take 0.0020; 804), combined +0.0010 (0.0014; 759), solo -0.0017 (0.0027; 779). Not
+   distinguishable from nothing overall; assists ahead by over two give-or-takes. Background, in-sample: all weeks
+   +0.0046 (give or take 0.0016; t +2.9) on 5,153 lines.
+   **Monday's 36 lines in that figure are not the engine's** (open issue 31). Rebuilt here with the engine's own numbers
+   for them (logged at 15:00 UTC, commit 0a20fc6; my rebuild matches 2,336 of the 2,342 lines): +0.0019 (give or take
+   0.0015; t +1.2) against +0.0016 as logged, so the verdict is the same. Log-loss on the 36 (book 0.7132): the engine's
+   own chance 0.7038, the Slammer's calibrated chance 0.7073, the logged mixture 0.7214. Both models beat the book on
+   the game and the mixture lost to it. One game is no evidence for either. The engine's own final read is therefore
+   about +0.0018 (t +1.2) over six weeks: never shown to beat the book, never shown not to.
+2. **The record.** Monday 0-2. Bolton solo Under 4.5 (-134, DraftKings; B, 0.5; the Slammer expected 3.7, win chance
+   61%) lost with 11 combined, 5 solo, 6 assists. Byard solo Under 3.5 (-130, DraftKings; C, 0.25; expected 3.0, 60%)
+   lost with 4 combined, 4 solo. No A, so no lock.
+   - **The Slammer to date: 0-2, -0.75 on 0.75 staked.** They are week 15 picks and `config.SLAMMER_LIVE` starts at week
+     16, so "Since the rebuild" reads "No pick graded yet" and SL1's first 150 do not include them.
+   - **Since the engine, as logged: 143-123 (54%, likely range 46% to 62%), +10.35 at 1 a bet (+3.9%), +4.72 on 101.3
+     staked (+4.7%); the win chance said 58%.** A 17-12 (59%, 40% to 75%; -0.12), B 34-21 (62%, 48% to 74%; +8.61), C
+     92-90 (51%, 42% to 60%; +1.85). B ahead of C, A behind B, all ranges overlapping. The replays gave A 75%, B 66%,
+     combined-Under C 59%. **The engine's own picks, its final record (weeks 10 to 15): 143-121, +12.35 at 1 a bet,
+     +5.47 on 100.6 staked; A 17-12, B 34-20, C 92-89.**
+   - Side and market, as logged: Under solo 73-59 (+5.07), Under combined 31-23 (+7.09), Under assists 12-12 (-0.35),
+     Over assists 17-16 (+2.07), Over solo 6-9 (-3.18), Over combined 4-4 (-0.35). Position: LB 72-64 (+2.11), S 34-26
+     (+8.27), CB 29-23 (+2.58), DL 8-10 (-2.62).
+   - Combined-Under C picks (H2, from week 13): none on Monday; 16-15 (52%, 34% to 69%; 31 of 40). H3 8-6 (57%, 31% to
+     80%). H4 5-5 (50%, 22% to 78%). Assists picks since the engine 29-28.
+   - Locks: none on Monday. 7-1 since the engine; 17-5 to date, +7.48.
+   - Sleepers: none (off under the Slammer). Final since frozen: 56-46, -5.15; solo Unders 34-24, combined Overs 22-22.
+   - **The C leans: none counted on Monday** (the Slammer makes none). Final since 2026-11-24: 100-85, +5.68. By kind:
+     **assists Unders 38-23 (+10.98)**, assists Overs 3-2 (+0.48), solo Unders 35-31 (+4.05), combined Unders 5-5
+     (-1.16), solo Overs 17-16 (-2.87), combined Overs 2-8 (-5.80). Week 15 22-8 (+13.35). For the record: the engine
+     had logged two leans on this game at 15:00 UTC, taken out of `data/leans.csv` by the rebuild's commit: Craig
+     Woodson solo Over 2.5 (4) and Christian Elliss solo Over 3.5 (5). Both would have won; not counted.
+   - **Stakes by slate day, week 15:** Thursday 1.25 (-1.25), Saturday 2.25 (-0.35), Sunday 13.75 (+0.29), Monday 0.75 on
+     its one game (-0.75). No slate day lost more than 15 units.
+3. **Calibration since the engine, as logged (266 bets, the Slammer's two among them).** The win chance said 47 / 52 / 57
+   / 62 / 67 / 73% and hit 41 / 57 / 61 / 53 / 53 / 55% (41 / 65 / 56 / 59 / 34 / 11); overall said 58%, hit 54%. The
+   model's own chance said 51 / 58 / 63 / 67 / 75 / 84% and hit 40 / 56 / 58 / 53 / 61 / 33% (43 / 41 / 53 / 59 / 64 / 6);
+   overall said 64%, hit 54%. The engine ends four points high on the win chance and ten on its own, the gap at 60% and
+   above (open issue 24a). The Slammer's bands start at 58%, where the engine stopped ordering: watch that first.
+4. **Luck or skill (luck table, week 15 closed):** Unders 35 picks hit 49% where 45% of 432 lines went Under: lift +4,
+   beat the close 42%, "nothing added"; Overs 8 picks hit 38% where 52% went Over: lift -14, beat the close 80%, "we
+   picked badly". **The board, no model (week 15): the Over won 54% on solo (the book's fair chance 49%), 56% on combined
+   (49%), 45% on assists (50%).** Monday's board alone ran Over in every market: solo 58% (fair 48%), combined 67% (50%),
+   assists 75% (47%), 12 lines each. So Monday's two Unders lost with the board, and over the week the tackle markets'
+   level cost the Unders five to seven points; selection gave back about four. No kind of pick has lift, the close and
+   the record agreeing; the close is not read until open issue 12 is settled.
+5. **Conditions on trial** (weekly log). Nothing newly at its count.
+   - The engine's: H1 A 29 of 30, 17-12, running; H1 B 27-13 at 40, holds; H1 C and the unflagged solo Unders, applied
+     2026-11-24; H2 31 of 40, 16-15, running; H3 14 of 40, 8-6, running; H4 10 of 40, 5-5, running; E4 28 of 30, 17-11;
+     E5 7-1; E6 18-22 and S3, "read it now" (E6's candidate was in effect since 11-24; S3 not met: +4.7% a unit staked
+     against +3.9% at one size); E2 holds (+0.0016, give or take 0.0028). **The engine makes no more picks, so H1 A, H2,
+     H3 and H4 stop where they are and can no longer be read. Any count that moves from here is the Slammer's (open issue
+     30): do not act on it.** Monday's note that H1 A was "one pick away" is overtaken.
+   - **The Slammer's (SL1 to SL4): 0 of 150 from week 16.** The daily does not count them: "Since the rebuild" gives a
+     record by week and grade, and no line for SL1's -10 units and 55%, or SL2's -5% a band.
+6. **Candidates in the shadow, since week 10** (2,342 lines, 6 weeks, Monday's lines on the Slammer's count): the flat
+   weight of 0.5 +0.0003 (give or take 0.0001; t +1.9; the same t on the engine's own numbers), five of six weeks
+   positive or level but under R6's two standard errors; the centred combined gap -0.0001 (t -0.2); the solo level for
+   lined players -0.0004 (t -1.6). None adopted. They amend an engine that no longer picks.
+7. **The misses (two; box scores from the grading and the stats feed, snaps from the stats feed, projections as of the
+   pre-kickoff run):** both within one tackle, none blown. **Bolton, 5 solo on 4.5:** 76 snaps (100%) against about 62
+   expected (96% of 64), 23% more, worth about 0.9 of the 1.3 solo over the Slammer's number: at the expected snaps his
+   rate gives about 4, under the line. The Chiefs' defence was on the field 76 snaps against 64 expected, which nothing forecasts (pitfall: plays
+   faced). **Byard, 4 solo on 3.5:** 65 snaps (98%) against about 60 (95% of 63), 8% more, worth about 0.25 of the 1.0
+   over; the rest cannot be shown. Neither had a role flag.
+8. **Internal validation** (scratch daily, 34,958 games, 830 projections for week 16; level for lined players combined
+   1.010, assists 1.036; the Slammer trained on 19,528 lined rows). This tests the old projection, which now only fills
+   the card; **nothing in the daily validates the Slammer's count or its calibration out of sample.** Final projection
+   against the factor model, deviance: 2024 1.4055 against 1.4420, 2025 1.3420 against 1.3926, 2026 1.3189 against 1.3757;
+   overall -0.0473 (t -12.7), regulars -0.0182 (t -4.2). Regulars' bias +0.021 overall, +0.143 in 2026. **Protocol flag,
+   unchanged: "role-shift factors: a candidate again"** (regulars -0.0323, t -2.20 on 428); the full test of 2026-12-07 did
+   not agree (P3): stays out. No factor "hurts". Tails 5.2% below the 5th percentile, 4.8% above the 95th.
+9. **Open issues 1 to 6:** (1) the engine closes at about +0.0018 (t +1.2) and +5.47 on 100.6 staked; the Slammer's live
+   test starts at week 16. (2) the board ran Over in all three markets on Monday and both Unders lost; the Slammer is as
+   Under-leaning by rule (SL3: no tackle Over). (3) the engine's grades never ordered: A 17-12 behind B 34-20. (4)
+   linemen: no bet; DL 8-10. (5) next man up: no pick. (6) Overs: none on Monday.
+10. **What changed:** nothing; rule changes are the owner's. **For the owner, before Thursday 2026-12-24's game (Texans
+    at Eagles, 6:15 pm):** (a) open issue 30, end "Since the engine" where the Slammer starts; (b) open issue 31, keep the
+    Slammer's calibrated chance as its own column and score that against the book, or the new model will have no
+    scoreboard; (c) say whether Monday's 0-2 counts for the Slammer (as coded it does not, and it sits in the engine's
+    record); (d) this scheduled task's instructions still describe the engine's rules (flags, C leans, H1 to H3, the
+    assists decision); they need rewriting for SL1 to SL4.
+
+    Watch in week 16: the first full Slammer slate; its record under "Since the rebuild" only; whether A beats B beats C;
+    units staked a day (the study expects about 60 picks a week, more than the engine's 41 in week 15).
 
 **Saturday and Sunday (written Monday 2026-12-21, 8:40 am MST). Two games on Saturday (Seahawks at Eagles, Bears at
 Bills) and twelve on Sunday; Monday's game (Patriots at Chiefs) is added on Tuesday. 20-19: -0.79 units at 1 a bet,
