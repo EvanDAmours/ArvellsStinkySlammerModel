@@ -234,7 +234,7 @@ CLAIM_SHRINK = 0.6                   # legacy: only to read the claimed chance o
 # The engine's first week. Its weight and bars were chosen on weeks 7 to 9 of 2026, so every figure from those weeks is
 # in-sample. The scoreboard and the record report the weeks from here on separately ("since the engine"), and the
 # decision register's revert conditions are read on those weeks alone.
-ENGINE_LIVE = dict(season=2026, week=10, read_after_week=13)   # decisions E2 and S1 are read after week 13, on weeks 10 to 13
+ENGINE_LIVE = dict(season=2026, week=10, read_after_week=13, last_week=15)   # decisions E2 and S1 are read after week 13, on weeks 10 to 13
 # Candidates scored in the shadow on every closing line and never used for a pick (MODEL_LOG, open issue 2). Written
 # down on 2026-11-09, before week 10 had a line: changing a number here restarts that candidate's test.
 SHADOW = dict(beta_by_kind=dict(combined=0.5, solo=0.5),      # the flat weight of 0.5 that the weight by market replaced on 2026-11-09
@@ -323,4 +323,26 @@ SLAMMER = dict(
 if SLAMMER_ON:                               # the locks are the A picks with the highest win chance, in every market the Slammer bets
     LOCK_MIN_SCORE = 100 * SLAMMER["bars"]["A"]
     GRADE_BARS = dict(A=LOCK_MIN_SCORE, B=100 * SLAMMER["bars"]["B"])
+    LOCK_MARKETS = ("player_solo_tackles", "player_tackles_assists", "player_assists")
+
+# The Baseboard (pipeline/baseboard.py): rebuilt from the ground up 2026-12-22, picks from 2026 week 16 (decision BB1).
+BASEBOARD_ON = True
+BASEBOARD_LIVE = (2026, 16)
+BASEBOARD = dict(
+    team_hl=8.0, team_season_keep=0.3,          # plays model inputs: weighted over a team's recent games
+    pct_hl=1.0, pct_season_keep=0.3, pct_sd_floor=0.05,   # snap share: the last game counts most
+    rate_hl=30.0, rate_season_keep=0.5, prior_plays=100.0,   # rate: a long memory, last season at half weight
+    # the settings above were chosen on 2023 alone (the burn-in season), by the count's fit on the lined games
+    extra_cv2=dict(comb=0.02, solo=0.04, ast=0.10),
+    min_games=3,
+    # calibration of the raw chance of the Over, per count: logit(p) -> a + b x logit(p), fitted on the walk-forward's
+    # out-of-sample calls of 2024 to 2026 (tools/baseboard_study.py, 2026-12-22)
+    cal=dict(comb=(0.0046, 0.4961), solo=(-0.1252, 0.6227), ast=(0.2178, 0.7633)),
+    bars=dict(A=0.62, B=0.60, C=0.58), second_min=0.62,   # an A also needs a settled role and the Slammer at second_min
+    a_role=dict(games=8, pct=0.8, pct_sd=0.12),   # a settled role: 8 earlier games, 80%+ of snaps lately and last game, steady
+    sides={("comb", "Under"), ("solo", "Under"), ("ast", "Over"), ("ast", "Under")},
+)
+if BASEBOARD_ON:                             # the Slammer still trains every day, as the A grade's second opinion; the picks are the Baseboard's
+    LOCK_MIN_SCORE = 100 * BASEBOARD["bars"]["A"]
+    GRADE_BARS = dict(A=LOCK_MIN_SCORE, B=100 * BASEBOARD["bars"]["B"])
     LOCK_MARKETS = ("player_solo_tackles", "player_tackles_assists", "player_assists")

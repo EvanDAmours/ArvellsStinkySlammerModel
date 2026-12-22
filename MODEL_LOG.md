@@ -67,7 +67,46 @@ Losing picks are not mistakes. Tackle props are high-variance and a good bet los
 made without evidence, a change not tested, a change not recorded, or a known pitfall repeated. This file exists
 to prevent those.
 
-## The Slammer: how the picks are made (from 2026 week 16; rebuilt from scratch 2026-12-21)
+## The Baseboard: how the picks are made (from 2026 week 16; rebuilt from the ground up 2026-12-22)
+
+The owner, the morning after the Slammer's first game (0-2, both by one tackle; the engine's A picks 17-12 against B
+34-21): "go back to the start and find out why our estimates for a lot of these are poor ... The A grade should be a
+very easy hit ... go back to the baseboards and fix it and come back with an entirely new model ... delineate old
+versus new for week 16 and onward." What was found is in the changelog entry of 2026-12-22: the Slammer's call on a
+player moved with the random seed of its trees (only 18 of 45 lines it graded A under some seed were A under all
+five), its history skipped every game a defender played without a tackle, and nobody can forecast the plays a defence
+will face (the best fit misses by 7.5 plays a game, against 7.7 for the league average). The Baseboard is built so
+each of those is visible and priced, not hidden in a black box. Code: `pipeline/baseboard.py`; settings:
+`config.BASEBOARD`; evidence: `tools/baseboard_study.py`.
+
+**expected count = plays his defence will face x share of them he is on the field for x his tackles per play on the field**
+
+1. **Plays faced** (carries + completions + sacks against the defence). A least-squares fit refitted every week on
+   the last four seasons' team-games: the defence's own recent plays faced, the opponent offence's recent volume,
+   the defence's own offence's volume, the opponent defence's plays faced, the spread, the total and home (recent
+   games weighted, half-life 8 games, last season at 0.3). Its typical miss (7.5 plays) goes into every chance.
+2. **On the field.** His snap share, weighted with a half-life of one game (last season at 0.3); its swings too.
+3. **Rate.** His tackles (combined, official solo or official assists) per play he was on the field for, over his
+   games with snap counts, games with no tackle counted as zero (half-life 30 games, last season at half weight),
+   pulled toward his position's rate over the last two seasons as if he had 100 more plays of it.
+4. **Chance.** A negative binomial whose spread is the three pieces' own uncertainties (the plays model's miss, the
+   rate's sample, the snap share's swings) and a small extra per market, then a calibration per market fitted on
+   the model's own out-of-sample calls (`config.BASEBOARD["cal"]`, slopes 0.50 combined, 0.62 solo, 0.76
+   assists). Settings 1 to 3 were chosen on 2023 alone (the burn-in season); 2024 to 2026 are the test.
+5. **Pick, grade, stake.** The side with the better return at its own price; a pick needs a chance of 58%+ and a
+   positive return at the price. **A** (1 unit): the chance at 62%+, AND a settled role (8+ earlier games, 80%+ of
+   the snaps last game and lately, a steady share), AND a second opinion: the Slammer's count model
+   (`pipeline/slammer.py`, still trained every morning) gives the same side 62%+. **B** (0.5): any other pick at
+   60%+. **C** (0.25): 58% to 60%. Never an Over on combined or solo tackles. Locks: the A picks, by chance.
+   The busy-game chance (plays at the plays model's miss above its forecast) is on every card; it does not grade
+   (rejected register). Rule 0 by construction: neither model sees a line or price; the price only decides whether
+   a side pays (the smoke test moves every price and checks nothing else moves).
+
+The records are kept apart from week 16: "Since the rebuild" is the Baseboard's picks from week 16
+(`config.BASEBOARD_LIVE`); "Since the engine" is closed (weeks 10 to 15, the engine's own picks); the Slammer's two
+picks (week 15, Monday, 0-2) count only in "All plays to date".
+
+## The Slammer (rebuilt from scratch 2026-12-21; one game of picks; since 2026-12-22 only the A grade's second opinion)
 
 The owner, after week 15: "completely rewrite your entire algorithm ... an entirely new formula ... rework everything
 down from the absolute baseboards and forget everything from the past." The rules below replace every pick, grade and
@@ -263,7 +302,37 @@ better. "The closing lines": 745 lines of weeks 7 to 9, one per player and marke
 numbers logged at the time; these are the weeks the pricing rules were chosen on, so every figure from them is
 in-sample. The full write-up is Research round 11.
 
-**The Slammer (from 2026 week 16; supersedes every pick, grade and stake rule below for the picks it makes)**
+**The Baseboard (from 2026 week 16; supersedes SL1 and SL2 for the picks it makes)**
+- **BB1. The Baseboard makes the picks** ("The Baseboard" above). Evidence (`tools/baseboard_study.py`, walk-forward:
+  each week's plays model and position rates fitted on earlier games only, each week's calibration on earlier weeks'
+  out-of-sample calls, settings chosen on 2023 alone; DraftKings' own closing line and price): log-loss against the
+  book's no-vig close, book then Baseboard, 2024 0.6837 / 0.6786 on 5,815 lines, 2025 0.6865 / 0.6756 on 5,266,
+  2026 weeks 1 to 15 0.6839 / 0.6825 on 5,674 (the first model here to beat the book in all three seasons); on the
+  lines both scored, the Slammer 0.6853, 0.6796, 0.6849 against the Baseboard's 0.6773, 0.6748, 0.6849. At the grade
+  stakes: 2024 +66.5 units on 470.0 (+14.1%), 2025 +92.4 on 554.0 (+16.7%), 2026 +68.4 on 585.0 (+11.7%); 89%, 89%
+  and 87% of weeks up. Weeks 10 to 15 of 2026, at the close: A 17-10, B 196-129, C 71-56. Since 2026-12-22.
+  **Revert** to the Slammer (`config.BASEBOARD_ON = False`) if, over the first 150 decided Baseboard picks, the units
+  at the stakes are below -10 or the hit rate's likely range lies wholly under 55%.
+- **BB2. The A grade: 62%+, a settled role and the second opinion at 62%+.** Above 62% the chance alone stopped
+  sorting: picks at 62-64%, 64-66%, 66-70% and 70%+ all hit 62% to 67% (2024-25 and 2026 alike). A settled role
+  lifted the 62%+ picks from 63% / 62% to 67% / 69% (2024-25 / 2026); the Slammer agreeing at 62%+ on top made A
+  hit 69.1% (68 picks), 72.6% (73) and 75.8% (99) in 2024, 2025 and 2026: +16.6%, +24.2%, +27.6% a bet; about 5 a
+  week. B 66.1%, 64.8%, 61.4% (+16.6%, +15.4%, +9.1%); C 52.8%, 61.3%, 55.7% (-1.5%, +16.1%, +5.2%). The rule was
+  read on all three test seasons at once (2026 agreed with 2024-25), so its live record is the real test.
+  **Revert** to A by the chance alone at 64% if, over the first 40 decided A picks, A hits under 60% or does not beat
+  B; re-open the role and second-opinion bars then.
+- **BB3. B 60%+, C 58% to 60%; stakes 1, 0.5, 0.25; no combined or solo Over** (as SL2's floor and SL3, re-tested on
+  the Baseboard: C stays positive in two of three seasons and small). Revert: a band's live return below -5% over
+  100 of its picks.
+- **BB4. Settings and calibration frozen** at the 2026-12-22 fit. Refit with `tools/baseboard_study.py` at the start
+  of a season or after 300 new graded lines, choosing settings on the earliest season only.
+- **BB5. The records apart.** "Since the engine" closed at week 15 (`config.ENGINE_LIVE["last_week"]`) and holds the
+  engine's own picks only (`grade.model_of`); "Since the rebuild" is the Baseboard's from week 16; the line log
+  says which model made each number (`model`) and the scoreboard scores the engine on its own numbers and the
+  Baseboard on its own calibrated chance (open issues 30 and 31, fixed). The E, H and SL conditions are not read on
+  Baseboard picks.
+
+**The Slammer (2026-12-21; its picks were week 15's Monday only; since 2026-12-22 only BB2's second opinion)**
 - **SL1. The Slammer makes the picks** (count model, calibration, chance bands; "The Slammer" above). Evidence
   (`tools/slammer_study.py`, walk-forward: blocks of four weeks, each trained only on earlier games; calibration of
   each week fitted only on earlier weeks' out-of-sample calls; DraftKings' own closing line and price, no shopping
@@ -505,6 +574,14 @@ named in each line is in MODEL_LOG_ARCHIVE.md unless it is round 11 (below). Do 
 (new data, a new season, or the condition the line names). Figures from before 2026-11-09 are on the uncorrected
 record where they concern picks.
 
+- **The busy-game stress test as an A condition** (2026-12-22): among picks at 62%+, the chance of the side with the
+  defence facing a busy game (plays at the plays model's miss above its forecast) did not sort winners: bands 55-58%,
+  58-60%, 60-62%, 62-65%, 65%+ hit 67.5%, 65.8%, 61.2%, 58.2%, 70.1% (2024-25). Shown on the card, not a gate.
+- **A higher chance bar as the A grade** (2026-12-22): Baseboard 66%+ with a settled role 66.1% / 69.6%; the
+  chance alone at 70-75% 63.1% / 72.4% and at 75%+ 77.8% / 62.5% (2024-25 / 2026): no bar gives a steady 70%.
+- **The average of the Baseboard's and the Slammer's chances** (2026-12-22): at 64%+ 68.5% / 66.9%, at 66%+
+  70.1% / 63.8%; the two-gate A (BB2) was steadier.
+- **The Slammer alone at 64%+** (2026-12-22, its own A): 63.5% / 65.4% on the same lines.
 - **The Slammer trained on every defender-game rather than lined games** (2026-12-21): +7.4%, +17.9%, +7.0% at the
   stakes against +8.4%, +21.7%, +8.8%, and its A band only +3.2% in 2026. Kept only as the fallback for synthetic
   data.
@@ -954,7 +1031,8 @@ and C9. What remains, and what the rebuild itself turned up:
     wrong; the leans' pending count never clears. Fix: void a lean as a pick is voided (team in the books, player
     absent).
 30. **"Since the engine" does not end where the Slammer starts** (found 2026-12-22, standing post-mortem; a defect in the
-    record, not fixed: for the owner's session). `grade.engine_era` takes a first week and no last one, and its conditions
+    record. **Fixed 2026-12-22, decision BB5:** the engine's record ends at week 15 and holds its own picks only; the
+    Slammer's two week 15 picks count in neither model's record; the Baseboard's starts at week 16.) `grade.engine_era` takes a first week and no last one, and its conditions
     select on grade, market and side alone, so every Slammer pick is counted in the old engine's record. Already in it:
     Monday's Bolton (B) and Byard (C), 0-2, which made 143-121 into 143-123 and +5.47 into +4.72. Shown on a scratch copy:
     one Slammer A win and nine combined-Under C losses in week 16 turn H1 A into "30 of 30, 18-12, holds" and H2 into "40
@@ -962,7 +1040,9 @@ and C9. What remains, and what the rebuild itself turned up:
     Slammer's first, by `pulled_at`, since week 15 holds both), and SL1 and SL2 counted under "Since the rebuild". Decide
     with it whether the two week 15 picks are the Slammer's (`config.SLAMMER_LIVE` is week 16: today they are not).
 31. **The scoreboard prices the Slammer's count as if it were the engine's** (found 2026-12-22, standing post-mortem; a
-    defect in the measurement, not fixed: for the owner's session). `slammer.reprice` overwrites `proj_model`, the line log
+    defect in the measurement. **Fixed 2026-12-22, decision BB5:** the line log's `model` column says whose numbers a
+    row holds (week 15's Monday rows backfilled as the Slammer's); the engine's scoreboard and the lined-player level
+    read the engine's rows only; the Baseboard is scored on its own calibrated chance, `scoreboard["baseboard"]`.) `slammer.reprice` overwrites `proj_model`, the line log
     keeps it, and `evaluate.scoreboard` turns it into a chance with the engine's spread, no calibration, and the engine's
     blend with the book's price. The result is neither model. Monday's 36 lines, log-loss: book 0.7132, the engine's own
     0.7038, the Slammer's calibrated chance 0.7073, the mixture as logged 0.7214. It moves the total by 0.0002 to 0.0003 now
@@ -3035,6 +3115,60 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-22, afternoon (the Baseboard: rebuilt from the ground up; the old and new records kept apart)
+
+**Why.** The owner, after the Slammer's first game (Bolton Under 4.5 solo, 5; Byard Under 3.5 solo, 4): "what are we
+anticipating that off of? ... our A picks are trending worse and worse ... We are at 29 A-graded picks and our hit
+rate is dog shit compared to our B grades ... The A grade should be a very easy hit ... go back to the baseboards and
+fix it and come back with an entirely new model and yes make sure delineate old versus new for week 16 and onward."
+And yes to open issues 30 and 31 before Thursday's game.
+
+**What was found (the diagnosis).**
+- *Where Monday's expectation came from.* The Slammer cut Bolton from his 5.0 solo a game over his last 8 to 3.7.
+  Its inputs held the spread (Chiefs by 10.5) and the total (36.5), but the cut was mostly the trees' noise: the same
+  inputs gave 3.6 with the model trained before week 15, 4.4 trained a week later, 4.0 to 4.25 under other seeds.
+  The Chiefs' defence then faced 60 plays (carries + completions + sacks), its season high; the Patriots won 23-20.
+- *The Slammer's grades were a draw.* Retrained under five seeds on weeks 12 to 15 of 2026 (1,662 lines): its
+  expected count moved 0.13 a line on average (0.18 combined); of 45 lines it graded A under some seed, 18 were A
+  under all five; of 203 graded A or B under some seed, 78 under all five.
+- *Games without a tackle were missing.* Every history here was built from the weekly stat rows, which have none for
+  a defender who played and made no tackle: 7,879 player-games since 2022, rolling averages too high for part-timers.
+- *The plays a defence faces cannot be called.* Walked forward over 2024 to 2026, the best fit (own and opponent
+  volumes, spread, total, home) misses by 7.46 plays a game; the defence's own average by 7.86; the league average by
+  7.70. The spread is worth about 2.6 plays per 10 points (2.7 fewer for the Chiefs on Monday, about a quarter of a
+  solo tackle for Bolton).
+- *Why the A's missed.* The engine's A picks (H1) hit 17-12 (59%) claiming 70%; its own chance at 65-70% hit 53%, at
+  70-80% 61%, above 80% 2 of 6. On three seasons no model here hit much over 65% on the chance alone, whatever it claimed.
+
+**What.** `pipeline/baseboard.py` ("The Baseboard" above), `config.BASEBOARD`, `BASEBOARD_ON`, `BASEBOARD_LIVE`;
+`run.priced` runs the engine (the card's other numbers), the Slammer (its chance kept as `sl_over`, the second
+opinion) and then the Baseboard (pick, grade, stake, chance); the daily builds both (`data/cache/baseboard.pkl` and
+`baseboard_feats.csv`). The card's "why" shows the three pieces, the chance against break-even, the busy-game chance,
+the second opinion and, for a 62%+ pick that is not an A, why not. Records: decision BB5 (open issues 30 and 31). The
+site's legend explains the Baseboard; the Track record tab's first card is the Baseboard's live record, with the old
+engine's own record (weeks 10 to 15, closed) beside it, and "Rules on trial" says those were the old engine's rules.
+`tools/baseboard_study.py` is the walk-forward.
+
+**Evidence.** BB1 to BB4 and the rejected register. Monday's game scored by the Baseboard out of sample: plays faced
+expected 46 for the Chiefs (60) and 52 for the Patriots (49); it would have bet Tranquill Under 4.5 solo (B, won),
+Elliss Over 3.5 assists (B, won), Byard Under 3.5 solo (C, lost) and Bolton Under 4.5 solo (C, lost), no A. Honest
+limit: even the A's lose about one in four in the test, and weeks 10 to 15 of 2026, the stretch the owner judged the
+old A on, went A 17-10 for the new rule too.
+
+**Checked.** Smoke test: the Slammer's checks now read the Baseboard (grade, stake, no leans or sleepers, no combined
+or solo Over, the lock score is the chance and only an A is a lock), plus: the three pieces multiply to the expected
+count on every call and an A names its role and second opinion; an A needs all three conditions; rule 0 (every price
+moved, matched line by line, nothing else moves and no grade rises); the old record ends at week 15 with its own
+picks only and the new one starts at week 16; the scoreboard scores each model on its own numbers. Browser test,
+both widths. A real daily in a scratch copy: the Slammer trained on 19,528 lined rows, the Baseboard's plays model on
+2,158 team-games (miss 7.5 plays), 830 players for week 16; "Since the engine" reads 143-121, +5.47 on 100.6 again
+(the two Slammer picks out); week 15's lines priced through it as a check: 3 A, 56 B, 28 C. **Revert:** decisions
+BB1 and BB2.
+
+**Watch.** Picks on players at under 70% of the snaps lately claimed 66% to 76% in the test and hit 58% to 60%
+(still +6% to +15% a bet; never an A, the role condition stops them). If the live B picks among them hit under 55%
+over their first 40, they become C.
+
 ### 2026-12-21, afternoon (the rebuild: the Slammer replaces the engine's picks from week 16)
 
 **Why.** The owner, after week 15 (20-21, -1.31 units at the stakes; since the engine 143-121, +5.47 on 100.6, A
@@ -4882,6 +5016,17 @@ Never tested; each with what would justify it. Anything tested and dropped is in
 - **A better no-vig split** (review, A12): the proportional split is off by about a point at very short and long prices; test a power or log-odds split on the scoreboard once there are more lines at long prices.
 
 ## Known pitfalls
+
+- **A boosted-tree model's call on one player moves with its random seed and with one more week of data.** The
+  Slammer gave Nick Bolton 3.6 expected solo tackles trained before week 15, 4.4 trained a week later on the same
+  inputs, and 4.0 to 4.25 under other seeds; over four weeks only 18 of the 45 lines it graded A under some seed
+  were A under all five (2026-12-22). Before trusting a grade from such a model, refit it under several seeds and
+  count how many calls survive.
+- **A history built from stat rows skips the games a player made no tackle.** nflverse's weekly stats have no row
+  for a defender who played and made no tackle; 7,879 such player-games since 2022 (29% of the snaps on average).
+  Count games from the snap counts and fill the tackles with zero.
+- **Nobody forecasts the plays a defence will face.** The best fit misses by 7.5 plays a game; the league average
+  misses by 7.7. Price that miss into every chance; never treat a game script as known.
 
 - **Best price across books flatters a backtest.** Taking the best Over and the best Under across books lifted the
   Slammer's test returns by 2 to 4 points a bet (2026-12-21). Score a study at one book's own line and price

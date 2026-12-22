@@ -177,7 +177,7 @@ def run_width(browser, name, width):
     # ---- Track record: the live card with a result in it, the calculator, then and now
     pg.click('nav button[data-tab="record"]')
     pg.wait_for_timeout(300)
-    live = pg.evaluate("""(() => { const s = DATA.results.summary; s.era = Object.assign({}, s.era, { wins: 8, losses: 6, pushes: 0, hit: 8 / 14, units_at_stake: 1.23, staked: 5.3, pending: 75 });
+    live = pg.evaluate("""(() => { const s = DATA.results.summary, k = DATA.meta?.grading?.baseboard ? 'rebuild' : 'era'; s[k] = Object.assign({}, s[k], { wins: 8, losses: 6, pushes: 0, hit: 8 / 14, units_at_stake: 1.23, staked: 5.3, pending: 75 });
         renderRecord(); return document.querySelector('#record .rec-card').innerText.replace(/\\n/g, ' '); })()""")
     check("+1.2u on 5.3 staked" in live and "[object" not in live and "75 pending" in live, f"the live card reads its units as text {at} ({live[-60:]})")
     calc = pg.evaluate("""(() => { const sec = document.querySelector('#rec-whatif'); if (!sec) return null;

@@ -12,7 +12,7 @@ import pandas as pd
 
 LOG = Path("data/lines_log.csv")
 LOG_COLS = ["season", "week", "player", "player_id", "team", "market", "proj_model", "phi", "exp_opps", "share_pred", "pulled_at", "line", "book", "side", "odds",
-            "market_over", "model_over_own", "p_claim", "p_low", "p_model", "claim_ev", "edge_low", "tier", "grade", "pick", "lock", "lock_block", "level", "share_gap"]
+            "market_over", "model_over_own", "p_claim", "p_low", "p_model", "claim_ev", "edge_low", "tier", "grade", "pick", "lock", "lock_block", "level", "share_gap", "model"]
 
 
 def log_model_numbers(bets, season, week, stamp):
@@ -22,6 +22,9 @@ def log_model_numbers(bets, season, week, stamp):
         return 0
     new = bets[bets.proj_model.notna()].drop_duplicates(["player", "market"]).copy()
     new = new.assign(season=season, week=week, pulled_at=stamp)
+    # which model's numbers these are: proj_model and phi are the engine's (expected count, variance over mean) or the
+    # Baseboard's (expected count, squared coefficient of variation of the expected count): open issue 31
+    new["model"] = new["model_name"] if "model_name" in new.columns else "engine"
     if "side" in new.columns and "over_odds" in new.columns:
         new["odds"] = np.where(new.side == "Over", new.over_odds, new.under_odds)
     for c in LOG_COLS:

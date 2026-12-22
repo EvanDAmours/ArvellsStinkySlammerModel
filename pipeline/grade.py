@@ -644,12 +644,32 @@ def record_by_grade(P):
     return out
 
 
-def engine_era(Pc, start=None):
-    """The record of the weeks the current rules chose (config.ENGINE_LIVE on), by itself. The picks before it were made
-    under other rules and say nothing about these, and the rules themselves were chosen on those weeks; the decision
-    register's revert conditions are read here. Pc: the counted picks, graded. Always returns the same keys."""
-    s0, w0 = start or (C.ENGINE_LIVE["season"], C.ENGINE_LIVE["week"])
+def model_of(P):
+    """Which model made each pick, from its reason text: the Baseboard (from 2026 week 16), the Slammer (its one game,
+    week 15's Monday) or the engine (weeks 10 to 15)."""
+    w = P["why"].astype(str) if P is not None and "why" in P.columns else pd.Series("", index=getattr(P, "index", None))
+    return pd.Series(np.where(w.str.contains("the Baseboard expects", regex=False), "baseboard",
+                              np.where(w.str.contains("the Slammer expects", regex=False), "slammer", "engine")), index=w.index)
+
+
+def engine_era(Pc, start=None, end=None, model=None):
+    """The record of one model's own weeks, by itself: by default the old engine's (config.ENGINE_LIVE, weeks 10 to its
+    last week, its own picks only). The picks before it were made under other rules and say nothing about these, and the
+    rules themselves were chosen on those weeks; the decision register's revert conditions are read here. `end`: the
+    last (season, week); `model`: keep only that model's picks (model_of). Pc: the counted picks, graded. Always returns
+    the same keys."""
+    if start is None:
+        start = (C.ENGINE_LIVE["season"], C.ENGINE_LIVE["week"])
+        if end is None and C.ENGINE_LIVE.get("last_week"):
+            end = (C.ENGINE_LIVE["season"], C.ENGINE_LIVE["last_week"])
+        model = model or "engine"
+    s0, w0 = start
     E = Pc[(Pc.season > s0) | ((Pc.season == s0) & (Pc.week >= w0))] if Pc is not None and len(Pc) and "result" in Pc.columns else pd.DataFrame(columns=["season", "week", "result", "units"])
+    if end is not None and len(E):
+        s1, w1 = end
+        E = E[(E.season < s1) | ((E.season == s1) & (E.week <= w1))]
+    if model is not None and len(E):
+        E = E[model_of(E).values == model]
     num = lambda d, c: pd.to_numeric(d[c], errors="coerce") if c in d.columns else pd.Series(np.nan, index=d.index)
 
     def rec(d):
@@ -976,7 +996,7 @@ def grade(pw_comb, live=None):
     except Exception as e:  # noqa: BLE001
         print(f"grade: the engine-era record was skipped ({type(e).__name__}: {e})"); summary["era"] = None
     try:
-        summary["rebuild"] = engine_era(Pc, start=C.SLAMMER_LIVE) if getattr(C, "SLAMMER_ON", False) else None   # the Slammer's weeks, by themselves
+        summary["rebuild"] = engine_era(Pc, start=C.BASEBOARD_LIVE, model="baseboard") if getattr(C, "BASEBOARD_ON", False) else None   # the Baseboard's weeks, by themselves
     except Exception as e:  # noqa: BLE001
         print(f"grade: the rebuild record was skipped ({type(e).__name__}: {e})"); summary["rebuild"] = None
     return P.drop(columns=["name_key"]), summary
@@ -1095,6 +1115,19 @@ def _evidence_sections(summary):
                 so = r.get("since")
                 out.append(f"| {r['name']} | {r['log_loss']:.4f} | {margin(r.get('vs_engine'), r.get('se'), r.get('t'))} | "
                            + (f"{margin(so.get('vs_engine'), so.get('se'), so.get('t'))} on {so['lines']} lines, {so['weeks']} week(s)" if so else "no graded line yet") + " |")
+    if getattr(C, "BASEBOARD_ON", False):
+        bb = sb.get("baseboard") if sb else None
+        s0, w0 = C.BASEBOARD_LIVE
+        out += ["", f"### The Baseboard against the market ({s0} week {w0} on)", "",
+                "The Baseboard's own calibrated chance (the one it picks on) on every closing line it had a number for, against the book's fair chance, by log-loss (lower is better). Positive margin: the Baseboard was the better forecast. The rows above are the old engine's own numbers only.", ""]
+        if not bb:
+            out.append("No graded closing line yet.")
+        else:
+            out += ["| Weeks | Lines | Book | Baseboard | Baseboard better than the book by |", "| --- | --- | --- | --- | --- |"]
+            out += [f"| wk {w['week']} | {w['lines']} | {w['market']:.4f} | {w['baseboard']:.4f} | {sgn(w['market'] - w['baseboard'])} |" for w in bb.get("by_week") or []]
+            out.append(f"| **All** | {bb['lines']} | {bb['log_loss']['market']:.4f} | {bb['log_loss']['baseboard']:.4f} | **{margin(bb.get('margin'), bb.get('se'), bb.get('t'))}** |")
+            if bb.get("by_kind"):
+                out += ["", "By market: " + "; ".join(f"{k} {margin(v.get('margin'), v.get('se'), None)} on {v['lines']} lines" for k, v in bb["by_kind"].items()) + "."]
     mw = summary.get("market_watch") or []
     if mw:
         out += ["", "### The whole board, no model", "",
@@ -1102,10 +1135,11 @@ def _evidence_sections(summary):
                 "| Week | Market | Lines | Over won | Book's fair chance of the Over |", "| --- | --- | --- | --- | --- |"]
         out += [f"| {r['season']} wk {r['week']} | {C.market_kind(r['market'])} | {r['lines']} | {pct(r.get('over_rate'))} | {pct(r.get('market_p_over'))} |" for r in mw]
     rb = summary.get("rebuild") or {}
-    if getattr(C, "SLAMMER_ON", False):
-        s0, w0 = C.SLAMMER_LIVE
+    if getattr(C, "BASEBOARD_ON", False):
+        s0, w0 = C.BASEBOARD_LIVE
         out += ["", f"## Since the rebuild ({s0} week {w0} on)", "",
-                "The Slammer's picks (pipeline/slammer.py), one bet per player, market and side. The model was rebuilt from scratch on 2026-12-21 and is judged on these weeks alone.", ""]
+                "The Baseboard's picks (pipeline/baseboard.py), one bet per player, market and side. The model was rebuilt from the ground up on 2026-12-22 and is judged on these weeks alone. "
+                "(The Slammer, the rebuild of 2026-12-21, made two picks in its one game, week 15's Monday, 0-2: they count only under \"All plays to date\". It now only gives the A grade's second opinion.)", ""]
         if not rb or not (rb.get("bets") or rb.get("pending")):
             out.append("No pick graded yet.")
         else:
@@ -1117,8 +1151,8 @@ def _evidence_sections(summary):
             out += ["", "| Grade | Record | Hit | Likely range | Win chance said | Units at 1 a bet |", "| --- | --- | --- | --- | --- | --- |"]
             out += [f"| {g['grade']} | {rec(g)} | {pct(g['hit'])} | {rng(g.get('hit_lo'), g.get('hit_hi'))} | {pct(g.get('claimed'))} | {g['units']:+.2f} |" for g in rb.get("by_grade") or []]
     era = summary.get("era") or {}
-    out += ["", f"## Since the engine ({live['season']} week {live['week']} on)", "",
-            "The picks the current rules chose, one bet per player, market and side. The decision register's conditions are read on these alone.", ""]
+    out += ["", f"## Since the engine ({live['season']} weeks {live['week']} to {live.get('last_week', '')}, closed)" if live.get("last_week") else f"## Since the engine ({live['season']} week {live['week']} on)", "",
+            "The picks the old engine's rules chose, one bet per player, market and side, its own picks only. The decision register's E and H conditions are read on these alone; the record is closed: its last picks were week 15's Saturday and Sunday.", ""]
     if not era or not (era.get("bets") or era.get("pending")):
         out.append("No pick graded yet.")
     else:

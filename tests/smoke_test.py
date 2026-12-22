@@ -73,6 +73,8 @@ os.environ["TACKLE_FAKE_DATA"] = "1"
 import run as R
 import config as C
 _SL = bool(getattr(C, 'SLAMMER_ON', False))     # the Slammer (2026-12-21) replaces the old engine's picks: the old engine's rule checks stand down
+_BB = bool(getattr(C, 'BASEBOARD_ON', False))   # the Baseboard (2026-12-22) makes the picks; the Slammer only gives the A grade's second opinion
+_SL = _SL or _BB
 from pipeline import odds as O
 from pipeline import grade as G
 from pipeline import model as M
@@ -196,31 +198,56 @@ picks = pd.read_csv(tmp / "data/picks.csv") if (tmp / "data/picks.csv").exists()
 check(len(picks) >= 1, f"picks logged ({len(picks)})")
 check(picks.drop_duplicates(["player", "market", "side", "line"]).shape[0] == len(picks), "one logged pick per player/line (best price only)")
 check({"lock", "grade", "consistency", "payout"} <= set(picks.columns) and picks.grade.isin(["A", "B", "C"]).all(), "logged picks carry their grade, lock score, consistency and payout")
-if _SL:                                    # the Slammer (2026-12-21): its rules, read off the board it priced
-    _bars, _un = C.SLAMMER["bars"], C.GRADE_UNITS
-    _gr = lambda p: "A" if p >= _bars["A"] else "B" if p >= _bars["B"] else "C" if p >= _bars["C"] else None
+if _SL:                                    # the Baseboard (2026-12-22): its rules, read off the board it priced
+    _bars, _un = (C.BASEBOARD if _BB else C.SLAMMER)["bars"], C.GRADE_UNITS
+    _band = lambda p: "B" if p >= _bars["B"] else "C" if p >= _bars["C"] else None
+    _near = lambda p: any(abs(p - x) < 0.002 for x in _bars.values())                   # the board rounds the chance
+    _gr_ok = lambda b: (b["p_claim"] >= _bars["A"] - 0.002) if b["grade"] == "A" else (b["grade"] == _band(b["p_claim"]) or _near(b["p_claim"]))
     _sp = [b for b in priced if b["tier"] == "pick"]
-    check(len(_sp) > 0 and all(b["grade"] == _gr(b["p_claim"]) and b["ev"] > 0 and abs(b["stake"] - _un[b["grade"]]) < 1e-9 and b["pick"] == b["side"] for b in _sp)
+    check(len(_sp) > 0 and all(_gr_ok(b) and b["ev"] > 0 and abs(b["stake"] - _un[b["grade"]]) < 1e-9 and b["pick"] == b["side"] for b in _sp)
           and all(b["tier"] in ("pick", "pass") and b["pick"] in ("Pass", "No projection") for b in priced if b["tier"] != "pick")
           and all(not b.get("sleeper") for b in priced),
-          f"Slammer: a pick's grade is its win-chance band, it pays at its price and is staked at its grade's units; no leans and no sleepers ({len(_sp)} picks)")
+          f"Baseboard: a pick's grade follows its win chance (an A at the A bar or more), it pays at its price and is staked at its grade's units; no leans and no sleepers ({len(_sp)} picks)"
+          + str([(b["player"], b["grade"], round(b["p_claim"], 3), b["ev"], b["stake"], b["pick"], b["side"]) for b in _sp if not (_gr_ok(b) and b["ev"] > 0 and abs(b["stake"] - _un[b["grade"]]) < 1e-9 and b["pick"] == b["side"])][:3])
+          + str([(b["player"], b["tier"], b["pick"]) for b in priced if b["tier"] != "pick" and not (b["tier"] in ("pick", "pass") and b["pick"] in ("Pass", "No projection"))][:3]))
     check(not any(b["pick"] == "Over" and b["market"] in ("player_tackles_assists", "player_solo_tackles") for b in priced),
-          "Slammer: never an Over on combined or solo tackles")
+          "Baseboard: never an Over on combined or solo tackles")
     _badlock = [(b["player"], b.get("grade"), b.get("lock"), b.get("p_claim")) for b in priced if (b.get("five") and b.get("grade") != "A") or (b["tier"] == "pick" and abs(b["lock"] - 100 * b["p_claim"]) >= 0.06)]
-    check(not _badlock, f"Slammer: the lock score is the win chance out of 100 and only an A is a lock {_badlock[:3]}")
+    check(not _badlock, f"Baseboard: the lock score is the win chance out of 100 and only an A is a lock {_badlock[:3]}")
+    if _BB:
+        from pipeline import baseboard as _BBM
+        _bst, _bft = _BBM.load()
+        _fk = _bft.set_index(["player_id", "kind"]) if _bft is not None else None
+        _As = [b for b in _sp if b["grade"] == "A"]
+        _kind = {"player_tackles_assists": "comb", "player_solo_tackles": "solo", "player_assists": "ast"}
+        _mult = [b for b in priced if b.get("proj") is not None and str(b.get("why", "")).startswith(("Over", "Under")) and "the Baseboard expects" in str(b.get("why"))]
+        _prod_ok = all(abs(_fk.loc[(b["player_id"], _kind[b["market"]])].plays_exp * _fk.loc[(b["player_id"], _kind[b["market"]])].pct_exp * _fk.loc[(b["player_id"], _kind[b["market"]])].rate - b["proj"]) < 0.01 for b in _mult[:200])
+        check(_bst is not None and len(_mult) > 0 and _prod_ok and all("Second opinion (the Slammer)" in str(b["why"]) and "settled role" in str(b["why"]) for b in _As)
+              and all("plays for his defence x" in str(b["why"]) for b in _mult),
+              f"Baseboard: every call shows its three pieces and their product is the expected count; an A names its settled role and the second opinion ({len(_mult)} calls, {len(_As)} A picks, product {_prod_ok})" + str([b["why"] for b in _As if not ("Second opinion (the Slammer)" in str(b["why"]) and "settled role" in str(b["why"]))][:2]))
+        _f = pd.DataFrame(dict(games_prior=[10, 10, 10, 4], pct_exp=[0.95, 0.95, 0.7, 0.95], pct_sd=[0.03, 0.03, 0.03, 0.03], pct_l1=[0.95, 0.95, 0.7, 0.95]))
+        _ro = _BBM.settled_role(_f)
+        _g = _BBM.grade(np.array([0.70, 0.70, 0.70, 0.70]), np.array([0.70, 0.55, 0.70, 0.70]), _ro)
+        check(list(_ro) == [True, True, False, False] and list(_g) == ["A", "B", "B", "B"] and list(_BBM.grade(np.array([0.61, 0.59, 0.5]), np.array([0.9] * 3), np.array([True] * 3))) == ["B", "C", ""],
+              "Baseboard: an A needs the A chance, a settled role (games, snap share now and lately, steady) and the second opinion; without them it is a B")
     # rule 0: the win chance never looks at the book. Move every price and the chance, the expected count and the side's
     # chance stay where they were; a shorter price can only cost a pick its place, never raise its grade
-    from pipeline import slammer as _SLM
-    _st, _ft = _SLM.load()
-    _b0 = M.price_lines(O.latest_lines(C.SEASON, int(json.loads((tmp / "data/cache/model_state.json").read_text())["week"])), _Pm)
-    _r0 = _SLM.reprice(_b0, _st, _ft)
-    _b1 = _b0.copy(); _b1["over_odds"], _b1["under_odds"] = -200.0, -200.0
-    _r1 = _SLM.reprice(_b1, _st, _ft)
+    _lw = O.latest_lines(C.SEASON, int(json.loads((tmp / "data/cache/model_state.json").read_text())["week"]))
+    def _rp(lines):                        # the board's own steps, in the board's own order (run.priced without the slate sizing)
+        from pipeline import slammer as _SLM
+        b = _SLM.reprice(M.price_lines(lines, _Pm), *_SLM.load())
+        b["sl_over"] = pd.to_numeric(b.get("model_over_own"), errors="coerce")
+        return __import__("pipeline.baseboard", fromlist=["x"]).reprice(b, *__import__("pipeline.baseboard", fromlist=["x"]).load()) if _BB else b
+    _key = ["player", "market", "book", "line"]                 # the board is sorted by return, so the two boards are matched line by line
+    _r0 = _rp(_lw).sort_values(_key).reset_index(drop=True)
+    _l1 = _lw.copy(); _l1["over_odds"], _l1["under_odds"] = -200.0, -200.0
+    _r1 = _rp(_l1).sort_values(_key).reset_index(drop=True)
     _rk = {None: 0, "C": 1, "B": 2, "A": 3}
     _ok = _r0.model_over.notna()
     check(_ok.sum() > 0 and np.allclose(_r0.model_over[_ok], _r1.model_over[_ok]) and np.allclose(_r0.proj[_ok], _r1.proj[_ok])
           and all(_rk.get(g1 if isinstance(g1, str) else None, 0) <= _rk.get(g0 if isinstance(g0, str) else None, 0) for g0, g1 in zip(_r0.grade, _r1.grade)),
-          "Slammer rule 0: the win chance and expected count never move with the book's price; a shorter price never raises a grade")
+          "rule 0: the win chance and expected count never move with the book's price; a shorter price never raises a grade"
+          + str([(a_, b_, c_) for a_, b_, c_ in zip(_r0.player, _r0.model_over, _r1.model_over) if pd.notna(b_) and abs(b_ - c_) > 1e-9][:3]))
 five = picks[picks.five.fillna(False).astype(bool)] if "five" in picks.columns else pd.DataFrame()
 flagged = G.lock_blocked(picks)               # never locks, whatever their score
 _isA = picks.grade.astype(str) == "A"                                                         # only an A can be a lock: the cautious edge, the model's own chance, the checklist
@@ -563,7 +590,7 @@ check([m for m, _ in R.slots_on(_wed, _hol)] == [540, 780] and [m for m, _ in R.
       and [s_["key"] for s_ in R.pull_schedule(now=_at(_wed, 8), games=_hol, days=0)] == ["2026-11-25 09:00", "2026-11-25 13:00", "2026-11-25 prekick-18:00"],
       "a game on a Wednesday or a Friday gets a 9 am and a 1 pm look at that day and the next before its pre-kickoff pull; a day without a game gets none")
 _whys = " ".join(str(b.get("why", "")) for b in _ba)
-check(_SL and "the Slammer expects" in _whys and "Grade " in _whys and "solo share:" not in _whys or "solo share:" in _whys and "that is what makes this a" in _whys and "hot:" not in _whys and "part-time:" not in _whys, "the card names the book's solo share where it applies and says it is what makes the pick an A or a B; the two flags that failed out of sample are gone")
+check(_SL and ("the Slammer expects" in _whys or "the Baseboard expects" in _whys) and "Grade " in _whys and "solo share:" not in _whys or "solo share:" in _whys and "that is what makes this a" in _whys and "hot:" not in _whys and "part-time:" not in _whys, "the card names the book's solo share where it applies and says it is what makes the pick an A or a B; the two flags that failed out of sample are gone")
 _ll = pd.read_csv(tmp / "data" / "lines_log.csv")
 check("share_gap" in _ll.columns and "level" in _ll.columns and (_ll[_ll.market == "player_solo_tackles"].share_gap.notna().any() if (_ll.market == "player_solo_tackles").any() else True),
       "the line log carries the solo-share gap and the lined-player level for every line")
@@ -589,8 +616,22 @@ check(_era["bets"] == 4 and _era["wins"] == 2 and _era["losses"] == 2 and _era["
       and _wt["Solo Under picks on an unflagged line"]["n"] == 0 and _wt["Stakes by grade"]["n"] == 4 and _wt["Stakes by grade"]["state"] == "running"
       and {w["name"]: w for w in G.engine_era(_ep.assign(week=[9, 10, 11, 12, 13, 13], result=["Win", "Win", "Loss", "Win", "Loss", "Win"]))["watches"]}["Stakes by grade"]["state"] == "read it now",
       f"the record since the engine leaves out the weeks before it and counts each condition of the decision register ({_era['wins']}-{_era['losses']}, {len(_era['watches'])} conditions)")
+# the old engine's record ends at its last week and holds its own picks only; the Baseboard's starts at its first week
+_xp = pd.concat([_ep, _ep.iloc[[1, 3]].assign(week=_lv.get("last_week", 15), why=["Under 4.5 solo tackles: the Slammer expects 3.7", "x"]),
+                 _ep.iloc[[1, 3]].assign(week=(C.BASEBOARD_LIVE[1] if _BB else 16), why=["Under 4.5 solo tackles: the Baseboard expects 3.7 = 46 plays", "an engine pick after its last week"])], ignore_index=True)
+_era2 = G.engine_era(_xp); _new = G.engine_era(_xp, start=(C.BASEBOARD_LIVE if _BB else (2026, 16)), model="baseboard")
+check(_era2["bets"] == _era["bets"] + 1 and _new["bets"] == 1 and _new["wins"] == 1 and list(G.model_of(_xp).iloc[-4:]) == ["slammer", "engine", "baseboard", "engine"],
+      f"the old engine's record ends at week {_lv.get('last_week')} and counts its own picks only; the Baseboard's record counts the Baseboard's from week {C.BASEBOARD_LIVE[1] if _BB else 16} ({_era2['bets']} and {_new['bets']})")
+# the Baseboard is scored on its own calibrated chance, the engine on its own numbers: neither is read through the other (open issue 31)
+_nb = pd.DataFrame(dict(week=[16] * 4 + [15] * 2, kind=["solo", "solo", "combined", "assists", "solo", "solo"], line=[3.5] * 6, p_mkt=[0.5] * 6, over_dec=[1.9] * 6, under_dec=[1.9] * 6,
+                        proj_model=[2.0, 5.0, 2.0, 5.0, 4.0, 3.0], phi=[0.1, 0.1, 0.1, 0.1, 1.2, 1.2], actual=[1.0, 6.0, 2.0, 6.0, 5.0, 2.0], books=[2] * 6, level=[1.0] * 6,
+                        model=["baseboard"] * 4 + ["engine"] * 2))
+_nbs = _EV.scoreboard(_nb, min_lines=1)
+_nbo = _EV.own_over(_nb.iloc[:1])[0]
+check(_nbs.get("lines") == 2 and _nbs["baseboard"]["lines"] == 4 and _nbs["baseboard"]["margin"] > 0 and abs(_nbo - float(__import__("pipeline.baseboard", fromlist=["x"]).calibrate(__import__("pipeline.baseboard", fromlist=["x"]).p_over_raw(2.0, 0.1, 3.5), "solo", C.BASEBOARD["cal"]))) < 1e-12,
+      f"the scoreboard scores the engine's lines on the engine's numbers and the Baseboard's on its own calibrated chance ({_nbs.get('lines')} engine lines, {(_nbs.get('baseboard') or {}).get('lines')} Baseboard lines)")
 _evd = "\n".join(G._evidence_sections(dict(scoreboard=_sb_live, era=_era, bets=5, wins=3, losses=2, pushes=0, units=0.8, hit_lo=0.2, hit_hi=0.9, by_grade=G.record_by_grade(_ep), by_side_market=[])))
-check(all(k in _evd for k in ("## Against the market", "(out of sample)", "### Candidates in the shadow", "## Since the engine", "Conditions of the decision register on trial", "| E2 The engine's weight (0.65 solo, 0.35 combined) |", "| H1 A picks |", "## All plays to date"))
+check(all(k in _evd for k in ("## Against the market", "(out of sample)", "### Candidates in the shadow", "## Since the engine", "Conditions of the decision register on trial", "| E2 The engine's weight (0.65 solo, 0.35 combined) |", "| H1 A picks |", "## All plays to date")) and (not _BB or "### The Baseboard against the market" in _evd)
       and "likely range" in _evd and "No graded closing lines yet." in "\n".join(G._evidence_sections({})),
       "the weekly log carries the evidence in plain text: the scoreboard with the weeks since the engine apart, the shadow, the engine's own record, the conditions on trial")
 check(all(k in _html for k in ("rec-trial", "Rules on trial", "Candidates in the shadow", "sb.since", "s.era")), "site shows the out-of-sample verdict, the candidates in the shadow and the rules on trial")

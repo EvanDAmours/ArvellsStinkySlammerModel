@@ -894,6 +894,7 @@ function legend() {
   const g = DATA.meta?.grading || {}, e = ENGINE(), byHole = e.a_rule === "hole", byGrade = (g.stake || {}).mode === "grade", un = g.units || { A: 1, B: 0.5, C: 0.25 };
   const st = g.stake || { kelly_fraction: 0.25, bankroll: 100, min: 0.1, max: 3, game_cap: 4, kind_cap: 10, slate_cap: 15 }, cl = g.clv || { decent: 0.52, good: 0.56, great: 0.6 }, cp = g.clv_pct || { good: 0.01, excellent: 0.03, elite: 0.05 };
   const row = (grade, cut, what) => el("tr", {}, el("td", {}, el("span", { class: `grade ${grade}` }, grade)), el("td", {}, cut), el("td", {}, what));
+  if (g.baseboard) return el("details", { class: "legend" }, el("summary", {}, "How to read this board"), ...baseboardParts(g.baseboard, un, row), ...clvParts(cl, cp));
   if (g.slammer) return el("details", { class: "legend" }, el("summary", {}, "How to read this board"), ...slammerParts(g.slammer, un, row), ...clvParts(cl, cp));
   return el("details", { class: "legend" },
     el("summary", {}, "How to read this board"),
@@ -935,6 +936,25 @@ const slammerParts = (sl, un, row) => {
         row("B", `${pct(b.B)} to ${pct(b.A)}`, `${un.B} units. +11%, +25% and +2% a bet.`),
         row("C", `${pct(b.C)} to ${pct(b.B)}`, `${un.C} units. -2%, +22% and +12% a bet.`))),
     el("p", {}, `All grades together: +8%, +22% and +9% on the units staked in the three test seasons, and 85% of test weeks finished up. The Slammer's own record counts from week ${wk} on the Track record tab ("Since the rebuild" in the weekly log). The projection shown on a card is the Slammer's expected count for that market.`),
+  ];
+};
+// the Baseboard (2026-12-22): the model rebuilt from the ground up; its legend replaces the Slammer's
+const baseboardParts = (bb, un, row) => {
+  const b = bb.bars || { A: 0.62, B: 0.6, C: 0.58 }, wk = (bb.live || [2026, 16])[1], ro = bb.role || { games: 8, pct: 0.8 };
+  return [
+    el("h4", {}, "The Baseboard: three pieces you can check"),
+    el("p", {}, "Rebuilt from the ground up on 2026-12-22. Every expected count is a product of three numbers shown on the card:"),
+    el("p", {}, el("b", {}, "expected tackles = plays his defence will face × share of them he is on the field for × his tackles per play on the field")),
+    el("p", {}, "1. Plays faced: his defence's recent workload, the opponent offence's recent volume, the spread and the total. Nobody can call this well: the best fit misses a game by about 7 plays, barely better than guessing the league average, so that miss is built into every chance instead of pretending to know the game script."),
+    el("p", {}, "2. On the field: his snap share, the last game weighted most."),
+    el("p", {}, "3. Rate: his tackles per play on the field over his recent games, games with no tackle included, pulled toward his position's rate when he has few plays on record."),
+    el("p", {}, `The chance of clearing the line is calibrated on the model's own past calls. The book's price only decides whether a bet pays; it never chooses, ranks or grades a pick. Bets: ${(bb.sides || []).join(", ")}.`),
+    el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Grade"), el("th", {}, "What it takes"), el("th", {}, "Stake and record in testing"))),
+      el("tbody", {},
+        row("A", `${pct(b.A)} or more, a settled role (${ro.games}+ games, ${pct(ro.pct)}+ of snaps last game and lately, steady), and a second opinion: the Slammer's model gives the same side ${pct(bb.second ?? 0.62)} or more`, `${un.A} unit${un.A === 1 ? "" : "s"}. Hit 69%, 73% and 76% in 2024, 2025 and 2026 at DraftKings' closing prices, the model fitted only on earlier weeks: +17%, +24% and +28% a bet. About 5 a week. The locks come from here.`),
+        row("B", `${pct(b.B)} or more`, `${un.B} units. Hit 66%, 65% and 61%: +17%, +15% and +9% a bet.`),
+        row("C", `${pct(b.C)} to ${pct(b.B)}`, `${un.C} units. Hit 53%, 61% and 56%: -2%, +16% and +5% a bet.`))),
+    el("p", {}, `All grades together: +14%, +17% and +12% on the units staked in the three test seasons; about 9 weeks in 10 finished up. No grade is a sure thing: even the A's lose about one in four. The Baseboard's own record counts from week ${wk} on the Track record tab; the old engine's record closed at week 15.`),
   ];
 };
 // the closing-line part of the legend, shared by both models
@@ -1151,19 +1171,25 @@ function foldOf(sec, stat) {
 const decided = (p) => p.counted !== false && (p.result === "Win" || p.result === "Loss");
 const tally = (ps) => { const w = ps.filter((p) => p.result === "Win").length, l = ps.filter((p) => p.result === "Loss").length; return { n: w + l, wins: w, losses: l, hit: w + l ? w / (w + l) : null, units: ps.reduce((a, p) => a + (p.units || 0), 0) }; };
 function recCards(r, s, lw) {
-  const e = s.era || {}, liveN = (e.wins || 0) + (e.losses || 0), old = tally((r.picks || []).filter((p) => decided(p) && p.week < lw));
+  const bbOn = !!DATA.meta?.grading?.baseboard, oe = s.era || {};
+  if (bbOn) lw = s.rebuild?.since?.week ?? (DATA.meta.grading.baseboard.live || [2026, 16])[1];
+  const e = (bbOn ? s.rebuild : s.era) || {}, liveN = (e.wins || 0) + (e.losses || 0), old = tally((r.picks || []).filter((p) => decided(p) && p.week < lw));
   const seasons = r.replays?.seasons || [], sum = (f) => seasons.reduce((a, x) => a + (f(x) || 0), 0);
   const rw = sum((x) => x.plays.wins), rl = sum((x) => x.plays.losses), gr = (g) => { const w = sum((x) => x.by_grade.find((y) => y.grade === g)?.wins), l = sum((x) => x.by_grade.find((y) => y.grade === g)?.losses); return w + l ? pct(w / (w + l)) : ""; };
   const sb = s.scoreboard || {}, sn = sb.since, sg4 = (x) => (x >= 0 ? "+" : "") + num(x, 4);
   const card = (cls, title, big, ...sub) => el("div", { class: `rec-card ${cls}` }, el("h4", {}, title), el("div", { class: "big" }, ...big), el("div", { class: "sub" }, ...sub));
   return el("div", { class: "rec-cards" },
-    card("rc-live", `The new model, live (week ${lw} on)`, liveN ? [wl(e.wins, e.losses, e.pushes), el("small", {}, pct(e.hit))] : ["No result yet"],
+    card("rc-live", bbOn ? `The Baseboard, live (week ${lw} on)` : `The new model, live (week ${lw} on)`, liveN ? [wl(e.wins, e.losses, e.pushes), el("small", {}, pct(e.hit))] : ["No result yet"],
       ...(liveN ? [units(e.units_at_stake, 1), `u on ${num(e.staked, 1)} staked`, e.pending ? ` · ${e.pending} pending` : ""] : [`Its first picks are week ${lw}'s. This is the number that counts.`])),
     seasons.length ? card("rc-replay", "The new model, replayed on past lines", [wl(rw, rl), el("small", {}, rw + rl ? pct(rw / (rw + rl)) : "")],
       `${seasons.map((x) => x.season).join(", ")}: A `, el("b", {}, gr("A")), " · B ", el("b", {}, gr("B")), " · C ", el("b", {}, gr("C")), ". What it would have done, not what was bet.") : "",
+    bbOn && (oe.wins || oe.losses) ? card("rc-old", `The old engine (weeks ${oe.since?.week ?? 10} to 15, closed)`, [wl(oe.wins, oe.losses, oe.pushes), el("small", {}, pct(oe.hit))],
+      units(oe.units_at_stake, 1), `u on ${num(oe.staked, 1)} staked. Its A picks ${(() => { const a = (oe.by_grade || []).find((x) => x.grade === "A"); return a ? `${a.wins}-${a.losses}` : "none"; })()}.`) : "",
     card("rc-old", `As bet before it (weeks ${[...new Set((r.picks || []).filter((p) => p.week < lw).map((p) => p.week))].sort((a, b) => a - b).join(", ") || "none"})`, [wl(old.wins, old.losses), el("small", {}, old.hit == null ? "" : pct(old.hit))],
       units(old.units, 1), "u at 1 a bet, under the rules of the time."),
-    sb.lines ? card(sn ? "rc-live" : "rc-replay", "Against the book's own price", [el("span", { class: (sn ? sn.engine_minus_market : sb.engine_minus_market) > 0 ? "pos" : "neg" }, sg4(sn ? sn.engine_minus_market : sb.engine_minus_market))],
+    bbOn && sb.baseboard ? card("rc-live", "The Baseboard against the book's own price", [el("span", { class: sb.baseboard.margin > 0 ? "pos" : "neg" }, sg4(sb.baseboard.margin))],
+      `On ${sb.baseboard.lines} closing lines since week ${lw}. Above zero: the Baseboard's chance beat the book's.`) :
+    sb.lines ? card(sn ? "rc-live" : "rc-replay", bbOn ? "The old engine against the book's own price" : "Against the book's own price", [el("span", { class: (sn ? sn.engine_minus_market : sb.engine_minus_market) > 0 ? "pos" : "neg" }, sg4(sn ? sn.engine_minus_market : sb.engine_minus_market))],
       sn ? `Since week ${sn.from_week}, on ${sn.lines} closing lines. Above zero: the model's chance beat the book's.` : `On ${sb.lines} closing lines of weeks ${(sb.weeks || [])[0]} to ${(sb.weeks || []).slice(-1)[0]}, which the rules were chosen on. Above zero: the model's chance beat the book's.`) : "");
 }
 // ---- what would it have paid: a unit value, a set of picks, and the money they made
@@ -1421,7 +1447,7 @@ function renderRecord() {
   // 3a2. rules on trial: the record of the weeks the current rules chose, against the conditions written down for each rule
   if (s.era && (s.era.watches || []).length) {
     const e = s.era, lw = e.since?.week ?? 10, has = (e.wins || 0) + (e.losses || 0) > 0, trials = [...(s.scoreboard?.watches || []), ...e.watches];
-    const sec = section("Rules on trial", `Each rule the model runs on was written down with the result that would undo it. The rules were chosen on past lines (the 2025 season and weeks 1 to 9 of 2026), so only picks from week ${lw} on count here, ${freezeOver(DATA.meta?.grading?.frozen_until) ? `and since the owner's review on ${DATA.meta.grading.frozen_until} a rule changes only on the evidence written beside it` : `and nothing changes before ${DATA.meta?.grading?.frozen_until || "the freeze ends"} unless a defect is found`}.`,
+    const sec = section(DATA.meta?.grading?.baseboard ? "Rules on trial: the old engine, closed at week 15" : "Rules on trial", `${DATA.meta?.grading?.baseboard ? "These were the old engine's rules; its record closed with week 15 and the Baseboard makes the picks from week 16. " : ""}Each rule the model runs on was written down with the result that would undo it. The rules were chosen on past lines (the 2025 season and weeks 1 to 9 of 2026), so only picks from week ${lw} on count here, ${freezeOver(DATA.meta?.grading?.frozen_until) ? `and since the owner's review on ${DATA.meta.grading.frozen_until} a rule changes only on the evidence written beside it` : `and nothing changes before ${DATA.meta?.grading?.frozen_until || "the freeze ends"} unless a defect is found`}.`,
       has ? el("div", { class: "stat-line" },
         el("div", {}, wl(e.wins, e.losses, e.pushes), `Record since week ${lw}`),
         el("div", {}, el("b", {}, e.hit == null ? "" : pct(e.hit)), "Hit rate"),

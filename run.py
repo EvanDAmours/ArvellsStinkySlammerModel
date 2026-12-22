@@ -29,6 +29,7 @@ from pipeline import grade as G
 from pipeline import model as M
 from pipeline import odds as O
 from pipeline import slammer as SL
+from pipeline import baseboard as BB
 from pipeline import sources as S
 
 SITE = Path("docs/data")
@@ -537,7 +538,9 @@ def lined_level_now(H, week):
     cannot be worked out (every level then 1.0)."""
     try:
         Hg = official_solo(H)
-        lv = EV.lined_level(EV.closing_frame(Hg[["season", "week", "team", "name_key", "comb", "solo_t"]], C.SEASON), week)
+        fr = EV.closing_frame(Hg[["season", "week", "team", "name_key", "comb", "solo_t"]], C.SEASON)
+        fr = fr[fr["model"].fillna("engine").astype(str) == "engine"] if "model" in fr.columns else fr    # the engine's own counts only (open issue 31)
+        lv = EV.lined_level(fr, week)
         print(f"daily: level for lined players this week: {lv}")
         return {k: float(v) for k, v in lv.items()}
     except Exception as e:  # noqa: BLE001
@@ -703,32 +706,53 @@ def cmd_sleep(now=None):
 
 
 def priced(lines, P):
-    """Every posted line priced for the board: the old engine's numbers for the card, then the Slammer's call (pick,
-    grade, stake, win chance) on top of them when config.SLAMMER_ON, sized for the slate."""
+    """Every posted line priced for the board: the old engine's numbers for the card, then the Slammer's chance of the
+    Over (kept as `sl_over`, the A grade's second opinion), then the Baseboard's call (pick, grade, stake, win chance)
+    when config.BASEBOARD_ON, sized for the slate."""
     bets = M.price_lines(lines, P)
     if C.SLAMMER_ON and len(bets):
         state, feats = SL.load()
         bets = SL.reprice(bets, state, feats)
+        bets["sl_over"] = pd.to_numeric(bets.get("model_over_own"), errors="coerce") if state is not None else np.nan
+    if getattr(C, "BASEBOARD_ON", False) and len(bets):
+        state, feats = BB.load()
+        bets = BB.reprice(bets, state, feats)
     return G.size_stakes(bets)
 
 
 def train_slammer(pw, snaps, sched, vol, P, week, status):
-    """Train the Slammer on every lined game before this week and save it with this week's inputs (cmd_odds reuses them)."""
-    if not C.SLAMMER_ON or P is None or len(P) == 0:
+    """Train the Slammer on every lined game before this week and save it with this week's inputs (cmd_odds reuses them);
+    then fit the Baseboard's plays model and rates and save this week's pieces."""
+    if P is None or len(P) == 0:
         return
-    try:
-        state, feats = SL.build_for_week(pw, snaps, sched, vol, P, C.SEASON, week)
-    except Exception as e:  # noqa: BLE001
-        status["slammer"] = dict(error=f"{type(e).__name__}: {e}")
-        print(f"daily: SLAMMER NOT TRAINED ({type(e).__name__}: {e})")
-        return
-    if state is None:
-        status["slammer"] = dict(error="too few games to train on")
-        print("daily: SLAMMER NOT TRAINED (too few games)")
-        return
-    SL.save(state, feats)
-    status["slammer"] = dict(trained_on=state["trained_on"], rows=state["rows"], phi=state["phi"], players=int(feats.player_id.nunique()))
-    print(f"daily: Slammer trained on {state['rows']} {state['trained_on']} rows, {feats.player_id.nunique()} players this week")
+    if C.SLAMMER_ON:
+        try:
+            state, feats = SL.build_for_week(pw, snaps, sched, vol, P, C.SEASON, week)
+        except Exception as e:  # noqa: BLE001
+            state, feats = None, None
+            status["slammer"] = dict(error=f"{type(e).__name__}: {e}")
+            print(f"daily: SLAMMER NOT TRAINED ({type(e).__name__}: {e})")
+        if state is None and "slammer" not in status:
+            status["slammer"] = dict(error="too few games to train on")
+            print("daily: SLAMMER NOT TRAINED (too few games)")
+        elif state is not None:
+            SL.save(state, feats)
+            status["slammer"] = dict(trained_on=state["trained_on"], rows=state["rows"], phi=state["phi"], players=int(feats.player_id.nunique()))
+            print(f"daily: Slammer trained on {state['rows']} {state['trained_on']} rows, {feats.player_id.nunique()} players this week")
+    if getattr(C, "BASEBOARD_ON", False):
+        try:
+            state, feats = BB.build_for_week(pw, snaps, sched, vol, P, C.SEASON, week)
+        except Exception as e:  # noqa: BLE001
+            status["baseboard"] = dict(error=f"{type(e).__name__}: {e}")
+            print(f"daily: BASEBOARD NOT BUILT ({type(e).__name__}: {e})")
+            return
+        if state is None:
+            status["baseboard"] = dict(error="too few games")
+            print("daily: BASEBOARD NOT BUILT (too few games)")
+            return
+        BB.save(state, feats)
+        status["baseboard"] = dict(plays_sd=round(state["plays"]["sd"], 2), plays_games=state["plays"]["n"], players=int(feats.player_id.nunique()))
+        print(f"daily: Baseboard built: plays model on {state['plays']['n']} team-games (typical miss {state['plays']['sd']:.1f} plays), {feats.player_id.nunique()} players this week")
 
 
 def cmd_daily(auto=False):
@@ -1067,7 +1091,7 @@ def write_site(P, bets, bt, graded, summary, week, status, lines_pulled, parlays
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     games = json.load(open(CACHE / "games.json")) if (CACHE / "games.json").exists() else []
     meta = dict(generated_at=now, season=C.SEASON, week=week, lines_pulled=lines_pulled, next_pull=next_pull(games=games), pull_schedule=pull_schedule(games=games), **status,
-                grading=dict(slammer=(dict(bars=C.SLAMMER["bars"], sides=sorted(f"{k} {sd}" for k, sd in C.SLAMMER["sides"]), live=list(C.SLAMMER_LIVE)) if C.SLAMMER_ON else None), engine=C.ENGINE, bars=C.GRADE_BARS, units=C.GRADE_UNITS, hole_share=C.HOLES["book_share"], locks=C.LOCKS_PER_SLATE, lock_min=C.LOCK_MIN_SCORE, clv=C.CLV_BARS, clv_pct=C.CLV_PCT_BARS,
+                grading=dict(slammer=(dict(bars=C.SLAMMER["bars"], sides=sorted(f"{k} {sd}" for k, sd in C.SLAMMER["sides"]), live=list(C.SLAMMER_LIVE)) if C.SLAMMER_ON else None), baseboard=(dict(bars=C.BASEBOARD["bars"], second=C.BASEBOARD["second_min"], role=C.BASEBOARD["a_role"], sides=sorted(f"{k} {sd}" for k, sd in C.BASEBOARD["sides"]), live=list(C.BASEBOARD_LIVE)) if getattr(C, "BASEBOARD_ON", False) else None), engine=C.ENGINE, bars=C.GRADE_BARS, units=C.GRADE_UNITS, hole_share=C.HOLES["book_share"], locks=C.LOCKS_PER_SLATE, lock_min=C.LOCK_MIN_SCORE, clv=C.CLV_BARS, clv_pct=C.CLV_PCT_BARS,
                              stake=C.STAKE, frozen_until=C.FROZEN_UNTIL, corrector_weight=C.GBM["weight"], factors=C.FACTORS,
                              parlay=dict(min_model=C.PARLAY_MIN_PROB, fallback=C.PARLAY_FALLBACK_PROB, legs=list(C.PARLAY_LEGS))))
     prev = SEAL.read_json(SITE / "meta.json")

@@ -32,7 +32,7 @@ def closing_frame(pw_comb, season, weeks=None, keep_misfit=False):
     A line the pricing guard bars as not this player's (one book posts it and the model's own number puts it beyond
     doubt: model.price_lines, `misfit`) is left out here too, unless `keep_misfit`: scored against the wrong man's box
     score it moved the engine's margin (open issue 26, theScore's "Sam Williams" lines)."""
-    cols = ["week", "kind", "line", "p_mkt", "over_dec", "under_dec", "proj_model", "phi", "actual", "books", "level"]
+    cols = ["week", "kind", "line", "p_mkt", "over_dec", "under_dec", "proj_model", "phi", "actual", "books", "level", "model"]
     if not LL.LOG.exists():
         return pd.DataFrame(columns=cols)
     log = pd.read_csv(LL.LOG)
@@ -63,7 +63,8 @@ def closing_frame(pw_comb, season, weeks=None, keep_misfit=False):
         cons = cons.join(at.groupby(keys).agg(p_mkt=("p_nv", "mean"), over_dec=("od", "max"), under_dec=("ud", "max"), books=("p_nv", "size")), on=keys)
         m = log[log.week == wk].drop_duplicates(["name_key", "kind", "team"] if "team" in log.columns else ["name_key", "kind"])
         m = m.assign(level=pd.to_numeric(m["level"], errors="coerce").fillna(1.0) if "level" in m.columns else 1.0)     # the lined-player level the number was priced with
-        m = m[[c for c in ("name_key", "kind", "team", "proj_model", "phi", "level") if c in m.columns]]
+        m = m.assign(model=m["model"].fillna("engine").astype(str) if "model" in m.columns else "engine")
+        m = m[[c for c in ("name_key", "kind", "team", "proj_model", "phi", "level", "model") if c in m.columns]]
         cons = cons.merge(m, on=["name_key", "kind"], how="inner")
         # box scores by name AND team: two players can share a name key (the Byron Youngs, the Byron Murphys)
         if "team" in cons.columns and "team" in st.columns:
@@ -73,14 +74,33 @@ def closing_frame(pw_comb, season, weeks=None, keep_misfit=False):
             cons = cons.join(st.groupby("name_key").agg(comb=("comb", "sum"), solo=("solo_t", "sum")), on="name_key")
         cons = cons[cons.comb.notna()]
         if not keep_misfit and len(cons):
-            own = np.array([p_over(m, ph, l) if pd.notna(m) and pd.notna(ph) else np.nan for m, ph, l in zip(cons.proj_model, cons.phi, cons.line)], dtype=float)
-            own = np.clip(own, 0.02, 0.98)
+            own = np.clip(own_over(cons), 0.02, 0.98)
             alone = cons.join(posted, on=keys).posted.fillna(0).values <= 1
             cons = cons[~(alone & (np.fmax(own, 1 - own) >= C.ENGINE.get("misfit_model", 2.0)))]
         cons["actual"] = np.where(cons.kind == "solo", cons.solo, np.where(cons.kind == "assists", cons.comb - cons.solo, cons.comb))
         cons["week"] = int(wk)
         rows.append(cons[cols])
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(columns=cols)
+
+
+BB_KIND = {"combined": "comb", "solo": "solo", "assists": "ast", "comb": "comb", "ast": "ast"}
+
+
+def own_over(frame):
+    """Each row's own model's chance of the Over at the row's line: the engine's from its count and spread (uncalibrated,
+    as it always was scored), the Baseboard's from its count and spread through its calibration (its pick chance)."""
+    from pipeline import baseboard as BB
+    out = np.full(len(frame), np.nan)
+    mdl = frame["model"].fillna("engine").astype(str).values if "model" in frame.columns else np.array(["engine"] * len(frame))
+    for i, (m, ph, l, k, md) in enumerate(zip(frame.proj_model, frame.phi, frame.line, frame.kind, mdl)):
+        if pd.isna(m) or pd.isna(ph):
+            continue
+        if md == "baseboard":
+            kk = BB_KIND.get(k, k)
+            out[i] = float(BB.calibrate(BB.p_over_raw(m, ph, l), kk, C.BASEBOARD["cal"]))
+        else:
+            out[i] = p_over(m, ph, l)
+    return out
 
 
 def _ll(p, y):
@@ -152,11 +172,14 @@ def scoreboard(frame, min_lines=20, live_week=None):
     from pipeline.grade import hit_interval
     if frame is None or len(frame) == 0:
         return {}
-    v = frame[frame.phi.notna() & frame.p_mkt.notna() & frame.proj_model.notna()].reset_index(drop=True)
+    allv = frame[frame.phi.notna() & frame.p_mkt.notna() & frame.proj_model.notna()].reset_index(drop=True)
+    mdl = allv["model"].fillna("engine").astype(str) if "model" in allv.columns else pd.Series("engine", index=allv.index)
+    new_model = new_model_board(allv[mdl.values == "baseboard"].reset_index(drop=True))
+    v = allv[mdl.values == "engine"].reset_index(drop=True)          # the engine's own numbers only (open issue 31)
     decided = (v.actual != v.line).values
     d = v[decided].copy()
     if len(d) < min_lines:
-        return {}
+        return dict(baseboard=new_model) if new_model else {}
     e = C.ENGINE
     if live_week is None:
         live_week = C.ENGINE_LIVE["week"] if C.SEASON == C.ENGINE_LIVE["season"] else 1
@@ -236,4 +259,35 @@ def scoreboard(frame, min_lines=20, live_week=None):
     return dict(lines=int(len(d)), weeks=[int(w) for w in sorted(set(wk))],
                 log_loss=dict(market=float(ll["market"].mean()), model=float(ll["model"].mean()), engine=float(ll["engine"].mean())),
                 engine_minus_market=mean, se=se, t=(mean / se if se else None), by_week=by_week, by_kind=by_kind, tiers=tiers, calibration=cal,
-                beta=e["beta"], beta_low=e["beta_low"], live_week=int(live_week), since=since, shadow=shadow, watches=watches)
+                beta=e["beta"], beta_low=e["beta_low"], live_week=int(live_week), since=since, shadow=shadow, watches=watches,
+                baseboard=new_model)
+
+
+def new_model_board(v):
+    """The Baseboard's own chance (calibrated, as it picks) against the book's fair closing price on every line it had a
+    number for, from config.BASEBOARD_LIVE. None before its first graded line. Positive margin: the Baseboard was the
+    better forecast."""
+    if v is None or len(v) == 0:
+        return None
+    d = v[(v.actual != v.line).values].copy()
+    if not len(d):
+        return None
+    y = (d.actual.values > d.line.values).astype(float)
+    p_bb = np.clip(own_over(d), 0.02, 0.98)
+    p_mkt = d.p_mkt.values.astype(float)
+    ok = ~np.isnan(p_bb)
+    d, y, p_bb, p_mkt = d[ok], y[ok], p_bb[ok], p_mkt[ok]
+    if not len(d):
+        return None
+    l_m, l_b = _ll(p_mkt, y), _ll(p_bb, y)
+    wk = d.week.values
+    diff = l_m - l_b
+    m_, s_ = _cluster(diff, wk)
+    by_kind = {}
+    for k_ in sorted(set(d.kind)):
+        sel = (d.kind == k_).values
+        mk_, sk_ = _cluster(diff[sel], wk[sel])
+        by_kind[k_] = dict(lines=int(sel.sum()), margin=mk_, se=sk_)
+    return dict(lines=int(len(d)), weeks=[int(w) for w in sorted(set(wk))], log_loss=dict(market=float(l_m.mean()), baseboard=float(l_b.mean())),
+                margin=m_, se=s_, t=(m_ / s_ if s_ else None), by_kind=by_kind,
+                by_week=[dict(week=int(w), lines=int((wk == w).sum()), market=float(l_m[wk == w].mean()), baseboard=float(l_b[wk == w].mean())) for w in sorted(set(wk))])
