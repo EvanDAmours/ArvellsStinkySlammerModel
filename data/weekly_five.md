@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-22 04:32 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-22 10:16 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 17-5 (77%), +7.48 units, 0 pending.**
 
@@ -87,8 +87,8 @@ All plays by side: our hit rate against the share of every closing line on the b
 | 2026 wk 13 | Under | 14 | 36% | 58% | 46% of 336 lines | -10% | 60% | we picked badly |
 | 2026 wk 14 | Over | 6 | 83% | 58% | 51% of 403 lines | +32% | 100% | we picked well (few picks) |
 | 2026 wk 14 | Under | 14 | 71% | 53% | 50% of 403 lines | +22% | 50% | we picked well |
-| 2026 wk 15 | Over | 8 | 38% | 52% | 51% of 397 lines | -13% | 80% | we picked badly |
-| 2026 wk 15 | Under | 35 | 49% | 60% | 45% of 397 lines | +3% | 42% | nothing added |
+| 2026 wk 15 | Over | 8 | 38% | 52% | 52% of 432 lines | -14% | 80% | we picked badly |
+| 2026 wk 15 | Under | 35 | 49% | 60% | 45% of 432 lines | +4% | 42% | nothing added |
 
 ## Parlays
 
@@ -121,23 +121,23 @@ The chance each gives the Over on every line the model had a number for, picked 
 | wk 12 | 470 | 0.6820 | 0.6927 | 0.6832 | -0.0012 |
 | wk 13 | 332 | 0.6820 | 0.6921 | 0.6825 | -0.0005 |
 | wk 14 | 396 | 0.6799 | 0.6741 | 0.6737 | +0.0063 |
-| wk 15 | 390 | 0.6910 | 0.6906 | 0.6853 | +0.0057 |
-| All weeks | 5117 | 0.6840 | 0.6838 | 0.6792 | +0.0047 (give or take 0.0016; t +3.0) |
-| **Since week 10 (out of sample)** | 2306 | 0.6832 | 0.6885 | 0.6815 | **+0.0017 (give or take 0.0015; t +1.2)** |
+| wk 15 | 426 | 0.6929 | 0.6939 | 0.6884 | +0.0045 |
+| All weeks | 5153 | 0.6842 | 0.6841 | 0.6795 | +0.0046 (give or take 0.0016; t +2.9) |
+| **Since week 10 (out of sample)** | 2342 | 0.6837 | 0.6891 | 0.6821 | **+0.0016 (give or take 0.0014; t +1.1)** |
 
-By market, all weeks: assists +0.0064 (give or take 0.0013) on 1757 lines; combined +0.0017 (give or take 0.0014) on 1663 lines; solo +0.0059 (give or take 0.0035) on 1697 lines.
-By market, since week 10: assists +0.0049 (give or take 0.0017) on 792 lines; combined +0.0011 (give or take 0.0014) on 747 lines; solo -0.0010 (give or take 0.0029) on 767 lines.
+By market, all weeks: assists +0.0066 (give or take 0.0013) on 1769 lines; combined +0.0017 (give or take 0.0014) on 1675 lines; solo +0.0055 (give or take 0.0035) on 1709 lines.
+By market, since week 10: assists +0.0054 (give or take 0.0020) on 804 lines; combined +0.0010 (give or take 0.0014) on 759 lines; solo -0.0017 (give or take 0.0027) on 779 lines.
 
 The engine's side on every line at the best closing price, by tier (all weeks):
 
 | Tier | Lines | Record | Hit | Likely range | Chance said | Return a bet |
 | --- | --- | --- | --- | --- | --- | --- |
-| Picks, B or better | 497 | 294-203 | 59% | 53% to 65% | 59% | +17.1% |
-| Picks, C | 434 | 245-189 | 56% | 51% to 62% | 57% | +7.5% |
-| Leans (not staked) | 795 | 427-368 | 54% | 49% to 59% | 54% | +2.8% |
-| No pick | 3391 | 1785-1606 | 53% | 49% to 57% | 52% | -2.1% |
+| Picks, B or better | 498 | 294-204 | 59% | 53% to 65% | 59% | +16.8% |
+| Picks, C | 438 | 247-191 | 56% | 50% to 62% | 57% | +7.7% |
+| Leans (not staked) | 800 | 431-369 | 54% | 49% to 59% | 54% | +3.0% |
+| No pick | 3417 | 1797-1620 | 53% | 49% to 57% | 52% | -2.2% |
 
-Calibration of the engine's chance (its side on every line, all weeks): said 42%, hit 41% (570); said 48%, hit 46% (1146); said 53%, hit 54% (1247); said 57%, hit 58% (1163); said 62%, hit 64% (698); said 68%, hit 67% (293).
+Calibration of the engine's chance (its side on every line, all weeks): said 42%, hit 41% (574); said 48%, hit 46% (1155); said 53%, hit 54% (1250); said 57%, hit 58% (1175); said 62%, hit 64% (704); said 68%, hit 66% (295).
 
 ### Candidates in the shadow
 
@@ -145,9 +145,9 @@ Scored on the same lines and never used for a pick. Their numbers were fixed on 
 
 | Candidate | Log-loss | Against the engine, all weeks (in-sample included) | Since the engine, out of sample |
 | --- | --- | --- | --- |
-| The flat weight of 0.5 in both markets (the rule until 2026-11-09) | 0.6794 | -0.0001 (give or take 0.0002; t -0.7) | +0.0002 (give or take 0.0002; t +1.5) on 2306 lines, 6 week(s) |
-| The combined gap centred on the week's own mean | 0.6795 | -0.0003 (give or take 0.0002; t -1.2) | -0.0001 (give or take 0.0003; t -0.4) on 2306 lines, 6 week(s) |
-| The level for lined players on solo lines too | 0.6792 | -0.0000 (give or take 0.0002; t -0.0) | -0.0004 (give or take 0.0002; t -1.5) on 2306 lines, 6 week(s) |
+| The flat weight of 0.5 in both markets (the rule until 2026-11-09) | 0.6797 | -0.0001 (give or take 0.0002; t -0.6) | +0.0003 (give or take 0.0001; t +1.9) on 2342 lines, 6 week(s) |
+| The combined gap centred on the week's own mean | 0.6798 | -0.0003 (give or take 0.0002; t -1.1) | -0.0001 (give or take 0.0003; t -0.2) on 2342 lines, 6 week(s) |
+| The level for lined players on solo lines too | 0.6795 | -0.0000 (give or take 0.0002; t -0.1) | -0.0004 (give or take 0.0002; t -1.6) on 2342 lines, 6 week(s) |
 
 ### The whole board, no model
 
@@ -155,6 +155,128 @@ Every closing line of the week: how often the Over won, against the chance the b
 
 | Week | Market | Lines | Over won | Book's fair chance of the Over |
 | --- | --- | --- | --- | --- |
+| 2023 wk 2 | combined | 156 | 61% | 50% |
+| 2023 wk 3 | combined | 167 | 49% | 50% |
+| 2023 wk 4 | combined | 149 | 48% | 51% |
+| 2023 wk 5 | combined | 146 | 59% | 50% |
+| 2023 wk 6 | combined | 149 | 48% | 51% |
+| 2023 wk 7 | combined | 130 | 56% | 50% |
+| 2023 wk 8 | combined | 145 | 53% | 49% |
+| 2023 wk 9 | combined | 137 | 50% | 51% |
+| 2023 wk 10 | combined | 144 | 49% | 50% |
+| 2023 wk 11 | combined | 138 | 48% | 48% |
+| 2023 wk 12 | combined | 141 | 46% | 47% |
+| 2023 wk 13 | combined | 117 | 46% | 47% |
+| 2023 wk 14 | combined | 151 | 52% | 47% |
+| 2023 wk 15 | combined | 156 | 52% | 47% |
+| 2023 wk 16 | combined | 162 | 48% | 47% |
+| 2023 wk 17 | combined | 126 | 49% | 47% |
+| 2023 wk 18 | combined | 57 | 60% | 48% |
+| 2024 wk 1 | combined | 175 | 44% | 50% |
+| 2024 wk 1 | solo | 138 | 42% | 50% |
+| 2024 wk 2 | combined | 172 | 48% | 50% |
+| 2024 wk 2 | solo | 168 | 49% | 51% |
+| 2024 wk 3 | combined | 171 | 43% | 50% |
+| 2024 wk 3 | solo | 171 | 46% | 50% |
+| 2024 wk 4 | assists | 173 | 47% | 51% |
+| 2024 wk 4 | combined | 178 | 44% | 50% |
+| 2024 wk 4 | solo | 173 | 46% | 50% |
+| 2024 wk 5 | assists | 110 | 45% | 51% |
+| 2024 wk 5 | combined | 138 | 44% | 49% |
+| 2024 wk 5 | solo | 109 | 44% | 50% |
+| 2024 wk 6 | assists | 114 | 58% | 52% |
+| 2024 wk 6 | combined | 131 | 39% | 50% |
+| 2024 wk 6 | solo | 115 | 36% | 50% |
+| 2024 wk 7 | assists | 118 | 48% | 49% |
+| 2024 wk 7 | combined | 150 | 43% | 50% |
+| 2024 wk 7 | solo | 117 | 38% | 49% |
+| 2024 wk 8 | assists | 106 | 54% | 50% |
+| 2024 wk 8 | combined | 145 | 51% | 50% |
+| 2024 wk 8 | solo | 107 | 43% | 49% |
+| 2024 wk 9 | assists | 112 | 56% | 50% |
+| 2024 wk 9 | combined | 148 | 46% | 49% |
+| 2024 wk 9 | solo | 112 | 42% | 49% |
+| 2024 wk 10 | assists | 127 | 59% | 50% |
+| 2024 wk 10 | combined | 156 | 52% | 50% |
+| 2024 wk 10 | solo | 128 | 41% | 49% |
+| 2024 wk 11 | assists | 128 | 57% | 49% |
+| 2024 wk 11 | combined | 152 | 52% | 50% |
+| 2024 wk 11 | solo | 130 | 44% | 50% |
+| 2024 wk 12 | assists | 102 | 54% | 50% |
+| 2024 wk 12 | combined | 121 | 45% | 50% |
+| 2024 wk 12 | solo | 102 | 41% | 50% |
+| 2024 wk 13 | assists | 137 | 50% | 51% |
+| 2024 wk 13 | combined | 165 | 51% | 50% |
+| 2024 wk 13 | solo | 137 | 47% | 50% |
+| 2024 wk 14 | assists | 118 | 56% | 50% |
+| 2024 wk 14 | combined | 137 | 55% | 50% |
+| 2024 wk 14 | solo | 118 | 46% | 50% |
+| 2024 wk 15 | assists | 141 | 50% | 50% |
+| 2024 wk 15 | combined | 155 | 50% | 50% |
+| 2024 wk 15 | solo | 135 | 41% | 50% |
+| 2024 wk 16 | assists | 139 | 51% | 50% |
+| 2024 wk 16 | combined | 160 | 44% | 51% |
+| 2024 wk 16 | solo | 142 | 43% | 50% |
+| 2024 wk 17 | assists | 129 | 52% | 50% |
+| 2024 wk 17 | combined | 142 | 46% | 50% |
+| 2024 wk 17 | solo | 129 | 48% | 50% |
+| 2024 wk 18 | assists | 62 | 44% | 49% |
+| 2024 wk 18 | combined | 64 | 47% | 50% |
+| 2024 wk 18 | solo | 62 | 40% | 50% |
+| 2025 wk 1 | assists | 132 | 57% | 49% |
+| 2025 wk 1 | combined | 133 | 53% | 51% |
+| 2025 wk 1 | solo | 134 | 46% | 50% |
+| 2025 wk 2 | assists | 165 | 48% | 49% |
+| 2025 wk 2 | combined | 173 | 45% | 50% |
+| 2025 wk 2 | solo | 180 | 46% | 50% |
+| 2025 wk 3 | assists | 91 | 47% | 49% |
+| 2025 wk 3 | combined | 124 | 38% | 50% |
+| 2025 wk 3 | solo | 90 | 39% | 50% |
+| 2025 wk 4 | assists | 98 | 49% | 49% |
+| 2025 wk 4 | combined | 103 | 45% | 51% |
+| 2025 wk 4 | solo | 98 | 37% | 51% |
+| 2025 wk 5 | assists | 72 | 49% | 50% |
+| 2025 wk 5 | combined | 88 | 45% | 49% |
+| 2025 wk 5 | solo | 78 | 35% | 51% |
+| 2025 wk 6 | assists | 89 | 57% | 50% |
+| 2025 wk 6 | combined | 97 | 45% | 50% |
+| 2025 wk 6 | solo | 95 | 38% | 50% |
+| 2025 wk 7 | assists | 112 | 46% | 49% |
+| 2025 wk 7 | combined | 126 | 40% | 50% |
+| 2025 wk 7 | solo | 120 | 36% | 50% |
+| 2025 wk 8 | assists | 75 | 52% | 49% |
+| 2025 wk 8 | combined | 88 | 39% | 50% |
+| 2025 wk 8 | solo | 77 | 27% | 50% |
+| 2025 wk 9 | assists | 74 | 76% | 50% |
+| 2025 wk 9 | combined | 90 | 62% | 50% |
+| 2025 wk 9 | solo | 73 | 53% | 51% |
+| 2025 wk 10 | assists | 77 | 57% | 49% |
+| 2025 wk 10 | combined | 142 | 49% | 50% |
+| 2025 wk 10 | solo | 77 | 38% | 51% |
+| 2025 wk 11 | assists | 89 | 60% | 49% |
+| 2025 wk 11 | combined | 98 | 39% | 50% |
+| 2025 wk 11 | solo | 88 | 40% | 50% |
+| 2025 wk 12 | assists | 83 | 46% | 51% |
+| 2025 wk 12 | combined | 89 | 44% | 50% |
+| 2025 wk 12 | solo | 83 | 45% | 49% |
+| 2025 wk 13 | assists | 95 | 53% | 50% |
+| 2025 wk 13 | combined | 102 | 43% | 50% |
+| 2025 wk 13 | solo | 94 | 47% | 50% |
+| 2025 wk 14 | assists | 91 | 47% | 51% |
+| 2025 wk 14 | combined | 93 | 39% | 50% |
+| 2025 wk 14 | solo | 89 | 42% | 50% |
+| 2025 wk 15 | assists | 112 | 49% | 50% |
+| 2025 wk 15 | combined | 127 | 51% | 50% |
+| 2025 wk 15 | solo | 112 | 47% | 49% |
+| 2025 wk 16 | assists | 92 | 47% | 49% |
+| 2025 wk 16 | combined | 93 | 52% | 50% |
+| 2025 wk 16 | solo | 91 | 47% | 49% |
+| 2025 wk 17 | assists | 125 | 48% | 50% |
+| 2025 wk 17 | combined | 125 | 45% | 51% |
+| 2025 wk 17 | solo | 125 | 47% | 50% |
+| 2025 wk 18 | assists | 46 | 26% | 47% |
+| 2025 wk 18 | combined | 46 | 28% | 50% |
+| 2025 wk 18 | solo | 46 | 39% | 49% |
 | 2026 wk 1 | assists | 103 | 45% | 49% |
 | 2026 wk 1 | combined | 108 | 44% | 49% |
 | 2026 wk 1 | solo | 103 | 45% | 50% |
@@ -197,9 +319,9 @@ Every closing line of the week: how often the Over won, against the chance the b
 | 2026 wk 14 | assists | 134 | 54% | 49% |
 | 2026 wk 14 | combined | 134 | 51% | 50% |
 | 2026 wk 14 | solo | 135 | 50% | 50% |
-| 2026 wk 15 | assists | 132 | 42% | 50% |
-| 2026 wk 15 | combined | 133 | 56% | 49% |
-| 2026 wk 15 | solo | 132 | 54% | 49% |
+| 2026 wk 15 | assists | 144 | 45% | 50% |
+| 2026 wk 15 | combined | 144 | 56% | 49% |
+| 2026 wk 15 | solo | 144 | 54% | 49% |
 
 ## Since the rebuild (2026 week 16 on)
 
@@ -264,7 +386,7 @@ Conditions of the decision register on trial:
 | H1 Solo Under picks on an unflagged line | The other half of the hole: 207-165 replayed, 48-54 on the 2026 weeks. Read at 40: under 52.4%, they stop being picks. | 40 of 40 picks | 17-23 | 42% | 26% to 60% | 61% | applied 2026-11-24 |
 | S3 Stakes by grade | A 1 unit, B 0.5, C 0.25. Read after week 13: the units won at these stakes against the same picks at one size. | 266 picks | 143-123 | 54% | 46% to 62% | 64% | read it now |
 | E5 Locks | The target is 70% over the season. | 8 picks | 7-1 | 88% | 52% to 98% | 74% | running |
-| E2 The engine's weight (0.65 solo, 0.35 combined) | Moved toward the book if the engine's margin over the book since week 10 is negative by more than twice its give or take, read after week 13; raised only by the same test. | 6 of 4 weeks |  |  |  |  | holds: margin +0.0017, give or take 0.0030 |
+| E2 The engine's weight (0.65 solo, 0.35 combined) | Moved toward the book if the engine's margin over the book since week 10 is negative by more than twice its give or take, read after week 13; raised only by the same test. | 6 of 4 weeks |  |  |  |  | holds: margin +0.0016, give or take 0.0028 |
 
 ## All plays to date (every rule set)
 
