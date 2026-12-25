@@ -860,6 +860,8 @@ and C9. What remains, and what the rebuild itself turned up:
    Week 15 closed (2026-12-22): since the engine +0.0016 as logged (give or take 0.0014; t +1.1) on 2,342 lines, about
    +0.0018 on the engine's own numbers (open issue 31); the engine's last picks are Sunday's, final record 143-121,
    +5.47 on 100.6 staked. The Slammer's first two picks (Monday, week 15) lost. From week 16 the edge to show is the Slammer's.
+   **The Baseboard, from week 16.** Week 16's Thursday (2026-12-25): -0.0232 against the book on 30 lines of one game (no
+   give or take); picks 3-6, -3.84 at 1 a bet, -1.42 on 4.0 staked. No information yet.
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -904,6 +906,7 @@ and C9. What remains, and what the rebuild itself turned up:
    weekend, 100-85 (+5.68) since 11-24 (assists Unders 38-23, +10.98).
    Week 15 closed (2026-12-22): no engine pick on Monday, so these are final: A 17-12 (29 of 30, never read), B 34-20, C
    92-89, H2 16-15, H3 8-6, H4 5-5. The grades to watch are now the Slammer's (SL1, SL2).
+   The Baseboard's grades (BB2, BB3), week 16's Thursday (2026-12-25): no A, B 3-4, C 0-2.
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
@@ -912,6 +915,7 @@ and C9. What remains, and what the rebuild itself turned up:
 5. **Next man up.** The final projection is 12% low on these backups out of sample (16% on the ones it expects
    under 60% of the snaps), and no correction holds from one season to the next. Guarded (decision E7), not solved.
    The share model does not know which backup takes the snaps; a depth chart read the same morning would.
+   Under the Baseboard the E7 guard is gone (open issue 32): Jake Hansen's three Unders in week 16 all lost (2026-12-25).
 6. **Overs.** 6-9 as picks at the closing lines, 15-20 in the replay, 28-40 live before the engine. Same test as
    Unders, never locks. Candidate: Overs as leans only. Re-read at 40 further Over picks.
 7. **Odds credits and the key's end date.** About 1,890 of the paid key's 20,000 are left (2026-11-10, 1 pm) after
@@ -1050,6 +1054,19 @@ and C9. What remains, and what the rebuild itself turned up:
     the Slammer's own chance is never scored against the book. The level for lined players reads the same column (1.010
     combined either way today; it divides by a level the Slammer's count never had). Fix: log both models' numbers in
     their own columns, end the engine's scoreboard at week 15, and score the Slammer's `p_claim` from week 16.
+32. **The Baseboard never reads a player's status or role news** (found 2026-12-25, standing post-mortem; not fixed: for the
+    owner's session). `run.priced` runs the engine, which passes a line on a player who is out or doubtful, on a next man up
+    expected under 60% of the snaps (Unders), or that does not fit the player (`misfit`); `baseboard._reprice` then resets
+    every row and sets pick, grade and stake from the chance and the price alone.
+    (a) *Out or doubtful: a defect.* The site says such a player is "never a pick". Shown on a scratch copy: with Nate
+    Landman's status set to Out, the engine passes his lines ("His own status is Out") and `run.priced` still returns three
+    B picks at 0.5. No harm so far: no player ruled out has a pick in week 16, and the grader voids a bet on a man who does
+    not play. Fix: pass those lines after the Baseboard's call, with a smoke check.
+    (b) *The next man up (E7) and the misfit guard: dropped without a line in the log saying so.* On week 16's Thursday the
+    engine's own read of Jake Hansen was "No pick: he is the next man up ... expects him at 57% of the snaps"; the Baseboard
+    staked three Unders on him at 70% to 79% and all lost (he played 100%). Whether to bring either back is a rule for the
+    owner, on the walk-forward, not on one player. The smoke test's check on E7 does not catch it: it looks for "next man
+    up" in `lock_block`, which the Baseboard overwrites with "not an A".
 14. **Smaller.** The proportional no-vig split is off by about a point at very short and long prices. The solo
     share's own uncertainty is not in the solo spread. A same-game parlay's price is our estimate, not the book's.
     The regime-robust solo price (archive, 2026-11-08) has not been tried as the solo model. ESPN spells 9 of 528
@@ -1218,6 +1235,84 @@ the record is the week evidence about the model.
 Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem starts from the scoreboard (Track
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
+
+### Week 16, opened Friday 2026-12-25 with Thursday's slate (standing post-mortem; measures only, nothing changed)
+
+**Thursday's slate (written Friday 2026-12-25, 8:40 am MST). One game, Texans 17, Eagles 13 (Thursday 7:15 pm): the
+Baseboard's first graded picks. 3-6: -3.84 units at 1 a bet, -1.42 on 4.0 staked; the win chance said 65%. B 3-4, C 0-2,
+no A, so no lock. Nine bets from one game mean nothing about the model yet. Three of the six losses are one player, Jake
+Hansen (B, B, B, -1.50 at the stakes): the Baseboard had him on the field for 47% of the plays and he played all 59.
+ONE DEFECT, for the owner's session (open issue 32): the Baseboard never reads a player's status, so a player ruled out
+stays a staked pick, which the site says never happens; no ruled-out player is among this week's picks. The same step
+drops the old guard on Unders for a backup standing in for an absent regular (E7), which refused all three Hansen lines.
+No condition met; no slate day lost 15 units.** Grading had landed: `data/weekly_five.md` generated 2026-12-25 10:16 UTC,
+nine hours after kickoff (01:15 UTC). Checked against a scratch daily (results.json): its weekly log is the repo's, line
+for line, and the nine results, settled on ESPN's final, match the stats feed's box score. Eighteen picks are pending on
+today's three games.
+
+1. **The Baseboard against the market since week 16: 30 lines, book 0.7405, Baseboard 0.7637: worse than the book by
+   0.0232** (one week, so no give or take). Assists -0.0247, combined -0.0230, solo -0.0219, 10 lines each. **Not
+   distinguishable from nothing: one game.** Hansen's three lines cost 2.04 of log-loss between them, more than the whole
+   deficit (0.70); the other 27 lines read +0.050 in the Baseboard's favour (a cut made after looking).
+2. **The record, for the slate and to date (the same nine bets): 3-6 (33%, likely range 11% to 67%), -3.84 at 1 a bet,
+   -1.42 on 4.0 at the stakes.**
+   - By pick, the actual in brackets. B (0.5 each): Jeremiah Trotter Jr. solo Under 6.5 (-151; 1) and combined Under 11.5
+     (-121; 2), Jalen Pitre assists Over 1.5 (-149; 2) won; Jake Hansen combined Under 7.5 (-149; 9), solo Under 3.5
+     (-139; 5) and assists Under 3.5 (-105; 4), Cooper DeJean solo Under 3.5 (-152; 4) lost. C (0.25 each): Andrew Mukuba
+     assists Under 2.5 (-128; 5), Reed Blankenship solo Under 3.5 (-147; 4) lost. All at DraftKings.
+   - By grade: A none; B 3-4 (43%, 15% to 76%; -1.84 at 1 a bet, -0.92 at the stakes); C 0-2 (0% to 66%; -2.00, -0.50).
+     B is ahead of C and the ranges overlap almost entirely. The walk-forward gave A 69% to 76%, B 61% to 66%, C 53% to 61%.
+     No A among the week's 27 picks so far, today's 18 included; the study expects about five a week.
+   - By side and market: Under solo 1-3 (-2.34), Under combined 1-1 (-0.17), Under assists 0-2 (-2.00), Over assists 1-0
+     (+0.67). By position: LB 2-3 (-1.51), S 1-2 (-1.33), CB 0-1 (-1.00), DL none. Locks: none.
+   - Nine bets on six players: Hansen carried three and Trotter two.
+   - **Stakes by slate day:** Thursday 4.0 units, all on its one game, -1.42. No slate day lost more than 15 units.
+   - For reference only: the old engine's final record is 143-121, +5.47 on 100.6 (weeks 10 to 15, closed).
+3. **Calibration:** said 65%, hit 33%. 58% to 60%: said 59%, 0 of 2; 60% to 65%: said 62%, 3 of 4; 70% and up: said 75%,
+   0 of 3 (all Hansen). Too few to read.
+4. **Luck or skill (luck table):** Unders 8 picks hit 25% where 45% of 30 lines went Under: lift -20, beat the close 29%,
+   "we picked badly"; Overs 1 of 1 where 57% went Over. By kind: solo Unders 25% against a board of 50%, assists Unders 0
+   of 2 against 30%, combined Unders 1 of 2 against 50%. **The board, no model: the Over won 50% on solo (the book's fair
+   chance 52%), 50% on combined (50%), 70% on assists (50%), 10 lines each.** So the solo and combined boards were level
+   and the losses there were selection; the assists board ran Over by twenty points and took the two assists Unders with
+   it. Lift, the close and the record agree against the Unders, on eight bets from one game: no evidence yet.
+5. **Conditions on trial (counted by hand from the Baseboard's picks): none at its count.**
+   - BB1: 9 of 150 decided, -1.42 at the stakes (bar -10), likely range 11% to 67% (bar: wholly under 55%).
+   - BB2: 0 of 40 A picks.
+   - BB3: B 7 of 100, -26% a bet; C 2 of 100, both lost (bar -5% over 100).
+   - The watch on B picks at under 70% of the snaps lately: **3 of 40, 0-3**, all Hansen (47%).
+6. **The misses (six; box score and snaps from the stats feed, forecasts from the cards and
+   `data/cache/baseboard_feats.csv`):** three within one tackle (Hansen assists, DeJean, Blankenship), two by two (Hansen
+   combined and solo), one blown (Mukuba).
+   - **Plays faced was not the cause:** the Texans' defence faced 45 (28 carries, 14 completions, 3 sacks) against 47.5
+     forecast, the Eagles' 53 (37, 16, 0) against 51.2.
+   - **Hansen: his snap share.** 59 of 59 snaps against 47%. At his own rate, on the plays there were, a full share gives
+     7.4 combined, 3.3 solo and 4.1 assists against the 3.7, 1.6 and 2.1 expected: about 70% of the combined miss, half of
+     the solo and all of the assists; the rest was his rate. **It was in the data before the first pull:** the morning file
+     of 12-24 (10:17 UTC) had him the listed starter, practising in full, with Henry To'oTo'o (75% of the snaps in his last
+     game) out. The Baseboard reads past snap shares only, and his last game (week 12, before four weeks away) was 29%.
+     The old engine's number for him that day was 4.8 combined, also low.
+   - **Mukuba, 5 assists on 2.5: his rate.** 100% of the snaps against 98%, the plays as forecast; the three pieces with the
+     true snaps give 2.1.
+   - DeJean (99% against 92%; the pieces give 3.5 solo) and Blankenship (93% against 81%; 3.5) landed half a tackle over.
+   - The other way round: **both Trotter wins came from a missed snap share too.** 18 of 68 snaps (26%) against 82%
+     expected, listed questionable; why he played so little is not in the data read here. So five of the nine bets were
+     settled by a snap share the model had wrong, three against it and two for it.
+7. **Open issues 1 to 6:** (1) the Baseboard starts at -0.0232 on 30 lines and -1.42 on 4.0 staked; no information. (2)
+   Eight of nine picks were Unders on a board level on solo and combined and Over on assists. (3) B 3-4, C 0-2, no A. (4)
+   Linemen: no graded pick; Jeffery Simmons assists Over is pending. (5) **Next man up: the slate's story;** three Unders
+   on a flagged stand-in, all lost (open issue 32). (6) Overs: one assists Over, won.
+8. **What changed:** nothing; rule changes are the owner's. The daily's one protocol flag is unchanged (role shift "a
+   candidate again"; the full test of 2026-12-07 did not agree, P3). **For the owner:**
+   - (a) Open issue 32: a ruled-out player must stop being a pick. That part is a defect, to fix before Sunday.
+   - (b) Whether the Baseboard should pass an Under on a next man up, or lift his snap share, is a rule. It needs the
+     walk-forward first (`tools/baseboard_study.py` never split those rows out); one player's three bets are not evidence.
+   - (c) Rows for BB1 to BB3 and the low-share watch are still missing from the weekly log, and the Baseboard's own
+     `watches` in results.json still holds the old engine's H and E rules, counting its B and C picks.
+
+   Watch today and Sunday: the 18 pending picks (7.25 units; Rams at Seahawks 4.0 of it, on ten picks, three of them
+   Nate Landman Unders at 65% of the snaps, so B picks for the low-share watch); none of the 18 is on a player flagged next
+   man up or ruled out as of this morning. Then the first A pick, and whether the margin turns once there is more than a game.
 
 ### Week 15, opened Friday 2026-12-18 with Thursday's slate, Saturday and Sunday added Monday 2026-12-21, closed Tuesday 2026-12-22 (standing post-mortem; measures only, nothing changed)
 
