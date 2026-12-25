@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-24 19:02 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-25 00:17 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 17-5 (77%), +7.48 units, 0 pending.**
 
