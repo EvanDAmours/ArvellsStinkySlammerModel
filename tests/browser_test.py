@@ -728,6 +728,47 @@ def run_nhl(browser):
         pg.wait_for_function("document.querySelectorAll('#list .bet').length === 0", timeout=5000)
         tot = pg.evaluate("document.querySelector('#totals').innerText.replace(/\\n/g, ' ')")
         check("1-2" in tot and "-$30.57" in tot, f"a result set by hand settles the bet {at} ({tot})")
+        # parlays: one leg added on its own earlier with no stake, then three parlays by a link, which fold that leg in
+        def leg(n, ev, line, **k):
+            g = {"901": ("TOR @ NYI", "2026-11-24T00:30Z"), "902": ("CGY @ OTT", "2026-11-24T00:30Z"), "903": ("MIN @ SJ", "2026-11-24T03:00Z")}[ev]
+            return dict(player=n, side="Over", line=line, day="2026-11-23", event=ev, game=g[0], start=g[1], **k)
+        stray = [dict(leg("Emil Heineman", "901", 0.5), odds=123, stake=None, book="Stake parlay")]
+        pg.goto(f"http://localhost:{PORT}/nhl.html#add={base64.urlsafe_b64encode(json.dumps(stray).encode()).decode().rstrip('=')}")
+        pg.wait_for_function("JSON.parse(localStorage.getItem('nhl-bets-v1')).length === 5", timeout=5000)
+        par = [dict(legs=[leg("Emil Heineman", "901", 0.5), leg("Adam Klapka", "902", 2.5)], odds=123, stake=40, book="Stake"),
+               dict(legs=[leg("Jack McBain", "902", 2.5), leg("Adam Klapka", "902", 2.5)], odds=250, stake=10, book="Stake"),
+               dict(legs=[leg("Adam Klapka", "902", 2.5, odds=-212), leg("Nobody Dressed", "902", 1.5, odds=-150)], odds=150, stake=10, book="Stake")]
+        plink = base64.urlsafe_b64encode(json.dumps(par).encode()).decode().rstrip("=")
+        pg.goto(f"http://localhost:{PORT}/nhl.html#add={plink}")
+        pg.wait_for_function("JSON.parse(localStorage.getItem('nhl-bets-v1')).filter((b) => b.legs && b.settled).length === 2", timeout=20000)
+        got = pg.evaluate("JSON.parse(localStorage.getItem('nhl-bets-v1')).map((b) => [b.legs ? b.legs.length : b.player, b.settled ? [b.settled.result, b.settled.odds ?? null] : null])")
+        check(len(got) == 7 and "Emil Heineman" not in [g[0] for g in got] and [2, None] in got and [2, ["Loss", None]] in got and [2, ["Win", -212]] in got,
+              f"parlays by a link: the stray leg is folded in, a lost leg loses the parlay before its other leg ends, a void leg drops out and the rest is paid at its own price {at} ({got})")
+        pg.goto(f"http://localhost:{PORT}/nhl.html#add={plink}")
+        check(pg.evaluate("JSON.parse(localStorage.getItem('nhl-bets-v1')).length") == 7, f"opening the same parlay link twice adds nothing {at}")
+        pg.wait_for_function("document.querySelectorAll('#list .bet.parlay').length === 1 && /Behind/.test(document.querySelector('#list .bet.parlay').innerText)", timeout=20000)
+        card = pg.evaluate("document.querySelector('#list .bet.parlay').innerText.replace(/\\n/g, ' ')")
+        # Klapka's leg won (4 hits); Heineman has 0 halfway through, heading under 0.5; $40 at +123 pays $89.20
+        check("Parlay · 2 legs" in card and "1/2" in card and "WON" in card and "Behind" in card and "$40.00 to pay $89.20" in card and "1 of 2 legs won" in card,
+              f"an open parlay shows each leg live, the legs won and the payout {at} ({card[:220]})")
+        r = pg.evaluate(PROBE, "body")
+        check(not errors and not r["bad"] and not r["overflow"] and not r["squeezed"], f"the hits page with a parlay is clean {at} ({errors[:1]} {r['bad']} {r['wide']} {r['squeezed']})")
+        pg.click(".tabs button[data-v='settled']")
+        tot = pg.evaluate("document.querySelector('#totals').innerText.replace(/\\n/g, ' ')")
+        # before: 1-2, -$30.57; the lost parlay -$10.00; the reduced one 10 at -212: +$4.72
+        check("2-3" in tot and "-$35.85" in tot and "paid at -212" in pg.evaluate("document.querySelector('#list').innerText"), f"settled parlays count once each in the record and profit {at} ({tot})")
+        # a parlay built in the form, leg by leg
+        pg.click(".tabs button[data-v='active']")
+        if not pg.evaluate("document.querySelector('#add-box').open"): pg.click("#add-box > summary")
+        for ev, n in (("903", "Kirill Kaprizov"), ("901", "Auston Matthews")):
+            pg.select_option("#f-game", ev); pg.fill("#f-player", n); pg.select_option("#f-line", "1.5"); pg.click("#f-leg")
+        slip = pg.evaluate("({ text: document.querySelector('#f-slip').innerText, single: document.querySelector('#f-add').hidden, save: !document.querySelector('#f-parlay').hidden })")
+        check("2 legs" in slip["text"] and "Kirill Kaprizov" in slip["text"] and slip["single"] and slip["save"], f"parlay legs gather in a slip before the parlay is saved {at} ({slip})")
+        pg.fill("#f-odds", "+300"); pg.fill("#f-stake", "5"); pg.click("#f-parlay")
+        pg.wait_for_function("document.querySelectorAll('#list .bet.parlay').length === 2", timeout=5000)
+        txt = pg.evaluate("document.querySelector('#list').innerText")
+        check("$5.00 to pay $20.00" in txt and "Kirill Kaprizov · Over 1.5 hits" in txt and pg.evaluate("document.querySelector('#f-slip').hidden"),
+              f"a parlay added through the form is tracked with its legs and payout {at} ({txt[-200:]})")
         ctx.close()
 
 

@@ -3210,6 +3210,32 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-26, afternoon (NHL hits: the tracker takes parlays)
+
+The owner bet a two-leg hits parlay at Stake (Jeffrey Viel Over 1.5 and Dakota Joshua Over 1.5, $40 at +123) and asked
+for parlay support on the NHL hits page. Until now it could only hold singles, so the legs went in as two stake-less
+singles and the money could not be followed.
+
+**What.** `docs/nhl.html`: a bet may carry `legs` (each leg a player, side, line and game; its own price optional) with
+one price, stake and book. The form gains "+ Parlay leg", which gathers legs in a slip, and "Add the parlay", which saves
+them with the price and stake typed in. The card shows every leg live (hits, status, on track or behind) and the legs
+won; the parlay counts once in the totals. It settles LOST on its first lost leg, WON when every leg is in and none
+lost, and void if no leg won. A leg that voids or pushes drops out: the rest is paid at the product of its legs' own
+prices when each carries one, else at the slip's price with a note to match the slip (new "Edit odds" on every card,
+singles too). A link `nhl.html#add=` takes parlays as well as singles; a parlay's legs added earlier as stake-less
+singles are folded into it, with the confirm saying so. Bets already on a device are unchanged (a single is its own
+only leg).
+
+**Why.** Easier site: the owner's hits bets are now parlays as often as singles, and he wants to follow them without
+typing. It touches neither the tackle model nor its records.
+
+**Evidence.** Smoke test passed; browser test passed, with new checks at both widths: parlays by a link (the stray leg
+folded in, a lost leg settling the parlay before its other game ends, a void leg repricing to -212), the same link twice
+adding nothing, an open parlay's card (legs live, 1/2, $40 to pay $89.20 at +123), the settled record and profit
+counting each parlay once, and a parlay built leg by leg in the form.
+
+**Revert condition.** A parlay that settles wrongly against Stake's own result, or a single that stops tracking.
+
 ### 2026-12-22, afternoon (the Baseboard: rebuilt from the ground up; the old and new records kept apart)
 
 **Why.** The owner, after the Slammer's first game (Bolton Under 4.5 solo, 5; Byard Under 3.5 solo, 4): "what are we
