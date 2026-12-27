@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-27 17:01 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-27 20:07 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 17-5 (77%), +7.48 units, 2 pending.**
 
@@ -73,7 +73,7 @@ Generated 2026-12-27 17:01 UTC by the daily job. Do not edit by hand.
 | Pick | Price | Book | Grade | Lock | Actual | Result |
 | --- | --- | --- | --- | --- | --- | --- |
 | Julian Blackmon Under 3.5 solo | -171 | DraftKings | A | 68 |  | Pending |
-| Mack Wilson Sr. Under 4.5 solo | -161 | DraftKings | A | 65 |  | Pending |
+| Mack Wilson Sr. Under 4.5 solo | -161 | DraftKings | A | 64 |  | Pending |
 
 ## Luck or skill, week by week
 
@@ -360,8 +360,8 @@ The Baseboard's picks (pipeline/baseboard.py), one bet per player, market and si
 | Grade | Record | Hit | Likely range | Win chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 1-0 (3 pending) | 100% | 21% to 100% | 72% | +0.51 |
-| B | 18-9 (24 pending) | 67% | 44% to 84% | 65% | +3.69 |
-| C | 8-8 (12 pending) | 50% | 26% to 74% | 59% | -0.70 |
+| B | 18-9 (25 pending) | 67% | 44% to 84% | 65% | +3.69 |
+| C | 8-8 (11 pending) | 50% | 26% to 74% | 59% | -0.70 |
 
 ## Since the engine (2026 weeks 10 to 15, closed)
 
@@ -424,13 +424,13 @@ Conditions of the decision register on trial:
 
 ## All plays to date (every rule set)
 
-**Record 370-323 (39 pending) (53%, likely range 48% to 59%), +13.99 units at 1 a bet.** No-vig closing-line value -2.62 points (give or take 0.20) on 745 bets. Later stat corrections counted and not applied: 1.
+**Record 370-323 (39 pending) (53%, likely range 48% to 59%), +13.99 units at 1 a bet.** No-vig closing-line value -2.63 points (give or take 0.20) on 745 bets. Later stat corrections counted and not applied: 1.
 
 | Grade | Record | Hit | Likely range | Chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 31-21 (3 pending) | 60% | 45% to 72% | 65% | +0.98 |
-| B | 126-93 (24 pending) | 58% | 50% to 65% | 60% | +14.11 |
-| C | 146-143 (12 pending) | 51% | 43% to 58% | 56% | +5.12 |
+| B | 126-93 (25 pending) | 58% | 50% to 65% | 60% | +14.11 |
+| C | 146-143 (11 pending) | 51% | 43% to 58% | 56% | +5.12 |
 | ungraded | 67-66 | 50% | 35% to 66% |  | -6.22 |
 
 | Side and market | Record | Hit | Likely range | Units at 1 a bet |
