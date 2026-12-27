@@ -3210,6 +3210,18 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-27, late morning (My board: parlays count in "Where today is heading", and each leg shows its game clock)
+
+**What.** An open parlay of today's now counts in the banner once a leg has kicked off: heading for a win (its stake
+times the price) while no leg is lost or behind its line, for a loss (its stake) otherwise. A leg yet to kick off counts
+as on track, and a leg whose live feed is down does not count against it. A parlay not yet started counts in "still to
+kick off today". Each live leg's status now starts with the quarter, clock and score, as a single bet's does.
+**Why.** The owner: "if the parlay is tracking to hit then it should count toward that value as well", and "the
+parlays [should show] the quarter and time for each leg the same way individual bets do". Easier site.
+**Evidence.** Browser test: a parlay's legs in the third quarter show "3rd 7:00 · GB 0-17 MIN"; the banner moves by the
+parlay's $17.87 (and the single's $18) when its behind leg goes back on track. Smoke and browser tests pass.
+**Revert if** the banner's total disagrees with the parlays' results at the end of a day.
+
 ### 2026-12-27, morning (an experiment, not a rule: graded alternate solo lines, 5.0 to 10.0, written before kickoff)
 
 The owner asked for the model's own solo-tackle lines for every defender today, graded from 10.0 (all but sure) to

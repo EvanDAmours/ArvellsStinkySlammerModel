@@ -401,6 +401,18 @@ def run_width(browser, name, width):
     p1 = pg.evaluate(card)
     check(bool(p1) and "0 of 2 legs won · 2 to go" in p1["text"] and "behind" in p1["cls"] and p1["legs"] == ["leg good", "leg behind"] and "board 4.5" in p1["text"],
           f"a parlay in play shows each leg's count and pace, and reads behind while a leg heads past its line {at} ({p1})")
+    # each leg leads with its game's quarter, clock and score, as a single bet does; the parlay counts in 'Where today is
+    # heading' (5 in play: the four singles of the third-quarter game and the parlay): for a loss while a leg is behind, for
+    # a win ($10 at -127 pays $7.87) once every leg is on track, $17.87 apart; the single on the same player turns too
+    # ($10 at -125: -$10 to +$8), so $35.87 in all
+    clk = pg.evaluate("[...document.querySelectorAll('#mine-body .live.parlay .legs li .st')].map((e) => e.textContent)")
+    check(len(clk) == 2 and all(t.startswith("3rd 7:00 · GB 0-17 MIN") for t in clk), f"each live parlay leg shows the quarter, clock and score {at} ({clk})")
+    tickv = "(() => { const t = document.querySelector('.now-ticker'); return t ? { v: parseFloat(t.querySelector('b').textContent.replace(/[$,+]/g, '')), text: t.innerText.replace(/\\n/g, ' ') } : null; })()"
+    t1 = pg.evaluate(tickv)
+    pg.evaluate("(() => { LIVE.box.g1.players[normName('Heading Past')].solo = 0; renderMine(); })()")
+    t2 = pg.evaluate(tickv)
+    check(bool(t1) and bool(t2) and abs((t2["v"] - t1["v"]) - 35.87) < 0.02 and "5 in play: 2 heading for a win, 3 for a loss" in t1["text"] and "4 heading for a win, 1 for a loss" in t2["text"], f"a parlay in play counts in 'Where today is heading', a loss while a leg is behind and a win once all are on track {at} ({t1} -> {t2})")
+    pg.evaluate("(() => { LIVE.box.g1.players[normName('Heading Past')].solo = 3; renderMine(); })()")
     pg.evaluate("(() => { LIVE.events.find((e) => e.id === 'g1').state = 'post'; renderMine(); })()")
     p2 = pg.evaluate("(() => { const p = mine().find((b) => b.parlay), c = document.querySelector('details.mine-settled .live.parlay'); return { r: p.settled?.result, src: p.settled?.source, legs: p.settled?.legs, card: c ? c.textContent : '', chips: document.querySelector('#mine-body .grade-chips')?.innerText || '' }; })()")
     check(p2["r"] == "Win" and p2["src"] == "live" and p2["legs"] == ["Win", "Win"] and "WON" in p2["card"] and "+$7.87" in p2["card"] and "parlays 1-0" in p2["chips"],

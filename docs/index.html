@@ -2112,8 +2112,11 @@ function legState(leg, week) {
   const pace = projectedFinal(leg, have, elapsedShare(g));
   const past = have != null && have > line, ok = have != null && (under ? have < line && (pace == null || pace < line) : past || (pace != null && pace > line));
   // an Under past its line is all but lost, but a stat crew can take a tackle back: it is only final on the final whistle
+  // the quarter, clock and score lead the leg's status, as on a single bet (the owner, 2026-12-27)
+  const clock = `${g.detail || `Q${g.period} ${g.clock}`} · ${g.teams[0]} ${g.score[g.teams[0]]}-${g.score[g.teams[1]]} ${g.teams[1]}`;
+  if (g.state === "in" && !bx) return { result: null, have: null, live: true, sk: "unknown", text: `${clock} · tackles so far unknown (live feed unavailable)` };
   return { result: null, have, pace, live: true, sk: past ? (under ? "lost" : "won") : ok ? "good" : "behind",
-           text: past ? `Past ${num(line)} · ${under ? "lost unless a tackle is taken back" : "won unless a tackle is taken back"}` : `${ok ? "On track" : "Behind"} · heading for ${pace == null ? "?" : pace.toFixed(1)}` };
+           text: `${clock} · ` + (past ? `Past ${num(line)} · ${under ? "lost unless a tackle is taken back" : "won unless a tackle is taken back"}` : `${ok ? "On track" : "Behind"} · heading for ${pace == null ? "?" : pace.toFixed(1)}`) };
 }
 function parlayState(b) {
   const legs = (b.legs || []).map((l) => legState(l, b.week));
@@ -2502,6 +2505,13 @@ function renderMine() {
       if (started) { staked += m.stake; if (win != null) toWin += win; } else { unstarted++; unstartedStake += m.stake; }
       if (m.result) { settled += m.profit || 0; paced += m.profit || 0; if (ymd(new Date(b.settled?.at || 0)) === today) { daySettled += m.profit || 0; dayN++; } }
       else { pendingRisk += m.stake; if (win != null) pendingWin += win; if (started) pendingStake += m.stake; } }
+    // the ticker counts an open parlay of today's too (the owner, 2026-12-27): once a leg has kicked off it heads for a win
+    // while no leg is lost or behind its line (a leg yet to kick off counts as on track), and for a loss otherwise
+    const pKick = (b.legs || []).map((l) => { const g = gameOf(l); return g ? new Date(g.date) : betKick(l); }).filter(Boolean).sort((a, z) => a - z)[0];
+    if (m.stake != null && !m.result && pKick && ymd(pKick) === today) {
+      if (!started) dayPre++;
+      else { const down = s.legs.some((x) => x.result === "Loss" || (!x.result && (x.sk === "lost" || x.sk === "behind")));
+        const pr_ = down ? -m.stake : (win ?? 0); projPL += pr_; projN++; if (pr_ > 0) projW++; else if (pr_ < 0) projL++; } }
     const c = parlayCard(b, s); c._b = b;
     if (!m.result) { parlayOpen.push(c); continue; }
     c._m = { b, g: null, sk: m.result === "Win" ? "won" : m.result === "Loss" ? "lost" : "other", have: `${s.won}/${(b.legs || []).length}`, pace: null, verdict: "", status: `${m.result} · parlay`, stake: m.stake, win: null, result: m.stake != null && m.profit != null ? m.profit : null, kind: "parlay", under: false, stateKey: "post" };
@@ -2516,7 +2526,7 @@ function renderMine() {
   // play, or waiting for a kickoff later today) and it counts today's bets only: yesterday's result is in the panels, not
   // carried into a new day (the owner, 2026-11-16).
   if (projN || dayPre) { const v = daySettled + projPL;
-    box.append(el("div", { class: `now-ticker ${v > 0 ? "up" : v < 0 ? "down" : ""}`, title: "Today's bets only. Settled results plus every bet in play graded on where its player is heading by the end of the game: his tackles so far plus the model's expected tackles for the time left. Bets not started count for nothing yet." },
+    box.append(el("div", { class: `now-ticker ${v > 0 ? "up" : v < 0 ? "down" : ""}`, title: "Today's bets only. Settled results plus every bet in play graded on where its player is heading by the end of the game: his tackles so far plus the model's expected tackles for the time left. A parlay counts once a leg has kicked off: heading for a win while no leg is lost or behind its line. Bets not started count for nothing yet." },
       el("span", { class: "lbl" }, "Where today is heading"), el("b", {}, dollars(v)),
       el("span", { class: "sub" }, [dayN ? `${dollars(daySettled)} settled today` : "", projN ? `${projN} in play: ${projW} heading for a win, ${projL} for a loss${projN - projW - projL ? `, ${projN - projW - projL} for a push` : ""}, on each player's projection for the time left` : "", dayPre ? `${dayPre} still to kick off today` : ""].filter(Boolean).join(" · ")))); }
   const wkNo = DATA.meta?.week, rec = `${w}-${l}${p ? `-${p}` : ""}`, floor = settled - pendingRisk;
@@ -3325,7 +3335,7 @@ function glossTerms() {
       ["On current pace (heading for)", "Where his total is headed: what he has so far plus the model's expected tackles for the part of the game left (the projection already counts the snaps he should play), nudged a little by his rate today. Early tackles say little about the rest of a game, so one tackle in the first quarter moves the estimate by about a tackle, not to twelve. With the money that would mean. A read, not a promise: a player hurt mid-game keeps his estimate until the box score shows it."],
       ["In play", "Money counts toward the day's total only once the game has kicked off, because a bet can still be withdrawn before then. The unstarted column shows what is queued."],
       ["Ledger", "Every week's board kept on this device, with the official result and the grade on each bet, and the running total for the season. Closed weeks fold away; clearing the board archives the week, it never deletes it. It has its own tab. Sync it or back it up from the Sync tab: without one of the two it lives in this browser only."],
-      ["Where today is heading", "The banner on My board while a bet of today's is still open. Today's settled results plus every bet in play, each graded on where its player is heading by the final whistle. It counts the games that kick off today only and starts from nothing each day; the week's running result is in the panels under it."],
+      ["Where today is heading", "The banner on My board while a bet of today's is still open. Today's settled results plus every bet in play, each graded on where its player is heading by the final whistle; a parlay heads for a win while none of its legs is lost or behind. It counts the games that kick off today only and starts from nothing each day; the week's running result is in the panels under it."],
       ["Top line, bottom line", "In the week's panel on My board: where the week ends if every bet still open wins, and where it ends if every one loses. The truth lands between them."]]]];
 }
 let GLOSS_Q = "";
