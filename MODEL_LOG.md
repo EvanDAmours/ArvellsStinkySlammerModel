@@ -3210,6 +3210,30 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-27, morning (an experiment, not a rule: graded alternate solo lines, 5.0 to 10.0, written before kickoff)
+
+The owner asked for the model's own solo-tackle lines for every defender today, graded from 10.0 (all but sure) to
+5.0 (a coin flip), to parlay the near-sure ones at Stake (whose "Tackles" is solo tackles). Nothing on the site or in
+the picks changes; this is a record so the grades can be scored after the games.
+
+**How.** The Baseboard's mean and spread for each defender's solo tackles (week 16 state), turned into the chance of
+every Under k.5 and Over k.5, then calibrated by logistic regression on the Baseboard's own walk-forward rows of 2024
+and 2025 (one row per lined player-game and threshold): the raw chance, the chance in a busy (Unders) or quiet (Overs)
+game one plays-model miss away, a settled role and the snap-share swing. Grade = 5 + 5 x (chance - 0.5) / 0.48, so 10.0
+is 98%, 9.5 93%, 9.0 88%, 8.0 79%; capped at 9.4 unless the role is settled (BB's A-role test). Rule 0 holds: no price
+enters a grade. **Tested on 2026 (out of sample, 15 weeks):** Unders said 94.0% hit 93.2%, 96.1% hit 95.7%, 97.5% hit
+97.8%, 99.6% hit 99.6%; Overs said 96.0% hit 96.6%, 98.3% hit 98.0%; every band within two points.
+
+**Today.** 163 defenders with 60%+ of snaps expected (plus Kaden Elliss, 19% last week, on the owner's parlay), every
+line from 50% up: `data/experiments/alt_grades_2026_wk16.csv`. The owner's three Stake parlays graded: 2-leg (Blackmon
+U4.5 9.0, Dean U6.5 8.3) 72% together; 3-leg (Mascarenas-Arnold U5.5 7.6, Davis U4.5 8.7, Watts U4.5 8.2) 52%; 4-leg
+(K. Elliss U4.5 7.9, Trader U4.5 9.4, Brisker U4.5 8.3, Tranquill U5.5 8.1) 48%. The surest Under per game sits about
+three tackles above the mean (96% to 97.5%); the surest legs of all are Over 0.5 on the busiest tacklers (98% to 99%).
+
+**To read after the week.** Hit rate by grade band against the chance claimed, Unders and Overs apart, and whether the
+near-10 legs (9.8+) lost more than one in thirty. If the bands hold over a few weeks, a graded alternate-line list
+could go on the site as an aid for the owner's Stake parlays (a site change, through the protocol).
+
 ### 2026-12-27, morning, later still (My board keeps bets a phone will not save)
 
 The owner's screen recording showed "Added 1 bet from the link." and then a board with only his single. The synced
