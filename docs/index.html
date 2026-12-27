@@ -1902,12 +1902,36 @@ function renderCheck() {
 }
 
 // ---------------------------------------------------------------- My board: the bets you took, tracked live from ESPN's box scores
+// ---- a week's bets in this browser. A phone can refuse to save (Safari throws once the site's storage, which every
+// app on evandamours.github.io shares, is full, or the phone itself is nearly full); the board then keeps the week in
+// memory for this visit, says so, and Sync still carries it to GitHub and back, so a bet is never silently lost.
+const MEMW = {};                          // week key -> bets this browser would not save
+const STORE = { failed: false, why: "" };
+function weekRead(k) { if (MEMW[k]) return MEMW[k]; try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; } }
+function weekWrite(k, list) {
+  try { localStorage.setItem(k, JSON.stringify(list)); if (localStorage.getItem(k) == null) throw new Error("not kept"); delete MEMW[k]; return true; }
+  catch (e) { MEMW[k] = list; STORE.failed = true; STORE.why = e && e.name === "QuotaExceededError" ? "full" : String((e && (e.name || e.message)) || e); return false; }
+}
+function storageUse() {        // the biggest things this site's storage holds, to say what is filling it
+  const out = []; let total = 0;
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), n = (k.length + (localStorage.getItem(k) || "").length) * 2; total += n; out.push([k, n]); } } catch (e) { /* storage off */ }
+  return { total, top: out.sort((a, b) => b[1] - a[1]).slice(0, 4) };
+}
+const kb = (n) => `${Math.round(n / 1024)} KB`;
+function storageWarning() {
+  if (!STORE.failed) return null;
+  const u = storageUse();
+  return el("div", { class: "warn", id: "store-warn" }, el("b", {}, "This phone would not save your board. "),
+    `Your bets still show on this page${SYNC.cfg ? " and Sync keeps them on GitHub, so they come back on every visit" : "; connect Sync on the Sync tab so they are kept"}. `,
+    STORE.why === "full" ? `Safari says the storage for evandamours.github.io is full (${kb(u.total)} in use; largest: ${u.top.map(([k, n]) => `${k} ${kb(n)}`).join(", ")}). ` : `Safari's answer: ${STORE.why}. `,
+    "Freeing space on the phone (Settings → General → iPhone Storage) usually fixes it.");
+}
 const MINE_KEY = () => `mine-${DATA.meta?.season || ""}-wk${DATA.meta?.week || ""}`;
 const normName = (n) => String(n || "").toLowerCase().replace(/\./g, " ").replace(/['\u2019]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/[^a-z]/g, "");
 const ESPN_TEAM = { WSH: "WAS", LAR: "LA", JAC: "JAX" };
 const betKey = (b) => [b.player, b.team, b.market, b.side || b.pick, b.line, b.book].join("|");
-function loadMine() { try { return JSON.parse(localStorage.getItem(MINE_KEY()) || "[]"); } catch (e) { return []; } }
-function saveMine(list) { try { localStorage.setItem(MINE_KEY(), JSON.stringify(list)); } catch (e) { /* private window or storage off: the board lives for this page view only */ } syncSoon(); }
+function loadMine() { return weekRead(MINE_KEY()); }
+function saveMine(list) { weekWrite(MINE_KEY(), list); syncSoon(); }
 let MINE = null;
 const mine = () => (MINE ??= loadMine());
 const board = () => mine().filter((b) => !b.archived);     // the live board; a cleared bet stays in the ledger as archived
@@ -1961,8 +1985,8 @@ const tracked = () => board().flatMap((b) => (b.custom ? [] : b.parlay ? b.legs 
 // settled by hand. No line is pulled for them, so they cost no credits; they count in the board's totals and the ledger.
 const CUSTOM_RESULTS = [["", "Pending"], ["Win", "Won"], ["Loss", "Lost"], ["Push", "Push"], ["Void", "Void"]];
 const weekKeyOf = (season, week) => `mine-${season || ""}-wk${week || ""}`;
-function weekList(key) { if (key === MINE_KEY()) return mine(); try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; } }
-function saveWeek(key, list) { if (key === MINE_KEY()) { MINE = list; saveMine(list); } else { try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* fine */ } syncSoon(); } }
+function weekList(key) { if (key === MINE_KEY()) return mine(); return weekRead(key); }
+function saveWeek(key, list) { if (key === MINE_KEY()) { MINE = list; saveMine(list); } else { weekWrite(key, list); syncSoon(); } }
 // American odds as typed (-110, +150, 150); a decimal price (1.91, 2.5) is turned into American
 function parseOdds(t) {
   const v = parseFloat(String(t ?? "").replace(/[^0-9.+-]/g, "")); if (!isFinite(v)) return null;
@@ -2363,6 +2387,7 @@ function renderLedger() { const box = $("#ledger-body"); if (box) box.replaceChi
 function renderSyncTab() { const box = $("#sync-body"); if (!box) return; const bk = backupBox(); bk.id = "mine-backup"; box.replaceChildren(syncBox(), bk); refreshSyncBox(); }
 function renderMine() {
   const box = $("#mine-body"); if (!box) return; box.replaceChildren();
+  { const w = storageWarning(); if (w) box.append(w); }
   if ($("#ledger") && !$("#ledger").hidden) renderLedger(); else if (typeof DIRTY !== "undefined") DIRTY.add("ledger");     // the Ledger tab reads the same bets
   const every = board(), list = every.filter((b) => !b.custom && !b.parlay), customs = every.filter((b) => b.custom), parlays = every.filter((b) => b.parlay);
   // a bet's grade follows the board until its game kicks off: grades can change between line pulls (a C at night can be an
@@ -2646,7 +2671,9 @@ function officialGrade(b, weekHint) {
 }
 function allWeeks() {
   const out = [];
-  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), m = k && k.match(WEEK_RE); if (m) { try { out.push({ key: k, season: +m[1], week: +m[2], list: JSON.parse(localStorage.getItem(k) || "[]") }); } catch (e) { /* skip */ } } } } catch (e) { /* storage off */ }
+  const keys = new Set(Object.keys(MEMW));
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && WEEK_RE.test(k)) keys.add(k); } } catch (e) { /* storage off */ }
+  for (const k of keys) { const m = k.match(WEEK_RE); try { out.push({ key: k, season: +m[1], week: +m[2], list: weekRead(k) }); } catch (e) { /* skip */ } }
   return out.sort((a, b) => b.season - a.season || b.week - a.week);
 }
 function betMoney(b) {
@@ -2701,7 +2728,7 @@ function ledgerSection() {
     for (const b of wk.list) { if (!b.week) { b.week = wk.week; b.season = wk.season; dirty = true; }
       if (b.parlay) { if (settleParlay(b)[1]) dirty = true; continue; }
       if (!b.settled || b.settled.source !== "official") { const off = officialGrade(b, wk.week); if (off) { b.settled = { ...off, source: "official" }; dirty = true; } } }
-    if (dirty) { try { localStorage.setItem(wk.key, JSON.stringify(wk.list)); } catch (e) { /* fine */ } if (wk.key === MINE_KEY()) MINE = wk.list; syncSoon(); }
+    if (dirty) { weekWrite(wk.key, wk.list); if (wk.key === MINE_KEY()) MINE = wk.list; syncSoon(); }
     let w = 0, l = 0, p = 0, st = 0, pr = 0, pend = 0;
     for (const b of wk.list) { const m = betMoney(b); if (m.result === "Win") w++; else if (m.result === "Loss") l++; else if (m.result === "Push") p++; else if (m.result !== "Void") pend++; if (m.stake != null && m.result) { st += m.stake; pr += m.profit; } }
     W += w; L += l; P += p; staked += st; profit += pr;
@@ -2814,15 +2841,15 @@ function ledgerFromShort(o) {
 function ledgerImport(obj) {
   if (obj && obj.v === 2) obj = ledgerFromShort(obj);
   if (!obj || obj.v !== 1 || !obj.weeks) throw new Error("not a ledger backup");
-  let added = 0, weeks = 0;
+  let added = 0, weeks = 0, saved = true;
   for (const [k, list] of Object.entries(obj.weeks)) {
     if (!WEEK_RE.test(k) || !Array.isArray(list)) continue;
-    let cur = []; try { cur = JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { /* fine */ }
-    const have = new Map(cur.map((b) => [b.key, b]));
-    for (const b of list) { if (!b || !b.key) continue; const mine = have.get(b.key); if (!mine) { cur.push(b); added++; } else { if (mine.stake == null && b.stake != null) mine.stake = b.stake; if (!mine.settled && b.settled) mine.settled = b.settled; } }
-    try { localStorage.setItem(k, JSON.stringify(cur)); weeks++; } catch (e) { /* fine */ }
+    const cur = weekRead(k).slice(), have = new Map(cur.map((b) => [b.key, b]));
+    // an imported bet is stamped now: the import is the owner's own act, so it wins a sync over any older removal
+    for (const b of list) { if (!b || !b.key) continue; const mine = have.get(b.key); if (!mine) { cur.push(touch({ ...b, added: b.added || new Date().toISOString() })); added++; } else { if (mine.stake == null && b.stake != null) mine.stake = b.stake; if (!mine.settled && b.settled) mine.settled = b.settled; } }
+    if (!weekWrite(k, cur)) saved = false; weeks++;
   }
-  MINE = null; syncSoon(); return { added, weeks };
+  MINE = null; syncSoon(); return { added, weeks, saved };
 }
 // ---------------------------------------------------------------- sync across devices (optional): My board in a private GitHub repo
 // The whole ledger is one JSON file in a private repo of the owner's, as in his lifting app (the same repo and token
@@ -2890,8 +2917,8 @@ function canonBoard(st) {
 const localBoard = () => ({ weeks: Object.fromEntries(allWeeks().map((w) => [w.key, w.list])), deleted: loadDeleted() });
 function applyBoard(st) {
   try {
-    for (const w of allWeeks()) if (!st.weeks[w.key]) localStorage.removeItem(w.key);
-    for (const [k, list] of Object.entries(st.weeks)) localStorage.setItem(k, JSON.stringify(list));
+    for (const w of allWeeks()) if (!st.weeks[w.key]) { delete MEMW[w.key]; localStorage.removeItem(w.key); }
+    for (const [k, list] of Object.entries(st.weeks)) weekWrite(k, list);
     localStorage.setItem(DEL_KEY, JSON.stringify(st.deleted));
   } catch (e) { /* storage off: nothing to keep */ }
   MINE = null;
@@ -3066,7 +3093,8 @@ async function importFromHash() {
   let note;
   try { let obj = await unpack(decodeURIComponent(m[1])); if (obj && obj.v === 2) obj = ledgerFromShort(obj);
     const r = ledgerImport(obj);
-    note = r.added ? `Added ${r.added} bet${r.added === 1 ? "" : "s"} from the link.` : "The bets in that link are already on your board.";
+    note = r.added ? `Added ${r.added} bet${r.added === 1 ? "" : "s"} from the link.${r.saved ? "" : SYNC.cfg ? " This phone would not save it, so Sync is keeping it on GitHub (see the note on My board)." : " This phone would not save it: it shows until you close the page (see the note on My board)."}`
+                   : "The bets in that link are already on your board.";
   } catch (e) { note = "That link did not import (" + (e.message || e) + ")."; }
   history.replaceState(null, "", location.pathname + "#mine");
   flashNote(note);

@@ -421,6 +421,16 @@ def run_width(browser, name, width):
     pg.wait_for_function("location.hash === '#mine' && /already/.test(document.querySelector('#flash')?.textContent || '')", timeout=5000)
     check(pg.evaluate("mine().length") == before + 1, f"the same link twice adds nothing {at}")
     pg.evaluate("(() => { const k = MINE_KEY(); localStorage.setItem(k, JSON.stringify(JSON.parse(localStorage.getItem(k)).filter((b) => b.key !== 'parlay|linktest'))); MINE = null; renderMine(); })()")
+    # a phone that will not save (its storage full): the link's parlay still shows, tracked, and the board says why
+    pg.evaluate("""(async () => { window.__setItem = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (k, v) { if (/^mine-\\d/.test(k)) { const e = new Error('full'); e.name = 'QuotaExceededError'; throw e; } return window.__setItem.call(this, k, v); };
+        location.hash = '#import=' + await pack({ v: 2, w: { [`${DATA.meta.season}-${DATA.meta.week}`]: [['~', 'Full Leg U 5.5 solo, Other Leg U 4.5 solo', 133, 15, null, null, 'fulltest', 'Stake', [['Full Leg', 'AAA', 'BBB', 1, 1, 5.5], ['Other Leg', 'CCC', 'DDD', 1, 1, 4.5]]]] } }); })()""")
+    pg.wait_for_function("location.hash === '#mine' && !!document.querySelector('#flash')", timeout=5000)
+    full = pg.evaluate("""(() => ({ note: document.querySelector('#flash').textContent, warn: document.querySelector('#store-warn')?.textContent || '',
+        card: [...document.querySelectorAll('.live.parlay')].some((c) => c.textContent.includes('Full Leg')), kept: (localStorage.getItem(MINE_KEY()) || '').includes('fulltest') }))()""")
+    check(full["card"] and not full["kept"] and "would not save" in full["note"] and "storage for evandamours.github.io is full" in full["warn"],
+          f"on a phone that will not save, a link's parlay still shows and the board says why {at} ({full})")
+    pg.evaluate("(() => { Storage.prototype.setItem = window.__setItem; delete MEMW[MINE_KEY()]; STORE.failed = false; MINE = null; renderMine(); })()")
     pg.click('nav button[data-tab="ledger"]')
     pg.wait_for_timeout(250)
     lrow = pg.evaluate("(() => { const d = document.querySelector('#ledger details.fold[id$=\"wk' + DATA.meta.week + '\"]'); if (!d) return ''; d.open = true; const r = [...d.querySelectorAll('tr')].find((x) => x.textContent.includes('Parlay:')); return r ? [...r.cells].map((c) => c.textContent.trim()).join(' | ') : ''; })()")

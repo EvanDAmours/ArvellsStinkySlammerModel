@@ -3210,6 +3210,22 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-27, morning, later still (My board keeps bets a phone will not save)
+
+The owner's screen recording showed "Added 1 bet from the link." and then a board with only his single. The synced
+board file on GitHub had not been written since 8:42 pm, though Sync was on: the phone never kept the bet, so the
+write to the browser's storage was failing (Safari refuses writes once the storage that every app on
+evandamours.github.io shares is full, or the phone is nearly full) and the board swallowed the error, as every write
+there did. **What.** `docs/index.html`: every write of a week goes through one helper that checks the write was kept;
+a week the phone will not save is kept in memory for the visit (the board shows and tracks it) and Sync still carries
+it to GitHub and back, so with Sync on nothing is lost; My board shows a note saying the phone would not save, with
+Safari's reason and the largest things in the site's storage; the link's note says the same. An imported bet is now
+stamped as changed when it is imported, so it wins a sync over any older removal. The owner's parlay was also written
+into his synced board file, so his phone picks it up on its next sync. **Evidence.** Smoke test and browser test
+passed, with a new check at both widths: with the browser refusing to save, a link's parlay still shows as a tracked
+card, nothing is written, and the note names the full storage. **Revert condition.** None expected; if the phone turns
+out to save normally, the note never shows and nothing changes.
+
 ### 2026-12-27, morning, later (a transfer link imports without a dialog)
 
 After the count fix the owner's import link still added nothing on his phone (Safari, opened from the Claude app): the
