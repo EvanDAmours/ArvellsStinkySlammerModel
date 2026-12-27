@@ -3230,6 +3230,17 @@ U4.5 9.0, Dean U6.5 8.3) 72% together; 3-leg (Mascarenas-Arnold U5.5 7.6, Davis 
 (K. Elliss U4.5 7.9, Trader U4.5 9.4, Brisker U4.5 8.3, Tranquill U5.5 8.1) 48%. The surest Under per game sits about
 three tackles above the mean (96% to 97.5%); the surest legs of all are Over 0.5 on the busiest tacklers (98% to 99%).
 
+**Re-graded on price (later that morning).** Stake's prop odds sit behind a bot check and were not read. DraftKings'
+alternate solo ladders for the nine Sunday games were pulled instead (`data/odds_alt/2026/wk16/`, 470 prices, 160
+credits, 3,622 left). Value grade = 5 + 5 x log3(the market's miss chance / the model's miss chance), clipped 0 to 10.
+The market's Under is the complement of the ladder's Over with a 5% margin taken out. Bet grade = the average of hit and
+value, so a price only lifts a leg where the market disagrees in the model's favour (rule 0 holds). On the owner's ten
+Stake legs, Stake's price ran from 12 points shorter to 5 points longer than DraftKings' complement, so no Stake price
+is inferred. Best value at Stake: Walker U5.5 -203 (model 87%) and Davis U4.5 -240 (86%); priced past the model:
+Brisker U4.5 -528 (82%). The near-sure five (one Under per game, settled, hit 9.8+, value 9.5+: Roquan Smith U7.5,
+Azareye'h Thomas U5.5, Patrick Queen U6.5, Blackmon U5.5, Walker U7.5) is 85% together and worth -559 or better. 22
+mid-ladder DraftKings Overs priced above the model's chance (52% to 78%) are recorded too, to read with the rest.
+
 **To read after the week.** Hit rate by grade band against the chance claimed, Unders and Overs apart, and whether the
 near-10 legs (9.8+) lost more than one in thirty. If the bands hold over a few weeks, a graded alternate-line list
 could go on the site as an aid for the owner's Stake parlays (a site change, through the protocol).
