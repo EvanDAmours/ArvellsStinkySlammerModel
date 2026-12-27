@@ -3210,6 +3210,14 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-27, morning (a transfer link's confirm counted 0 bets)
+
+The owner opened an import link for a Stake parlay and read it as not working. The link imported correctly, but the
+confirm box read "Import a ledger with 0 bets": links carry the short form (`v: 2`, bets under `w`) and the count read
+the full form's `weeks`. **What.** `importFromHash` in `docs/index.html` expands the short form before counting and
+importing. **Why.** Easier site: a confirm that says 0 invites Cancel. **Evidence.** Smoke test and browser test passed,
+with a new check at both widths that a link's confirm counts its bets. **Revert condition.** None: a count fix.
+
 ### 2026-12-26, afternoon (NHL hits: the tracker takes parlays)
 
 The owner bet a two-leg hits parlay at Stake (Jeffrey Viel Over 1.5 and Dakota Joshua Over 1.5, $40 at +123) and asked

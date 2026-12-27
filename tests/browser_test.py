@@ -11,6 +11,7 @@ garbled text ("[object", "undefined", "NaN"), or a block of text squeezed into a
 
 Needs only the standard library and Playwright (`pip install playwright && python -m playwright install chromium`).
 """
+import re
 import json
 import os
 import shutil
@@ -411,6 +412,10 @@ def run_width(browser, name, width):
         return q && { key: q.key === p.key, legs: q.legs.map((l) => [l.player, l.side, l.line, l.market, l.base]), odds: q.odds, stake: q.stake, r: q.settled?.result, book: q.placed }; })()""")
     check(bool(rt) and rt["key"] and rt["legs"] == [["On Track", "Under", 5.5, "player_solo_tackles", 4.5], ["Heading Past", "Under", 4.5, "player_solo_tackles", 3.5]] and rt["odds"] == -127 and rt["stake"] == 10 and rt["r"] == "Loss" and rt["book"] == "Stake",
           f"a backup code carries a parlay with its legs, price, stake, book and result {at} ({rt})")
+    asked = []
+    pg.once("dialog", lambda d: (asked.append(d.message), d.dismiss()))
+    pg.evaluate("(async () => { history.replaceState(null, '', '#import=' + await pack(ledgerShort())); await importFromHash(); })()")
+    check(bool(asked) and re.search(r"with [1-9]\d* bets?", asked[0]), f"a transfer link's confirm counts the bets it carries {at} ({asked})")
     pg.click('nav button[data-tab="ledger"]')
     pg.wait_for_timeout(250)
     lrow = pg.evaluate("(() => { const d = document.querySelector('#ledger details.fold[id$=\"wk' + DATA.meta.week + '\"]'); if (!d) return ''; d.open = true; const r = [...d.querySelectorAll('tr')].find((x) => x.textContent.includes('Parlay:')); return r ? [...r.cells].map((c) => c.textContent.trim()).join(' | ') : ''; })()")
