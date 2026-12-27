@@ -3210,6 +3210,19 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-27, morning, later (a transfer link imports without a dialog)
+
+After the count fix the owner's import link still added nothing on his phone (Safari, opened from the Claude app): the
+board showed only his single. Two ways it fails there: Safari can drop a confirm box on a page opened from another app
+(the import then reads as cancelled and the hash is cleared), and a link opened on a tab already showing the board
+changes only the hash, so the page never reloads and the import never runs. **What.** `docs/index.html`: a transfer
+link imports at once, without a confirm (it only adds; bets already there are kept and the same link twice adds
+nothing), and a note at the top says what it did; a `hashchange` listener imports a link opened on a board already
+showing. **Evidence.** Smoke test and browser test passed, with new checks at both widths: a link opened on a board
+already showing adds its parlay with no dialog and says so, and the same link twice adds nothing; a fresh load of the
+owner's link in a headless browser imports it with no dialog. **Revert condition.** A link that adds bets the owner did
+not mean to add.
+
 ### 2026-12-27, morning (a transfer link's confirm counted 0 bets)
 
 The owner opened an import link for a Stake parlay and read it as not working. The link imported correctly, but the

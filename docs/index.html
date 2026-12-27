@@ -3058,14 +3058,26 @@ function backupBox() {
   wrap.append(el("div", { class: "chips" }, bShare, bFile, bCode, bLink, bCopy), out, el("div", { class: "chips" }, el("label", {}, "Restore from file ", file), bRestore), inp, msg);
   return wrap;
 }
+// A transfer link adds bets without asking: it only ever adds (bets already here are kept, the same link twice adds
+// nothing), and a confirm box is not reliable on a phone (Safari drops dialogs on a page opened from another app, which
+// cancelled the import). A note at the top says what it did.
 async function importFromHash() {
   const m = location.hash.match(/^#import=(.+)$/); if (!m) return;
-  try { let obj = await unpack(decodeURIComponent(m[1])); if (obj && obj.v === 2) obj = ledgerFromShort(obj);       // a link carries the short form: count its bets, not 0
-    const n = Object.values(obj.weeks || {}).reduce((a, l) => a + (l?.length || 0), 0);
-    if (confirm(`Import a ledger with ${n} bet${n === 1 ? "" : "s"} into this device? Existing bets are kept; new ones are added.`)) { const r = ledgerImport(obj); alert(`Imported ${r.added} new bet${r.added === 1 ? "" : "s"} across ${r.weeks} week${r.weeks === 1 ? "" : "s"}.`); }
-  } catch (e) { alert("That transfer link did not import (" + (e.message || e) + ")."); }
+  let note;
+  try { let obj = await unpack(decodeURIComponent(m[1])); if (obj && obj.v === 2) obj = ledgerFromShort(obj);
+    const r = ledgerImport(obj);
+    note = r.added ? `Added ${r.added} bet${r.added === 1 ? "" : "s"} from the link.` : "The bets in that link are already on your board.";
+  } catch (e) { note = "That link did not import (" + (e.message || e) + ")."; }
   history.replaceState(null, "", location.pathname + "#mine");
+  flashNote(note);
 }
+function flashNote(text) {
+  document.querySelector("#flash")?.remove();
+  const n = el("div", { id: "flash", role: "status", style: "position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translateX(-50%);z-index:50;max-width:min(92vw,520px);padding:10px 16px;border-radius:10px;background:var(--ink,#13202e);color:var(--bg,#fff);font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer" }, text);
+  n.onclick = () => n.remove(); document.body.append(n); setTimeout(() => n.remove(), 7000);
+}
+// a link opened on a tab that already shows the board changes only the hash: the page does not reload, so import here
+window.addEventListener("hashchange", async () => { if (location.hash.startsWith("#import=") && BOOT.first) { await importFromHash(); show("mine"); } });
 let pickerQuery = "";
 function addPicker() {
   // a bet whose game has kicked off, or whose line the book pulled, is no longer on the Plays tab: find it here
