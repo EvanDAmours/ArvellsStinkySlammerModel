@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-28 00:20 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-28 04:38 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 18-6 (75%), +7.10 units, 0 pending.**
 
@@ -97,8 +97,8 @@ All plays by side: our hit rate against the share of every closing line on the b
 | 2026 wk 14 | Under | 14 | 71% | 53% | 50% of 403 lines | +22% | 50% | we picked well |
 | 2026 wk 15 | Over | 8 | 38% | 52% | 52% of 432 lines | -14% | 80% | we picked badly |
 | 2026 wk 15 | Under | 35 | 49% | 60% | 45% of 432 lines | +4% | 42% | nothing added |
-| 2026 wk 16 | Over | 19 | 68% | 62% | 54% of 293 lines | +15% | 82% | we picked well |
-| 2026 wk 16 | Under | 65 | 54% | 63% | 51% of 293 lines | +3% | 42% | the market went our way |
+| 2026 wk 16 | Over | 19 | 68% | 62% | 54% of 334 lines | +15% | 82% | we picked well |
+| 2026 wk 16 | Under | 66 | 53% | 63% | 49% of 334 lines | +4% | 42% | the market went our way |
 
 ## Parlays
 
@@ -165,10 +165,10 @@ The Baseboard's own calibrated chance (the one it picks on) on every closing lin
 
 | Weeks | Lines | Book | Baseboard | Baseboard better than the book by |
 | --- | --- | --- | --- | --- |
-| wk 16 | 303 | 0.6848 | 0.6775 | +0.0073 |
-| **All** | 303 | 0.6848 | 0.6775 | **+0.0073** |
+| wk 16 | 345 | 0.6847 | 0.6821 | +0.0026 |
+| **All** | 345 | 0.6847 | 0.6821 | **+0.0026** |
 
-By market: assists +0.0093 on 101 lines; combined -0.0035 on 101 lines; solo +0.0161 on 101 lines.
+By market: assists +0.0053 on 115 lines; combined -0.0043 on 115 lines; solo +0.0068 on 115 lines.
 
 ### The whole board, no model
 
@@ -221,25 +221,25 @@ Every closing line of the week: how often the Over won, against the chance the b
 | 2026 wk 15 | assists | 144 | 45% | 50% |
 | 2026 wk 15 | combined | 144 | 56% | 49% |
 | 2026 wk 15 | solo | 144 | 54% | 49% |
-| 2026 wk 16 | assists | 99 | 62% | 49% |
-| 2026 wk 16 | combined | 95 | 57% | 50% |
-| 2026 wk 16 | solo | 99 | 42% | 50% |
+| 2026 wk 16 | assists | 113 | 58% | 49% |
+| 2026 wk 16 | combined | 108 | 58% | 50% |
+| 2026 wk 16 | solo | 113 | 46% | 50% |
 
 ## Since the rebuild (2026 week 16 on)
 
 The Baseboard's picks (pipeline/baseboard.py), one bet per player, market and side. The model was rebuilt from the ground up on 2026-12-22 and is judged on these weeks alone. (The Slammer, the rebuild of 2026-12-21, made two picks in its one game, week 15's Monday, 0-2: they count only under "All plays to date". It now only gives the A grade's second opinion.)
 
-**Record 48-36 (1 pending) (57%, likely range 40% to 73%), +1.48 units at 1 a bet, +1.76 on 37.2 units at the stakes; win chance said 63%.**
+**Record 48-37 (56%, likely range 39% to 72%), +0.48 units at 1 a bet, +1.51 on 37.5 units at the stakes; win chance said 63%.**
 
 | Week | Record | Hit | Win chance said | Units at 1 a bet | Staked | Units at the stakes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026 wk 16 | 48-36 (1 pending) | 57% | 63% | +1.48 | 37.2 | +1.76 |
+| 2026 wk 16 | 48-37 | 56% | 63% | +0.48 | 37.5 | +1.51 |
 
 | Grade | Record | Hit | Likely range | Win chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 2-2 | 50% | 14% to 86% | 68% | -0.87 |
 | B | 35-18 | 66% | 47% to 81% | 64% | +8.17 |
-| C | 11-16 (1 pending) | 41% | 22% to 63% | 59% | -5.83 |
+| C | 11-17 | 39% | 21% to 62% | 59% | -6.83 |
 
 ## Since the engine (2026 weeks 10 to 15, closed)
 
@@ -302,13 +302,13 @@ Conditions of the decision register on trial:
 
 ## All plays to date (every rule set)
 
-**Record 391-342 (1 pending) (53%, likely range 48% to 59%), +11.96 units at 1 a bet.** No-vig closing-line value -2.63 points (give or take 0.20) on 747 bets. Later stat corrections counted and not applied: 1.
+**Record 391-343 (53%, likely range 48% to 59%), +10.96 units at 1 a bet.** No-vig closing-line value -2.63 points (give or take 0.20) on 747 bets. Later stat corrections counted and not applied: 1.
 
 | Grade | Record | Hit | Likely range | Chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 32-23 | 58% | 44% to 71% | 65% | -0.40 |
 | B | 143-102 | 58% | 51% to 66% | 60% | +18.59 |
-| C | 149-151 (1 pending) | 50% | 43% to 57% | 57% | -0.01 |
+| C | 149-152 | 50% | 42% to 57% | 57% | -1.01 |
 | ungraded | 67-66 | 50% | 35% to 66% |  | -6.22 |
 
 | Side and market | Record | Hit | Likely range | Units at 1 a bet |
@@ -317,5 +317,5 @@ Conditions of the decision register on trial:
 | Over solo | 13-20 | 39% | 24% to 57% | -7.19 |
 | Over assists | 30-22 | 58% | 43% to 71% | +5.54 |
 | Under combined | 84-74 | 53% | 44% to 62% | +4.75 |
-| Under solo | 224-183 (1 pending) | 55% | 49% to 61% | +15.38 |
+| Under solo | 224-184 | 55% | 48% to 61% | +14.38 |
 | Under assists | 23-23 | 50% | 35% to 65% | -2.03 |
