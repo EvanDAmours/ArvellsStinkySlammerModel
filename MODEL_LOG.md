@@ -863,7 +863,9 @@ and C9. What remains, and what the rebuild itself turned up:
    **The Baseboard, from week 16.** Week 16's Thursday (2026-12-25): -0.0232 against the book on 30 lines of one game (no
    give or take); picks 3-6, -3.84 at 1 a bet, -1.42 on 4.0 staked. No information yet. Week 16 through Sunday (2026-12-28):
    +0.0017 on 372 lines (assists +0.0059, solo +0.0059, combined -0.0069; one week, no give or take); picks 45-31 since
-   Thursday, 48-37 to date, +0.48 at 1 a bet, +1.51 on 37.5 staked.
+   Thursday, 48-37 to date, +0.48 at 1 a bet, +1.51 on 37.5 staked. Week 16 closed (2026-12-29): +0.0027 on 393 lines
+   (assists +0.0090, solo +0.0056, combined -0.0066; one week, no give or take); picks 52-40, +1.07 at 1 a bet, +1.85 on
+   40.5 staked.
 2. **The model sits below the book, in both markets, every week.** Mean gap -0.19 (combined) and -0.21 (solo) in
    log-odds: the model gives the Over 45% where the book gives 49.6%. On solo the book was the one that was wrong in
    weeks 7 and 8 (Overs hit 33% and 39%) and right in week 9 (50%). On combined the model was wrong all three weeks
@@ -876,6 +878,8 @@ and C9. What remains, and what the rebuild itself turned up:
    market (0.35 combined, 0.65 solo); (d) the in-season level by share class. (a) to (c) are scored by the daily
    since 2026-11-09 with their numbers fixed (decision R6). (d) changes the projection, not the price: it is not in
    the shadow and needs the full test (it is in the rejected register with its numbers).
+   The Baseboard, week 16 (2026-12-29): it gives the Over 48% on combined (book 50%, it won 56%), 44% on solo (50%, 44%),
+   52% on assists (50%, 58%): under the book on combined and solo, over it on assists, wrong on combined only.
 3. **Grades order in the replay; the live weeks have to show it.** Under H1 the 21 replayed weeks give A 75%, B 66%,
    C 59%, in order in each of four stretches, at DraftKings' prices too (65-18, 117-61, 409-279). B and C were
    defined on those weeks. C on the 2026 weeks alone is 153-131 (54%, about +9% a bet at the logged prices): the
@@ -910,18 +914,21 @@ and C9. What remains, and what the rebuild itself turned up:
    92-89, H2 16-15, H3 8-6, H4 5-5. The grades to watch are now the Slammer's (SL1, SL2).
    The Baseboard's grades (BB2, BB3), week 16's Thursday (2026-12-25): no A, B 3-4, C 0-2.
    Through Sunday (2026-12-28): A 2-2 (4 of 40), B 35-18 (53 of 100, +15.4% a bet), C 11-17 (28 of 100, -24.4%).
+   Week 16 closed (2026-12-29): A 2-2 (4 of 40), B 38-20 (58 of 100, +15.4% a bet), C 12-18 (30 of 100, -23.3%).
 4. **The profit in the replay is a pocket.** (Four of those lineman wins were the mis-posted Sam Williams lines,
    now barred; under the rules of 2026-11-09, 10 pm, linemen are 13-2, linebackers 48-44, safeties 34-25, corners
    22-14.) Linemen 16-2 (+14.4 units of +17.7), the assists trial 17-11;
    linebackers 42-39 and safeties 29-32, most of the board, are at break-even. Either the books hang linemen's
-   lines too high or three weeks were kind. Watch by position.
+   lines too high or three weeks were kind. Watch by position. The Baseboard's week 16 (2026-12-29): linemen 1-0,
+   linebackers 31-19, safeties 16-15, corners 4-6.
 5. **Next man up.** The final projection is 12% low on these backups out of sample (16% on the ones it expects
    under 60% of the snaps), and no correction holds from one season to the next. Guarded (decision E7), not solved.
    The share model does not know which backup takes the snaps; a depth chart read the same morning would.
    Under the Baseboard the E7 guard is gone (open issue 32): Jake Hansen's three Unders in week 16 all lost (2026-12-25).
-   No other pick through Sunday carried the flag (2026-12-28).
+   No other pick in week 16 carried the flag (2026-12-29).
 6. **Overs.** 6-9 as picks at the closing lines, 15-20 in the replay, 28-40 live before the engine. Same test as
    Unders, never locks. Candidate: Overs as leans only. Re-read at 40 further Over picks.
+   The Baseboard's Overs are assists only: 13-7 in week 16 (2026-12-29).
 7. **Odds credits and the key's end date.** About 1,890 of the paid key's 20,000 are left (2026-11-10, 1 pm) after
    the 2024 season and a sample of alternate lines; a live week with the assists market costs 200 to 300, so weeks 10 to 12 are covered. The plan
    resets on 2026-12-01 (owner; `config.ODDS_RESET_DAY = 1` is right) and **the owner's access ends on 2026-12-10**.
@@ -1240,7 +1247,113 @@ Post-mortems of weeks 7 and 8 are in the archive. From week 10 a post-mortem sta
 record, "Against the market") and the luck table, reads every record with its likely range, and changes nothing
 inside the freeze unless it finds a defect.
 
-### Week 16, opened Friday 2026-12-25 with Thursday's slate, Friday to Sunday added Monday 2026-12-28 (standing post-mortem; measures only, nothing changed)
+### Week 16, opened Friday 2026-12-25 with Thursday's slate, Friday to Sunday added Monday 2026-12-28, closed Tuesday 2026-12-29 (standing post-mortem; measures only, nothing changed)
+
+**The week closed: Monday night (written Tuesday 2026-12-29, 8:35 am MST). Lions 17, Giants 10. Seven bets on three
+players, 4-3: +0.59 units at 1 a bet, +0.34 on 3.0 staked. The Baseboard's first week closed 52-40 (57%, likely range
+40% to 72%): +1.07 units at 1 a bet, +1.85 on 40.5 staked (+4.6%); the win chance said 63%. It is 0.0027 better than the
+book on 393 lines: one week, not distinguishable from nothing. B won (38-20), C lost (12-18), A has four picks (2-2). At
+the whole board's own rates the same bets win about 47 of 92, so most of the record is the market's level. No revert
+condition (BB1 to BB3) reached its count, no slate day lost 15 units, no new defect; open issue 32 still stands. ONE
+COUNT IS REACHED: BB4 allows a refit of the settings and the calibration "after 300 new graded lines", and there are 393
+(it had already passed on Sunday, at 372, and yesterday's entry did not say so). The refit is the owner's call.** Grading
+had landed: `data/weekly_five.md` generated 2026-12-29 10:16 UTC, nine hours after kickoff (01:15 UTC). Checked against a
+scratch daily (results.json): its weekly log is the repo's, line for line, and all 92 results match my own count from
+`data/picks.csv` and `data/settled.csv`. 97 rows logged in the week, 92 counted bets.
+
+1. **The Baseboard against the market since week 16: 393 lines, book 0.6854, Baseboard 0.6827: better than the book by
+   0.0027** (one week, so the log gives no give or take; with the 16 games as the unit, my count, it is 0.0086, three times
+   the margin). By market, 131 lines each, my give or take in brackets: assists +0.0090 (0.0113), solo +0.0056 (0.0154),
+   combined -0.0066 (0.0053). Monday's 21 lines alone: +0.0203, on seven players. **Not distinguishable from nothing, in
+   any market.**
+2. **The record.**
+   - **Monday, 4-3, all at DraftKings, the actual in brackets.** B (0.5 each): Chuck Clark assists Under 2.5 (-144; 1),
+     solo Under 2.5 (-115; 0) and combined Under 4.5 (+119; 1) won; Jevon Holland combined Under 6.5 (-138; 10) and solo
+     Under 3.5 (-107; 8) lost. C (0.25 each): Holland assists Under 2.5 (-119; 2) won; Micah McFadden assists Over 3.5
+     (-111; 1) lost. No A, so no lock. All seven were logged at the 9 am pull; at the last pull Clark's three and Holland's
+     solo were still picks (3-1).
+   - **The week, and to date: 52-40, +1.07 at 1 a bet, +1.85 on 40.5 at the stakes.**
+   - **By grade:** A 2-2 (50%, 14% to 86%; -0.87, -0.87 at the stakes); B 38-20 (66%, 47% to 80%; +8.92, +4.46); C 12-18
+     (40%, 22% to 62%; -6.98, -1.75). B is 26 points ahead of C and the ranges still overlap; A is behind B on four picks,
+     which says nothing. The walk-forward gave A 69% to 76%, B 61% to 66%, C 53% to 61%: B is where it should be, C well
+     under.
+   - By side and market: Over assists 13-7 (65%, 40% to 84%; +2.47), Under combined 10-8 (56%, 31% to 78%; +0.62), Under
+     solo 23-19 (55%, 35% to 73%; -0.34), Under assists 6-6 (50%, 24% to 76%; -1.67). All Unders 39-33 (-1.39).
+   - By position: LB 31-19 (62%, 43% to 78%; +6.05), S 16-15 (52%, 31% to 72%; -2.69), CB 4-6 (40%, 16% to 71%; -3.11),
+     DL 1-0 (+0.81).
+   - Locks: none on Monday; 1-1 since the rebuild (-0.38). Every lock to date 18-6, +7.10 (all but these two under the old
+     rules).
+   - **Stakes by slate day:** Thursday 4.0 units, -1.42 (one game); Friday 9.75, +1.88; Saturday 4.75, +1.72; Sunday 19.0,
+     -0.67 (largest game Cardinals at Saints, 4.5, -0.24); Monday 3.0, +0.34 (one game). No slate day lost more than 15 units.
+   - For reference only: the old engine's final record is 143-121, +5.47 on 100.6 (weeks 10 to 15, closed).
+3. **Calibration, the week.** 58% to 60%: said 59%, hit 40% of 30 (22% to 62%); 60% to 65%: said 62%, hit 61% of 41 (41% to
+   78%); 65% to 70%: said 66%, hit 75% of 12 (44% to 92%); 70% and up: said 73%, hit 67% of 9 (33% to 89%). Overall said
+   63%, hit 57%. From 60% up it said 64% and hit 65% (40-22, +8.06 at 1 a bet): the whole gap is the C band.
+4. **Luck or skill (luck table, week 16 closed).** The board, no model: the Over won 57% on assists (the book's fair chance
+   49%), 57% on combined (50%), 45% on solo (50%). The level ran against combined and assists Unders and with assists Overs
+   and solo Unders.
+
+   | Kind | Picks | Hit | The whole board | Lift | Beat the close |
+   | --- | --- | --- | --- | --- | --- |
+   | Over assists | 20 | 65% | 57% | +8 | 83% |
+   | Under combined | 18 | 56% | 43% | +13 | 57% |
+   | Under solo | 42 | 55% | 55% | 0 | 42% |
+   | Under assists | 12 | 50% | 43% | +7 | 56% |
+
+   **At the board's own rates these 92 bets win about 47; they won 52.** Selection added about five wins, five points,
+   inside a week's shock (about 6.5). Assists Overs and combined Unders have lift, the close and the record on the same
+   side, on 20 and 18 bets of one week: things to watch, not evidence. Assists Unders have lift and lost money at their
+   prices. The solo Unders, nearly half the bets, hit exactly the board's rate: selection added nothing there. The close
+   itself is not read until open issue 12 is settled.
+5. **Conditions on trial (counted by hand from the Baseboard's picks): BB1 to BB3 and the watch, none at its count.**
+   - BB1: 92 of 150 decided, +1.85 at the stakes (bar -10), likely range 40% to 72% (bar: wholly under 55%). Running; at this
+     pace week 17 brings it to its count.
+   - BB2: 4 of 40 A picks, 2-2 (50%; bar 60%), behind B's 66%. Running.
+   - BB3: B 58 of 100, +15.4% a bet; **C 30 of 100, -23.3% a bet (bar -5% over 100)**. Running; C must make about +2.0 units
+     over its next 70 bets to clear its bar.
+   - The watch on B picks at under 70% of the snaps lately: 19 of 40, 13-6 (68%, 42% to 86%; bar 55%), +4.75 at 1 a bet; they
+     said 67%. Clark's three are in it. The other B picks 25-14 (64%).
+   - **BB4 (settings and calibration frozen; a refit with `tools/baseboard_study.py` "at the start of a season or after 300
+     new graded lines", settings chosen on the earliest season only): 393 new graded lines, so its count is reached.** It
+     is a permission, not a verdict: nothing in the record asks for a refit, and the new lines are one week. SL4 has the
+     same clause for the second opinion. A refit during BB1's count would mix two calibrations in one trial.
+6. **The misses (box score, snaps and plays faced from the stats feed, forecasts from the cards and Monday's
+   `data/cache/baseboard_feats.csv`).**
+   - **Monday's three were all blown (three or more over the line).** The miss from his expected count, split into plays and
+     share, then rate: Holland solo (8 against 3.1; +0.7, +4.2), Holland combined (10 against 5.0; +1.2, +3.8), McFadden
+     assists (1 against 4.2; +0.3, -3.5). **The rate was the larger part of all three;** why cannot be shown.
+   - The Giants' defence faced 57 plays against 53 forecast, the Lions' 40 against 49. Holland played 100% of the snaps
+     against 87%, McFadden 100% against 100%, Clark 54% against 55%.
+   - Clark's three wins: his share was right and his defence faced nine plays fewer. With the true plays and share his
+     combined number is 2.8 on a line of 4.5, so the fewer plays helped and did not decide.
+   - **The week's 40 losses: 15 within one tackle, 13 by two, 12 by three or more.** With the true plays and snap share in
+     the card's own sum, the count was already on the losing side for 18 of the 40, against 7 of the 52 wins: volume and
+     role explain about half of the losses, the rate the rest.
+   - Plays faced missed by 8.1 (root mean square, 27 teams with a pick; the plays model says 7.5) and by +0.6 on average: no
+     lean. Snap share: 11 of 63 players were 15 or more points from the forecast.
+7. **Open issues 1 to 6:** (1) +0.0027 on 393 lines, +1.85 on 40.5 staked; no information yet. (2) The Baseboard gives the
+   Over 48% on combined (book 50%, it won 56%), 44% on solo (50%, 44%) and 52% on assists (50%, 58%): right side of the book
+   on solo and assists, wrong on combined, which is where it trails. (3) B 38-20 over C 12-18; A 2-2. (4) Linemen: no bet on
+   Monday, 1-0 to date. (5) Next man up: no pick on Monday; nothing since Hansen. (6) Overs: all assists, 13-7.
+8. **What changed:** nothing; rule changes are the owner's. The daily's one protocol flag is unchanged (role shift "a
+   candidate again"; the full test of 2026-12-07 did not agree, P3). **For the owner:**
+   - (a) **Open issue 32(a), the defect, is still open:** a ruled-out player can still be a staked pick. It cost nothing in
+     week 16 (Monday's three players had no status). Week 17's statuses are still moving: the 10:16 UTC file lists 49 players
+     out and 2 doubtful, the scratch daily four hours later 5 and 6 (why is not in the data read here), so check the picks
+     against the list after Thursday's pulls.
+   - (b) **BB4's refit count is reached** (point 5): refit now, or leave the calibration alone until BB1 is read at 150.
+   - (c) C is the weak band, 70 bets from its bar; one week does not move the rule.
+   - (d) Rows for BB1 to BB3 and the low-share watch are still missing from the weekly log, and `rebuild.watches` in
+     results.json still counts the old H, E and S rules on the Baseboard's picks (it now reads "holds" and "read it now" on
+     two of them): not to be read (BB5).
+   - (e) **The alternate solo lines experiment (changelog 2026-12-27), settled on the official box score; nothing moved
+     from Monday's first look.** Legs graded 9.8 or better: 481 of 485 hit (99.2%; said 99.1%). The four misses are three
+     players of 106 player-sides (Byard twice, Watts, Dean), about one in 35: inside the one-in-thirty test, but narrowly
+     once a player counts once. By band the Unders hit 84% (said 84%), 72% (73%), 77% (64%) and 66% (54%) from 8.0 down to
+     5.0, the Overs 83% (83%), 72% (73%), 66% (64%) and 58% (55%). One week; the entry asks for a few.
+
+   Watch in week 17 (Ravens at Bengals, Thursday 7:15 pm; the rest Sunday): BB1 reaching 150; the first A picks since Sunday;
+   whether C keeps losing; combined, the one market where the Baseboard trails; and that no pick is on a player ruled out.
 
 **Friday to Sunday (written Monday 2026-12-28, 8:40 am MST). Fourteen games (three on Friday, two on Saturday, nine on
 Sunday); Monday's game (Giants at Lions) is added on Tuesday and has no pick yet. 45-31 (59%, likely range 42% to 75%):
