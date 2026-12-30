@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-29 10:16 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-30 10:17 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 18-6 (75%), +7.10 units, 0 pending.**
 
@@ -98,7 +98,7 @@ All plays by side: our hit rate against the share of every closing line on the b
 | 2026 wk 15 | Over | 8 | 38% | 52% | 52% of 432 lines | -14% | 80% | we picked badly |
 | 2026 wk 15 | Under | 35 | 49% | 60% | 45% of 432 lines | +4% | 42% | nothing added |
 | 2026 wk 16 | Over | 20 | 65% | 62% | 53% of 382 lines | +12% | 83% | we picked well |
-| 2026 wk 16 | Under | 72 | 54% | 63% | 50% of 382 lines | +4% | 48% | the market went our way |
+| 2026 wk 16 | Under | 72 | 54% | 63% | 50% of 382 lines | +5% | 48% | the market went our way |
 
 ## Parlays
 
@@ -165,10 +165,10 @@ The Baseboard's own calibrated chance (the one it picks on) on every closing lin
 
 | Weeks | Lines | Book | Baseboard | Baseboard better than the book by |
 | --- | --- | --- | --- | --- |
-| wk 16 | 393 | 0.6854 | 0.6827 | +0.0027 |
-| **All** | 393 | 0.6854 | 0.6827 | **+0.0027** |
+| wk 16 | 393 | 0.6874 | 0.6840 | +0.0034 |
+| **All** | 393 | 0.6874 | 0.6840 | **+0.0034** |
 
-By market: assists +0.0090 on 131 lines; combined -0.0066 on 131 lines; solo +0.0056 on 131 lines.
+By market: assists +0.0119 on 131 lines; combined -0.0066 on 131 lines; solo +0.0049 on 131 lines.
 
 ### The whole board, no model
 
@@ -345,7 +345,7 @@ Every closing line of the week: how often the Over won, against the chance the b
 | 2026 wk 15 | solo | 144 | 54% | 49% |
 | 2026 wk 16 | assists | 129 | 57% | 49% |
 | 2026 wk 16 | combined | 124 | 57% | 50% |
-| 2026 wk 16 | solo | 129 | 45% | 50% |
+| 2026 wk 16 | solo | 129 | 46% | 50% |
 
 ## Since the rebuild (2026 week 16 on)
 
