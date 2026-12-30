@@ -323,7 +323,15 @@ in-sample. The full write-up is Research round 11.
   B; re-open the role and second-opinion bars then.
 - **BB3. B 60%+, C 58% to 60%; stakes 1, 0.5, 0.25; no combined or solo Over** (as SL2's floor and SL3, re-tested on
   the Baseboard: C stays positive in two of three seasons and small). Revert: a band's live return below -5% over
-  100 of its picks.
+  100 of its picks. **C off since 2026-12-30 (BB6).**
+- **BB6. No C: a chance under 60% is not a pick** (`config.BASEBOARD["c_off"]`; the owner, 2026-12-30, after C went 12-18
+  in week 16). C was the weakest band in every test season: hit 52.6%, 60.3%, 55.7% (2024, 2025, 2026 weeks 1-15, refit
+  of 2026-12-30) when it said 59.0%; -1.8%, +14.1%, +4.3% a bet. Without it the rest hit 65.9%, 65.3%, 63.1% (from
+  62.5%, 63.9%, 60.9%), +15.6%, +15.8%, +11.2% on the units staked (from +13.1%, +15.5%, +10.1%); 14 fewer units over
+  the three seasons, the same 83% of weeks up. Week 16 without C: 40-22, +3.60 on 33.0 (as bet 52-40, +1.85 on 40.5).
+  No filter rescued C on all three seasons (rejected register). The line log still scores every line in the band.
+  **Revert** (C back at 0.25) if the 58% to 60% band, scored on the line log at DraftKings' price on the side the model
+  takes, returns above +5% a bet over its next 150 lines.
 - **BB4. Settings and calibration frozen** at the 2026-12-22 fit. Refit with `tools/baseboard_study.py` at the start
   of a season or after 300 new graded lines, choosing settings on the earliest season only.
 - **BB5. The records apart.** "Since the engine" closed at week 15 (`config.ENGINE_LIVE["last_week"]`) and holds the
@@ -568,6 +576,12 @@ in-sample. The full write-up is Research round 11.
 - **O-link. The transfer link carries each open bet's projection** (index 19 of the short form, rounded to a tenth; ignored on restore). Since 2026-11-19 (changelog), so the owner's IPTV player and TV app pace a bet where My board does. Revert: links too long to share.
 
 ## Rejected experiments register
+
+- **Rescuing the C band with a filter** (2026-12-30; the walk-forward's C picks of 2024, 2025, 2026 weeks 1-15, then
+  week 16 live): a settled role (+6.6%, +11.5%, +9.8% a bet against -13.0%, +26.0%, -1.8% without; but 7-12 in week 16),
+  the Slammer agreeing at 58%+ (+1.1%, +25.1%, +6.5% against -4.0%, +11.2%, +4.5%), combined and assists Unders only
+  (+6.6%, +9.2%, +0.2% for combined; assists Unders 10, 32 and 38 bets). None held in every season and week 16 together;
+  C was turned off instead (BB6). Re-open with a season of the band scored on the line log.
 
 Everything measured or tested and not adopted, one line each, so nothing is repeated by accident. The round or entry
 named in each line is in MODEL_LOG_ARCHIVE.md unless it is round 11 (below). Do not repeat one without new evidence
@@ -3427,6 +3441,26 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 ## Changelog
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
+
+### 2026-12-30 (the C grade is off: a 58% to 60% chance is no longer a pick; BB4's refit run and not needed)
+
+**What.** `config.BASEBOARD["c_off"] = True`: `baseboard.grade` gives no C, so a line at 58% to 60% is not a pick and
+its card says why. A and B are untouched (stakes 1 and 0.5, the same bars). The site's legend says C is not bet.
+**Why.** The owner, after week 16: "we need to rework the [C] picks because we had 30 picks and it was not good
+enough". C went 12-18 (40%) when it said 59%; B 38-20, A 2-2. A more reliable list of picks (vision 3).
+**Evidence.** (1) **BB4's refit**, allowed after 300 new graded lines (393): `tools/baseboard_study.py` with data
+through week 16. The calibration moved under 0.01 (combined 0.0046/0.4961 to 0.0074/0.4957, solo -0.1252/0.6227 to
+-0.1216/0.6308, assists 0.2178/0.7633 to 0.2227/0.7603); log-loss against the book 2024 0.6838/0.6787, 2025
+0.6859/0.6752, 2026 (now with week 16) 0.6844/0.6827. Not applied: nothing to gain, and BB1's count runs on one
+calibration. The chances are not what failed; the band is. (2) **C in the walk-forward** (decision BB6): the weakest
+band in every season, 52.6% / 60.3% / 55.7% against 59.0% said. Dropping it lifts the rest's hit rate 2 to 3 points and
+the return on the units staked 1 to 2 points, costs 14 units over three seasons (C's small profit), and leaves 83% of
+weeks up. (3) **Week 16 replayed** (exact, as only the band goes): 40-22 (64.5%), +3.60 on 33.0 at the stakes, +8.06 at
+1 a bet; as bet 52-40, +1.85 on 40.5. (4) Filters that might have kept C did not hold (rejected register). Smoke and
+browser tests pass (the smoke test's "no Stack line left unstaked" half is the old engine's and now reads only
+there; the grade check expects no C while it is off). A real daily in a scratch copy ran clean (week 17 has no lines
+yet, so the first board under the rule is Thursday's).
+**Revert if** the 58% to 60% band returns above +5% a bet over its next 150 lines on the line log (BB6).
 
 ### 2026-12-29, evening (NHL hits: a bet's stake can be set after it is added)
 

@@ -281,7 +281,8 @@ def grade(win, second_win, role_ok):
     bars = _P()["bars"]
     second = np.nan_to_num(np.asarray(second_win, float), nan=0.0)
     a = (np.asarray(win) >= bars["A"]) & (second >= _P()["second_min"]) & np.asarray(role_ok, bool)
-    return np.where(a, "A", np.where(win >= bars["B"], "B", np.where(win >= bars["C"], "C", "")))
+    c_bar = 9.0 if _P().get("c_off") else bars["C"]      # C off since 2026-12-30: the 58% to 60% band is not a pick
+    return np.where(a, "A", np.where(win >= bars["B"], "B", np.where(win >= c_bar, "C", "")))
 
 
 # ------------------------------------------------------------------ the week
@@ -412,6 +413,9 @@ def _reprice(b, state, feats):
                     txt += " Not an A: " + " and ".join(why_not) + "."
         elif gr[j] != "" and ev[j] <= 0:
             txt += " The chance is there but this price does not pay for it."
+        elif P.get("c_off") and bars["C"] <= win[j] < bars["B"]:
+            txt += (f" Not a pick: {bars['C']:.0%} to {bars['B']:.0%} was grade C, not bet since 2026-12-30 (the weakest band in "
+                    f"every test season, and 12-18 in week 16).")
 
         b.at[i, "why"] = txt
     b["lock_block"] = np.where(b.grade.astype(str) == "A", "", "not an A")

@@ -953,7 +953,7 @@ const baseboardParts = (bb, un, row) => {
       el("tbody", {},
         row("A", `${pct(b.A)} or more, a settled role (${ro.games}+ games, ${pct(ro.pct)}+ of snaps last game and lately, steady), and a second opinion: the Slammer's model gives the same side ${pct(bb.second ?? 0.62)} or more`, `${un.A} unit${un.A === 1 ? "" : "s"}. Hit 69%, 73% and 76% in 2024, 2025 and 2026 at DraftKings' closing prices, the model fitted only on earlier weeks: +17%, +24% and +28% a bet. About 5 a week. The locks come from here.`),
         row("B", `${pct(b.B)} or more`, `${un.B} units. Hit 66%, 65% and 61%: +17%, +15% and +9% a bet.`),
-        row("C", `${pct(b.C)} to ${pct(b.B)}`, `${un.C} units. Hit 53%, 61% and 56%: -2%, +16% and +5% a bet.`))),
+        row("C", `${pct(b.C)} to ${pct(b.B)}`, bb.c_off ? "Not bet since 2026-12-30. The weakest band in every test season (hit 53%, 61% and 56% when it said 59%) and 12-18 in week 16, so a chance under 60% is no longer a pick." : `${un.C} units. Hit 53%, 61% and 56%: -2%, +16% and +5% a bet.`))),
     el("p", {}, `All grades together: +14%, +17% and +12% on the units staked in the three test seasons; about 9 weeks in 10 finished up. No grade is a sure thing: even the A's lose about one in four. The Baseboard's own record counts from week ${wk} on the Track record tab; the old engine's record closed at week 15.`),
   ];
 };

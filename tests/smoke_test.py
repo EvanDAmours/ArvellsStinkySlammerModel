@@ -228,8 +228,8 @@ if _SL:                                    # the Baseboard (2026-12-22): its rul
         _f = pd.DataFrame(dict(games_prior=[10, 10, 10, 4], pct_exp=[0.95, 0.95, 0.7, 0.95], pct_sd=[0.03, 0.03, 0.03, 0.03], pct_l1=[0.95, 0.95, 0.7, 0.95]))
         _ro = _BBM.settled_role(_f)
         _g = _BBM.grade(np.array([0.70, 0.70, 0.70, 0.70]), np.array([0.70, 0.55, 0.70, 0.70]), _ro)
-        check(list(_ro) == [True, True, False, False] and list(_g) == ["A", "B", "B", "B"] and list(_BBM.grade(np.array([0.61, 0.59, 0.5]), np.array([0.9] * 3), np.array([True] * 3))) == ["B", "C", ""],
-              "Baseboard: an A needs the A chance, a settled role (games, snap share now and lately, steady) and the second opinion; without them it is a B")
+        check(list(_ro) == [True, True, False, False] and list(_g) == ["A", "B", "B", "B"] and list(_BBM.grade(np.array([0.61, 0.59, 0.5]), np.array([0.9] * 3), np.array([True] * 3))) == ["B", "" if C.BASEBOARD.get("c_off") else "C", ""],
+              "Baseboard: an A needs the A chance, a settled role (games, snap share now and lately, steady) and the second opinion; without them it is a B; 58% to 60% is a C only while C is on")
     # rule 0: the win chance never looks at the book. Move every price and the chance, the expected count and the side's
     # chance stay where they were; a shorter price can only cost a pick its place, never raise its grade
     _lw = O.latest_lines(C.SEASON, int(json.loads((tmp / "data/cache/model_state.json").read_text())["week"]))
@@ -538,10 +538,11 @@ _pm = np.clip([M.p_over(m, 1.2, 4.5) for m in _sv.proj_model], 0.02, 0.98); _lgt
 _bc, _bs = M.engine_betas("combined")[0], M.engine_betas("solo")[0]
 _ratio_solo = min(C.LINED_LEVEL["clip"][1], 1 + (10.0 - 5.0) / 5.0 * 1 / (1 + C.SHADOW["level_shrink"]))          # week 1's solo line came in at twice its projection
 # the Stack (decision H4): every Stack B is a solo Under scoring its points, priced so the win chance beats the price, graded B
-# and staked as one; with the rule on, the synthetic board has some
+# and staked as one; with the rule on, the synthetic board has some. The "none left unstaked" half is the old engine's: the
+# Baseboard makes no Stack picks and, since 2026-12-30, does not bet a 58% to 60% chance
 _SK = _E.get("stack") or {}
 _stks = [b for b in priced if b.get("stack_pick")]
-_left = [b for b in priced if _SK and C.market_kind(b["market"]) == "solo" and b["side"] == "Under" and b["tier"] != "pick" and (b.get("stack") or 0) >= _SK["min_points"]
+_left = [b for b in priced if _SK and not getattr(C, "BASEBOARD_ON", False) and C.market_kind(b["market"]) == "solo" and b["side"] == "Under" and b["tier"] != "pick" and (b.get("stack") or 0) >= _SK["min_points"]
          and b["ev"] >= 0 and not b.get("status") and b["n_prev"] >= C.MIN_GAMES_FOR_PICK and not b.get("misfit") and "next man up" not in str(b.get("why"))]
 check((not _SK and not _stks) or (all(C.market_kind(b["market"]) == "solo" and b["side"] == "Under" and b["tier"] == "pick" and b.get("grade") == "B" and b.get("stake")
                                       and (b.get("stack") or 0) >= _SK["min_points"] and b["ev"] >= -1e-9 and "the Stack:" in str(b.get("why")) for b in _stks) and not _left),

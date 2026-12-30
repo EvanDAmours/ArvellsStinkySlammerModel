@@ -339,6 +339,9 @@ BASEBOARD = dict(
     # out-of-sample calls of 2024 to 2026 (tools/baseboard_study.py, 2026-12-22)
     cal=dict(comb=(0.0046, 0.4961), solo=(-0.1252, 0.6227), ast=(0.2178, 0.7633)),
     bars=dict(A=0.62, B=0.60, C=0.58), second_min=0.62,   # an A also needs a settled role and the Slammer at second_min
+    # C off (the owner, 2026-12-30): a 58% to 60% chance is no longer a pick. It was the weakest band in every test season
+    # (hit 53%, 60%, 56% when it said 59%) and went 12-18 in week 16; the line log still scores every line in it
+    c_off=True,
     a_role=dict(games=8, pct=0.8, pct_sd=0.12),   # a settled role: 8 earlier games, 80%+ of snaps lately and last game, steady
     sides={("comb", "Under"), ("solo", "Under"), ("ast", "Over"), ("ast", "Under")},
 )
