@@ -454,7 +454,7 @@ document.getElementById("hub-nfl").addEventListener("click", () => { document.ge
   </section>
 
   <section id="alt" hidden>
-    <p class="note">The model's own solo-tackle lines: every line from 0.5 to 12.5 for each defender, graded 5.0 (a coin flip) to 10.0 (98% or more). Stake's "Tackles" is solo tackles. <b>Pay up to</b> is the longest price a leg is worth: any price from there toward even money is value.</p>
+    <p class="note">The model's own solo-tackle lines: every line from 0.5 to 12.5 for each defender, graded 5.0 (a coin flip) to 10.0 (98% or more). Stake's "Tackles" is solo tackles. <b>Pay up to</b> is the longest price a leg is worth: any price from there toward even money is value. The tickets string together Unders the books price -150 to -700 that the model makes worth more, one a game; never the -5000 legs.</p>
     <div id="alt-top"></div>
     <div class="controls"><input type="search" id="alt-q" placeholder="Search player or team" aria-label="Search alternate lines by player or team"></div>
     <div id="alt-all"></div>
@@ -1172,43 +1172,48 @@ function altToDraft(l) {
   PARLAY_DRAFT.legs.push(altBoardLeg(l)); DIRTY.add("mine");
   flashNote(`${altLegLabel(l)} added to the parlay on My board (${PARLAY_DRAFT.legs.length} leg${PARLAY_DRAFT.legs.length === 1 ? "" : "s"}).`);
 }
-function altParlayCard(par, open) {
-  const n = par.legs.length, priceIn = el("input", { type: "text", inputmode: "text", placeholder: "e.g. -150", "aria-label": "Stake's price for this parlay", class: "price-in" });
+const altPrice = (l) => l.price == null ? "" : el("span", { class: "alt-who" }, odds(l.price), el("small", { class: "muted" }, /est/.test(l.src || "") ? "≈ DK ladder" : (l.src || "")));
+function altTicketCard(t, open) {
+  const n = t.legs.length, priceIn = el("input", { type: "text", inputmode: "text", placeholder: `e.g. ${odds(t.price)}`, "aria-label": `Stake's price for the ${t.title}`, class: "price-in" });
   const verdict = el("span", { class: "alt-verdict" });
   const judge = () => { const o = parseOdds(priceIn.value), dec = toDec(o); if (!dec) { verdict.textContent = ""; return; }
-    const ev = par.p * dec - 1; verdict.replaceChildren(el("b", { class: ev >= 0 ? "pos" : "neg" }, ev >= 0 ? `value: ${signedPct(ev)} a bet` : `too short: ${signedPct(ev)} a bet`)); };
+    const ev = t.p * dec - 1; verdict.replaceChildren(el("b", { class: ev >= 0 ? "pos" : "neg" }, ev >= 0 ? `value: ${signedPct(ev)} a bet` : `too short: ${signedPct(ev)} a bet`)); };
   priceIn.addEventListener("input", judge);
   const track = el("button", { type: "button", class: "add" }, "Track on My board");
-  track.onclick = () => { const o = parseOdds(priceIn.value); addParlay({ legs: par.legs.map(altBoardLeg), odds: o ?? par.fair, stake: null, book: "Stake" }); DIRTY.add("mine");
-    flashNote(`Parlay of the day added to My board${o == null ? " at its fair price; set Stake's price and your stake there" : ""}.`); };
-  const res = par.result ? el("b", { class: par.result === "Win" ? "pos" : "neg" }, par.result === "Win" ? " WON" : " LOST") : "";
+  track.onclick = () => { const o = parseOdds(priceIn.value); addParlay({ legs: t.legs.map(altBoardLeg), odds: o ?? t.price, stake: null, book: "Stake" }); DIRTY.add("mine");
+    flashNote(`${t.title} added to My board${o == null ? ` at ${odds(t.price)}; set Stake's price and your stake there` : ""}.`); };
+  const res = t.result ? el("b", { class: t.result === "Win" ? "pos" : "neg" }, t.result === "Win" ? " WON" : " LOST") : "";
   return el("div", { class: "alt-par" },
-    el("h4", {}, `${open ? "Parlay of the day" : "Parlay"} · ${altDay(par.day)} · ${n} leg${n === 1 ? "" : "s"}`, res),
-    el("div", { class: "scroll" }, table([["Player"], ["Line"], ["Kick", "alt-wide"], ["Expects", "alt-wide"], ["Grade"], ["Chance"], ["Pay up to"], ...(open ? [] : [["Result"]])],
-      par.legs.map((l) => [altWho(l), altLine(l), altKick(l.kickoff), num(l.mu), num(l.grade), pct(l.p), odds(l.fair),
+    el("h4", {}, `${t.title} · ${altDay(t.day)}`, res),
+    el("div", { class: "scroll" }, table([["Player"], ["Line"], ["Price"], ["Chance"], ["Edge"], ["Pay up to", "alt-wide"], ["Kick", "alt-wide"], ...(open ? [] : [["Result"]])],
+      t.legs.map((l) => [altWho(l), altLine(l), altPrice(l), pct(l.p), el("b", { class: "pos" }, signedPct(l.edge)), odds(l.fair), altKick(l.kickoff),
         ...(open ? [] : [l.actual == null ? "" : el("span", { class: l.win ? "pos" : "neg" }, `${num(l.actual, 0)} · ${l.win ? "won" : "lost"}`)])]))),
-    el("p", {}, `All ${n} together: `, el("b", {}, pct(par.p)), ...(par.fair != null ? [" · worth ", el("b", {}, odds(par.fair)), " or better"] : []), "."),
+    el("p", {}, `${n} legs together: `, el("b", {}, odds(t.price)), ` at these prices, a `, el("b", {}, pct(t.p)), ` chance (${signedPct(t.ev)} a bet); worth taking at `, el("b", {}, odds(t.fair)), " or longer."),
     open ? el("div", { class: "alt-price" }, "Stake's price ", priceIn, " ", verdict, " ", track) : null);
 }
 function renderAlt() {
   const top = $("#alt-top"); top.replaceChildren();
   const A = DATA.alt;
   if (!A || !(A.players || []).length) { top.append(el("div", { class: "empty" }, "No alternate lines yet: they are built each morning for the week's games still to play.")); $("#alt-all").replaceChildren(); return; }
-  if (A.parlay) top.append(altParlayCard(A.parlay, !A.parlay.result && (A.parlay.legs || []).every((l) => new Date(l.kickoff) > new Date())));
-  else top.append(el("p", { class: "muted" }, "No parlay of the day: no slate day ahead this week has two or more games."));
-  const past = (A.parlays || []).filter((x) => !A.parlay || x.day !== A.parlay.day);
-  if (past.length) top.append(more(`This week's other parlays (${past.length})`, ...past.map((x) => altParlayCard(x, false))));
+  const T = A.settings?.tickets || {}, now = new Date();
+  const open = (A.tickets || []).filter((t) => !t.result && t.legs.every((l) => new Date(l.kickoff) > now));
+  if (open.length) open.forEach((t) => top.append(altTicketCard(t, true)));
+  else top.append(el("p", { class: "muted" }, !A.priced ? "No tickets yet: they need the books' alternate prices, which come with the next odds pull." : "No ticket for the next slate day: not enough value legs in separate games."));
+  const past = [...(A.past || []), ...(A.tickets || []).filter((t) => !open.includes(t))];
+  if (past.length) top.append(more(`This week's earlier tickets (${past.length})`, ...past.map((x) => altTicketCard(x, false))));
   const r = A.record;
-  if (r && r.legs) top.append(el("p", { class: "alt-rec" }, `Near-sure legs to date: `, el("b", {}, `${r.won} of ${r.legs}`), ` hit (${pct(r.hit)}; said ${pct(r.said)})`,
-    ...(r.parlays ? [` · parlays of the day: `, el("b", {}, `${r.parlays_won} of ${r.parlays}`), ` (said ${pct(r.parlays_said)})`] : []), "."));
-  const open = (A.legs || []).filter((l) => new Date(l.kickoff) > new Date());
-  const legTable = (ls) => el("div", { class: "scroll" }, table([["Player"], ["Line"], ["Kick", "alt-wide"], ["Expects", "alt-wide"], ["Grade"], ["Chance"], ["Pay up to"], [""]],
+  if (r && r.legs) top.append(el("p", { class: "alt-rec" }, `Value legs to date: `, el("b", {}, `${r.won} of ${r.legs}`), ` hit (${pct(r.hit)}; said ${pct(r.said)}), `, el("b", { class: r.units >= 0 ? "pos" : "neg" }, `${r.units >= 0 ? "+" : ""}${num(r.units, 2)}u`), " at 1 a leg",
+    ...Object.entries(r.tickets || {}).map(([k, v]) => [` · ${T[k]?.title || k}: `, el("b", {}, `${v.won} of ${v.n}`), ` (said ${pct(v.said)}, ${v.units >= 0 ? "+" : ""}${num(v.units, 2)}u)`]).flat(), "."));
+  const legs = (A.legs || []).filter((l) => new Date(l.kickoff) > now);
+  const legTable = (ls) => el("div", { class: "scroll" }, table([["Player"], ["Line"], ["Price"], ["Chance"], ["Edge"], ["Pay up to", "alt-wide"], ["Kick", "alt-wide"], [""]],
     ls.map((l) => { const b = el("button", { type: "button", class: "add", "aria-label": `Add ${l.player} to the parlay` }, "+"); b.onclick = () => altToDraft(l);
-      return [altWho(l), altLine(l), altKick(l.kickoff), num(l.mu), num(l.grade), pct(l.p), odds(l.fair), b]; })));
-  const days = [...new Set(open.map((l) => l.day))].sort();
-  if (days.length) top.append(section("Near-sure legs", `Grade ${num(A.settings?.legs_min ?? 9.8)}+, a settled role, the Under nearest each player's expected count. One leg per game in a parlay: a busy game sinks every Under in it at once. + adds a leg to the parlay on My board.`,
-    el("h4", {}, altDay(days[0])), legTable(open.filter((l) => l.day === days[0])),
-    ...days.slice(1).map((d) => { const ls = open.filter((l) => l.day === d); return more(`${altDay(d)} (${ls.length} leg${ls.length === 1 ? "" : "s"})`, legTable(ls)); })));
+      return [altWho(l), altLine(l), altPrice(l), pct(l.p), el("b", { class: "pos" }, signedPct(l.edge)), odds(l.fair), altKick(l.kickoff), b]; })));
+  const days = [...new Set(legs.map((l) => l.day))].sort();
+  const bandTxt = Object.values(T).map((x) => `${x.title.toLowerCase()} legs priced ${odds(x.hi)} to ${odds(x.lo)}`).join(", ");
+  if (days.length) top.append(section("Value legs", `Unders the model makes worth ${pct(A.settings?.edge_min ?? 0.05)} or more above their price, settled roles only: ${bandTxt}. The legs a book prices at -5000 are not here: they add almost nothing to a ticket. Prices marked ≈ are read off DraftKings' alternate ladder; check Stake's against Pay up to. + adds a leg to the parlay on My board.`,
+    el("h4", {}, altDay(days[0])), legTable(legs.filter((l) => l.day === days[0])),
+    ...days.slice(1).map((d) => { const ls = legs.filter((l) => l.day === d); return more(`${altDay(d)} (${ls.length} leg${ls.length === 1 ? "" : "s"})`, legTable(ls)); })));
+  else if (A.priced) top.append(el("p", { class: "muted" }, "No value legs in the games still to play."));
   renderAltAll();
 }
 function renderAltAll() {
@@ -1226,15 +1231,18 @@ function renderAltAll() {
     const btn = el("button", { type: "button", class: "rm", "aria-expanded": "false" }, "Ladder");
     const tr = el("tr", {}, el("td", {}, altWho(p, !p.settled)), el("td", { class: "alt-wide" }, altKick(p.kickoff)), el("td", {}, num(p.mu)), el("td", { class: "alt-wide" }, pct(p.share)),
       el("td", {}, tight(p, "Under", 9.5)), el("td", {}, tight(p, "Under", 9.0)), el("td", { class: "alt-wide" }, tight(p, "Under", 8.0)), el("td", { class: "alt-wide" }, tight(p, "Over", 9.0)), el("td", {}, btn));
-    const sub = el("tr", { class: "alt-sub", hidden: "" }, el("td", { colspan: "9" }, el("div", { class: "scroll" }, table([["Line"], ["Grade"], ["Chance"], ["Pay up to"], ["DraftKings", "alt-wide"], [""]],
+    const sub = el("tr", { class: "alt-sub", hidden: "" }, el("td", { colspan: "9" }, el("div", { class: "scroll" }, table([["Line"], ["Grade"], ["Chance"], ["Pay up to"], ["Price"], ["Edge", "alt-wide"], [""]],
       shown(p.rungs).map((r) => { const b = el("button", { type: "button", class: "add", "aria-label": `Add ${p.player} ${r.side} ${r.line} to the parlay` }, "+");
         b.onclick = () => altToDraft({ ...r, player: p.player, team: p.team, opp: p.opp, player_id: p.player_id, kickoff: p.kickoff, mu: p.mu });
-        return [`${r.side} ${num(r.line)}`, el("b", {}, num(r.grade)), pct(r.p), odds(r.fair), r.dk == null ? "" : odds(r.dk) + (toDec(r.dk) && r.p * toDec(r.dk) > 1 ? " ✓" : ""), b]; })))));
+        const pr = r.side === "Under" ? r.price : r.dk, ed = r.side === "Under" ? r.edge : (pr == null ? null : r.p * toDec(pr) - 1);
+        const good = r.side === "Under" && ed != null && ed >= (DATA.alt.settings?.edge_min ?? 0.05);
+        return [`${r.side} ${num(r.line)}`, el("b", {}, num(r.grade)), pct(r.p), odds(r.fair), pr == null ? "" : `${r.side === "Under" && /est/.test(r.src || "") ? "≈" : ""}${odds(pr)}${good ? " ✓" : ""}`,
+          ed == null ? "" : el("span", { class: good ? "pos" : "muted" }, signedPct(ed)), b]; })))));
     btn.onclick = () => { const o = sub.hidden; sub.hidden = !o; btn.setAttribute("aria-expanded", String(o)); };
     tb.append(tr, sub);
   }
   t.append(tb);
-  box.append(el("p", { class: "muted" }, `${rows.length} defenders with 60%+ of the snaps expected, games still to play. * a role that is not settled: its grade stops at ${num(DATA.alt.settings?.cap ?? 9.4)}. DraftKings sells Overs only on its ladder; ✓ where its price is worth the chance.`),
+  box.append(el("p", { class: "muted" }, `${rows.length} defenders with 60%+ of the snaps expected, games still to play. * a role that is not settled: its grade stops at ${num(DATA.alt.settings?.cap ?? 9.4)}. Price: an Under's from a book that posts the line, or ≈ the complement of DraftKings' alternate Over with a margin added; an Over's is DraftKings' own. ✓ an Under worth ${pct(DATA.alt.settings?.edge_min ?? 0.05)} more than its price. Overs are shown, never picked: DraftKings prices its alternate Overs too high, and they lost in every test.`),
     el("div", { class: "scroll" }, t));
 }
 
@@ -3383,7 +3391,7 @@ function glossTerms() {
       ["Unit", "A fixed stake the record is kept in, so a bettor with a $10 unit and one with a $100 unit read the same page. Every pick carries its own suggested stake in units (see Stake, slate sizing); 'Units, 1 per bet' is the record if every pick were one unit."],
       ["Hit rate", "Wins divided by wins plus losses (pushes and voids left out). The break-even hit rate at −110 is 52.4%, so a 55% hit rate on −110 prices is a profit and a 51% one is a loss."],
       ["Return per bet (ROI)", "Units won or lost divided by bets made. +5% means five cents of profit for every dollar staked over the sample. The best sustained numbers in any market are single digits."],
-      ["Alt lines, near-sure leg, parlay of the day", "The Alt lines tab grades every solo-tackle line from 0.5 to 12.5 for each defender: 5.0 is a coin flip, 10.0 a 98% chance or more. The chance comes from the model's expected count and its spread, calibrated on every past line from 2024 on and tested on seasons it was not fitted on. A near-sure leg is an Under graded 9.8 or more for a player whose role is settled, at the line nearest his expected count. The parlay of the day takes one such leg from each game of the next slate day (the surest five), because a game with more plays than expected sinks every Under in it at once. Pay up to is the longest price a leg or parlay is worth; a shorter price than that is not worth taking, however safe the leg. The legs are recorded at kickoff and graded on the official solo count."],
+      ["Alt lines, value leg, ticket", "The Alt lines tab grades every solo-tackle line from 0.5 to 12.5 for each defender: 5.0 is a coin flip, 10.0 a 98% chance or more. The chance comes from the model's expected count and its spread, calibrated on every past line from 2024 on and tested on seasons it was not fitted on. A value leg is an Under, for a player whose role is settled, that the model makes worth 5% or more above its price: a book's own price where one posts the line, else the complement of DraftKings' alternate Over with a margin added. The tickets take value legs from separate games of the next slate day, the largest edges first: the Steady three (three legs priced -300 to -700, about +100) and the Value two (two legs priced -150 to -250, about +150). Legs priced at -1000 and shorter never go in: five of them barely make a ticket. Pay up to is the longest price a leg or ticket is worth. The legs are recorded at kickoff at their price and graded on the official solo count."],
       ["Parlay, same-game parlay", "Two or more legs that must all win; the payout multiplies the decimal odds, so the price is long and the chance is the product of the legs' chances (two 60% legs together hit 36%). A same-game parlay has legs from one game: the book prices it itself, under the product when the legs move together, and restricts which markets can go in one, which is why the site's parlay is two combined-tackle legs and why its odds are marked as an estimate when both legs share a game. Every leg must be a pick in its own right."],
       ["Slip link", "The 'Bet at DraftKings' links on a pick or parlay open the book's app with that selection already on the slip. theScore Bet has no slip link: its lines come from the US theScore Bet feed (the former ESPN BET), whose links the Alberta app cannot open, so find the player in the app by hand, and check the price there, since the Alberta book can price differently. Prices there can differ from the ones pulled here; the pick stands on the price shown on the site."]]],
     ["The projection", [

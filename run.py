@@ -969,7 +969,10 @@ def cmd_odds(hours=None, auto=False):
     rows, credits = O.pull(keys, markets=rule["markets"], **pull_kw)
     numeric = [c for c in credits.values() if isinstance(c, (int, float))]
     remaining = int(sum(numeric)) if numeric else next(iter(credits.values()), None)
+    alt = [r for r in rows if str(r.get("market", "")).endswith("_alternate")]       # the alternate ladder is the Alt lines tab's price, not a board line
+    rows = [r for r in rows if not str(r.get("market", "")).endswith("_alternate")]
     O.save_snapshot(rows, C.SEASON, week)
+    O.save_snapshot(alt, C.SEASON, week, root=Path("data/odds_alt"))
     if auto:
         log_pull(pulled_key, skipped=skipped_keys, games=len({r.get("event_id") for r in rows}) if rows else 0)
     lines = O.upcoming_only(O.latest_lines(C.SEASON, week))
@@ -992,7 +995,7 @@ def cmd_odds(hours=None, auto=False):
     _json(SITE / "bets.json", records(bets))
     write_week_lines(P, C.SEASON, week)
     write_alt_lines(P, week)
-    print(f"odds: {len(rows)} prices pulled, {len(lines)} current lines, {n_new} new picks logged, credits left {remaining}")
+    print(f"odds: {len(rows)} prices pulled (and {len(alt)} alternate rungs), {len(lines)} current lines, {n_new} new picks logged, credits left {remaining}")
 
 
 def _budget_public(budget):
@@ -1078,9 +1081,8 @@ def write_alt_lines(P, week, pw=None):
             AL.grade_legs(pw)
         B = AL.build(C.SEASON, week, games, out_status=st)
         _json(SITE / "altlines.json", B)
-        par = B["parlay"]
-        print(f"alt lines: {len(B['players'])} defenders, {len(B['legs'])} near-sure legs, parlay of the day: "
-              + (f"{len(par['legs'])} legs at {par['p']:.0%}" if par else "none"))
+        print(f"alt lines: {len(B['players'])} defenders, {'priced' if B['priced'] else 'no prices yet'}, {len(B['legs'])} value legs, tickets: "
+              + (", ".join(f"{t['title']} {t['price']:+d} at {t['p']:.0%}" for t in B["tickets"]) or "none"))
     except Exception as e:  # noqa: BLE001
         print(f"alt lines skipped ({type(e).__name__}: {e})")
 

@@ -145,36 +145,39 @@ def run_width(browser, name, width):
         pg.wait_for_timeout(250)
         probe(f"#{t}", f"tab '{t}' with every dropdown open", prose=t == "patch")
 
-    # ---- Alt lines: the parlay of the day with a price box, the near-sure legs, a ladder opened, a leg sent to My board's
+    # ---- Alt lines: a ticket with a price box, the value legs, a ladder opened with its prices, a leg sent to My board's
     # parlay at the alternate line's own chance (games ahead are made up here: the synthetic week is in the past)
     alt = pg.evaluate("""(() => {
-      const k1 = new Date(Date.now() + 26 * 3600e3).toISOString(), k2 = new Date(Date.now() + 29 * 3600e3).toISOString(), day = k1.slice(0, 10);
-      const rung = (side, line, p, grade, fair) => ({ side, line, p, grade, fair, dk: null });
-      const leg = (player, team, opp, kickoff, game, line, p, mu) => ({ player, player_id: player, team, opp, kickoff, day, game, side: "Under", line, p, grade: 9.9, fair: -Math.round(100 * p / (1 - p)), mu });
-      DATA.alt = { players: [
+      const k1 = new Date(Date.now() + 26 * 3600e3).toISOString(), k2 = new Date(Date.now() + 29 * 3600e3).toISOString(), k3 = new Date(Date.now() + 30 * 3600e3).toISOString(), day = k1.slice(0, 10);
+      const rung = (side, line, p, grade, fair, price, edge) => ({ side, line, p, grade, fair, price, src: price == null ? null : "DraftKings ladder (est.)", edge, dk: side === "Over" ? -400 : null });
+      const leg = (player, team, opp, kickoff, game, line, p, price, edge, band) => ({ player, player_id: player, team, opp, kickoff, day, game, side: "Under", line, p, grade: 9.0, fair: -Math.round(100 * p / (1 - p)), mu: 3.5, price, src: "DraftKings ladder (est.)", edge, band });
+      const L = [leg("Alt Linebacker", "GB", "MIN", k1, "g1", 6.5, 0.9, -400, 0.125, "steady"), leg("Alt Safety", "DAL", "NYG", k2, "g2", 5.5, 0.88, -350, 0.131, "steady"), leg("Alt Corner", "SF", "SEA", k3, "g3", 4.5, 0.86, -320, 0.129, "steady")];
+      DATA.alt = { priced: true, players: [
           { player: "Alt Linebacker", player_id: "Alt Linebacker", team: "GB", opp: "MIN", group: "LB", kickoff: k1, game: "g1", mu: 4.1, share: 0.98, settled: true,
-            rungs: [rung("Under", 6.5, 0.9, 9.2, -900), rung("Under", 8.5, 0.985, 10, -6567), rung("Over", 2.5, 0.8, 8.1, -400)] },
+            rungs: [rung("Under", 6.5, 0.9, 9.2, -900, -400, 0.125), rung("Under", 8.5, 0.985, 10, -6567, -5000, 0.005), rung("Over", 2.5, 0.8, 8.1, -400, null, null)] },
           { player: "Alt Safety", player_id: "Alt Safety", team: "DAL", opp: "NYG", group: "DB", kickoff: k2, game: "g2", mu: 3.2, share: 0.9, settled: false,
-            rungs: [rung("Under", 6.5, 0.97, 9.4, -3233)] }],
-        legs: [leg("Alt Linebacker", "GB", "MIN", k1, "g1", 8.5, 0.985, 4.1), leg("Alt Safety", "DAL", "NYG", k2, "g2", 7.5, 0.975, 3.2)],
-        parlay: { day, legs: [leg("Alt Linebacker", "GB", "MIN", k1, "g1", 8.5, 0.985, 4.1), leg("Alt Safety", "DAL", "NYG", k2, "g2", 7.5, 0.975, 3.2)], p: 0.9604, fair: -2425 },
-        parlays: [], record: { legs: 40, won: 39, said: 0.97, hit: 0.975, parlays: 6, parlays_won: 6, parlays_said: 0.88 }, settings: { ten: 0.98, cap: 9.4, legs_min: 9.8 } };
+            rungs: [rung("Under", 6.5, 0.97, 9.4, -3233, null, null)] }],
+        legs: L, tickets: [{ kind: "steady", title: "Steady three", day, legs: L, p: 0.6811, price: 120, dec: 2.2, ev: 0.498, fair: 47 }], past: [],
+        record: { legs: 40, won: 34, said: 0.85, hit: 0.85, units: 3.2, tickets: { steady: { n: 6, won: 4, said: 0.7, units: 1.5 } } },
+        settings: { ten: 0.98, cap: 9.4, edge_min: 0.05, tickets: { steady: { title: "Steady three", lo: -700, hi: -300, legs: 3 }, value: { title: "Value two", lo: -250, hi: -150, legs: 2 } } } };
       renderAlt();
       const s = document.querySelector('#alt'), par = s.querySelector('.alt-par');
-      const inp = par.querySelector('.price-in'); inp.value = '-1500'; inp.dispatchEvent(new Event('input'));
-      const v1 = par.querySelector('.alt-verdict').textContent; inp.value = '-5000'; inp.dispatchEvent(new Event('input'));
+      const inp = par.querySelector('.price-in'); inp.value = '+110'; inp.dispatchEvent(new Event('input'));
+      const v1 = par.querySelector('.alt-verdict').textContent; inp.value = '-250'; inp.dispatchEvent(new Event('input'));
       const v2 = par.querySelector('.alt-verdict').textContent;
       const lad = s.querySelector('#alt-all tbody tr button.rm'); lad.click();
-      const sub = s.querySelector('#alt-all tr.alt-sub'); const open = !sub.hidden;
+      const sub = s.querySelector('#alt-all tr.alt-sub'); const open = !sub.hidden, ticks = sub.innerText.split('✓').length - 1;
       PARLAY_DRAFT.legs.length = 0;
       sub.querySelector('button.add').click();
       const d = PARLAY_DRAFT.legs[0], c = d && legChance(d);
-      return { h: par.querySelector('h4').textContent, v1, v2, open, rows: s.querySelectorAll('#alt-all table.alt-table > tbody > tr:not(.alt-sub)').length, star: s.querySelector('#alt-all').innerText.includes('Alt Safety *'),
-               rec: (s.querySelector('.alt-rec') || {}).textContent || '', leg: d && { player: d.player, side: d.side, line: d.line, market: d.market }, how: c && c.how, p: c && c.p };
+      return { h: par.querySelector('h4').textContent, v1, v2, open, ticks, rows: s.querySelectorAll('#alt-all table.alt-table > tbody > tr:not(.alt-sub)').length, star: s.querySelector('#alt-all').innerText.includes('Alt Safety *'),
+               rec: (s.querySelector('.alt-rec') || {}).textContent || '', total: par.innerText.includes('+120'), legsShown: s.querySelectorAll('section.section table tbody tr').length,
+               leg: d && { player: d.player, side: d.side, line: d.line, market: d.market }, how: c && c.how, p: c && c.p };
     })()""")
-    check(alt["h"].startswith("Parlay of the day") and alt["v1"].startswith("value") and alt["v2"].startswith("too short") and alt["open"] and alt["rows"] == 2 and alt["star"] and "39 of 40" in alt["rec"]
+    check(alt["h"].startswith("Steady three") and alt["total"] and alt["v1"].startswith("value") and alt["v2"].startswith("too short") and alt["open"] and alt["ticks"] == 1 and alt["rows"] == 2 and alt["star"]
+          and "34 of 40" in alt["rec"] and "+3.20u" in alt["rec"] and "Steady three: 4 of 6" in alt["rec"] and alt["legsShown"] == 3
           and alt["leg"] == {"player": "Alt Linebacker", "side": "Under", "line": 6.5, "market": "player_solo_tackles"} and alt["how"] == "alt" and abs(alt["p"] - 0.9) < 1e-9,
-          f"the Alt lines tab shows the parlay of the day with a price check, a ladder that opens, and sends a leg to the parlay at the alternate line's chance {at} ({alt})")
+          f"the Alt lines tab shows a ticket with its price and a price check, the value legs, a ladder with prices that marks the value rung, and sends a leg to the parlay at the alternate line's chance {at} ({alt})")
     pg.click('nav button[data-tab="alt"]')
     pg.wait_for_timeout(250)
     probe("#alt", "the Alt lines tab with a ladder open")

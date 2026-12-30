@@ -4,7 +4,7 @@ HISTORY_SEASONS = [2023, 2024, 2025]   # used for priors, stat crews and the bac
 
 # --- odds feed (The Odds API) ---
 ODDS_SPORT = "americanfootball_nfl"
-ODDS_MARKETS = ["player_tackles_assists", "player_solo_tackles", "player_assists"]   # assists added 2026-11-03 (scoping, research round 8): +1 credit per game
+ODDS_MARKETS = ["player_tackles_assists", "player_solo_tackles", "player_assists", "player_solo_tackles_alternate"]   # assists added 2026-11-03 (scoping, research round 8): +1 credit per game; DraftKings' alternate solo ladder 2026-12-30 (the Alt lines tab's prices, saved apart in data/odds_alt): +1
 ASSIST_MARKET = "player_assists"
 LOCK_MARKETS = ("player_solo_tackles", "player_tackles_assists")   # assists are a trial market: never a lock, an A or a parlay leg until their record earns it
 A_GRADE_MARKETS = LOCK_MARKETS
@@ -353,8 +353,16 @@ ALTLINES = dict(
     cal=dict(Under=[-1.0066, 4.5834, -3.6358, -0.157, -1.4865], Over=[0.6177, -1.0764, 2.1177, 0.1036, 1.7211]),   # fitted 2026-12-30 on 2024 to 2026 week 16
     ten=0.98, unsettled_cap=9.4,    # a role that is not settled cannot reach 10
     min_share=0.6,                  # defenders expected on 60%+ of the snaps: those a book posts a line on
-    leg_min=9.8, max_cushion=5.0,   # a near-sure leg: grade 9.8+, a settled role, the line at most five over his expected count
-    parlay_legs=5,                  # the parlay of the day: one leg per game, the surest five
+    # Value legs and tickets (the owner, 2026-12-30: "string together a couple -400s ... instead of a ton of -5000 picks";
+    # decision AL1). The price of an alternate Under: a book's own where one posts the line, else the complement of
+    # DraftKings' alternate Over (pulled with the regular lines) with `under_margin` added. A value leg: a settled role and
+    # the model's chance worth edge_min more than the price. A ticket: the next slate day, one leg a game, the largest
+    # edges, every leg priced inside its band (American odds, lo exclusive); walk-forward 2025 and 2026 weeks 9 and 16.
+    under_margin=0.05, edge_min=0.05,
+    tickets=dict(
+        steady=dict(title="Steady three", lo=-700, hi=-300, legs=3),   # about +107; won 11 of 15 test weeks (said 72%)
+        value=dict(title="Value two", lo=-250, hi=-150, legs=2),       # about +150; won 11 of 15 test weeks (said 64%)
+    ),
 )
 if BASEBOARD_ON:                             # the Slammer still trains every day, as the A grade's second opinion; the picks are the Baseboard's
     LOCK_MIN_SCORE = 100 * BASEBOARD["bars"]["A"]

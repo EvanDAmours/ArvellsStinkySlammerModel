@@ -155,6 +155,13 @@ def fake_odds_rows():
                              over_odds=-105, under_odds=-120, book_update=start,
                              over_link=f"https://example.test/DraftKings/{r.team}/{norm_name(r.player)}/solo/over", under_link=f"https://example.test/DraftKings/{r.team}/{norm_name(r.player)}/solo/under",
                              over_sid=f"so-{r.team}-{i}", under_sid=f"su-{r.team}-{i}"))
+        # DraftKings' alternate solo ladder (Over only, "N+ tackles") for the first twenty: the Alt lines tab's prices
+        if i < 20:
+            for k in range(1, 9):
+                imp = float(np.clip(1 / (1 + np.exp((k + 0.5 - r.season_avg * 0.66) * 1.1)) + 0.04, 0.03, 0.97))
+                rows.append(dict(event_id=f"E{r.team}", commence_time=start, home_team=TEAM_NAMES.get(r.team), away_team=TEAM_NAMES.get(r.opp_team),
+                                 book="DraftKings", market="player_solo_tackles_alternate", player=r.player, line=k + 0.5,
+                                 over_odds=int(-round(100 * imp / (1 - imp)) if imp >= 0.5 else round(100 * (1 - imp) / imp)), under_odds=None, book_update=start))
     return rows
 
 

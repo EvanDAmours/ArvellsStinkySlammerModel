@@ -361,16 +361,22 @@ check((len(pj) == 0 and not any(b.get("parlay") for b in bets)) if _no_comb_pick
 _wl = json.loads((tmp / "docs/data/lines_week.json").read_text())
 check(len(_wl) >= len(bets) and all({"player", "market", "line", "book", "commence_time"} <= set(r) for r in _wl), f"every line pulled this week written for My board ({len(_wl)} lines)")
 check(all(q.get("finished") is False for q in pj) and json.loads((tmp / "docs/data/meta.json").read_text()).get("next_pull"), "open parlays flagged as not finished and the next pull time published")
-# alternate solo lines (2026-12-30): every defender's ladder, the near-sure legs, one parlay a slate day fixed at its first
-# kickoff, the legs logged and graded on the official solo count
+# alternate solo lines (2026-12-30): every defender's ladder with its prices; the value legs (an edge at the price, settled
+# roles); the tickets (one leg a game, every leg inside its band, chosen by edge), fixed at the day's first kickoff; the
+# legs logged and graded on the official solo count; DraftKings' ladder saved apart from the board's lines
 from pipeline import altlines as _AL
 from pipeline import baseboard as _BB
 _alt = json.loads((tmp / "docs/data/altlines.json").read_text())
 _rg = [r for d in _alt["players"] for r in d["rungs"]]
-check(len(_alt["players"]) > 0 and all({"side", "line", "p", "grade", "fair"} <= set(r) for r in _rg) and all(0.5 <= r["p"] <= 1 and 0 <= r["grade"] <= 10 for r in _rg)
+_altf = sorted((tmp / "data/odds_alt").rglob("*.csv"), key=lambda f: f.stat().st_mtime)     # the newest: this run's pull
+_mainf = sorted((tmp / "data/odds" / str(C.SEASON)).rglob("*.csv"), key=lambda f: f.stat().st_mtime)[-3:]
+check(len(_altf) >= 1 and (pd.read_csv(_altf[-1]).market == "player_solo_tackles_alternate").all() and not any((pd.read_csv(f).market.astype(str).str.endswith("_alternate")).any() for f in _mainf)
+      and "player_solo_tackles_alternate" in C.ODDS_MARKETS and "player_solo_tackles_alternate" not in C.ODDS_BASE_MARKETS,
+      f"DraftKings' alternate solo ladder comes with a full pull and is saved apart from the board's lines ({len(_altf)} ladder file(s))")
+check(len(_alt["players"]) > 0 and all({"side", "line", "p", "grade", "fair", "price", "edge"} <= set(r) for r in _rg) and all(0.5 <= r["p"] <= 1 and 0 <= r["grade"] <= 10 for r in _rg)
       and all(r["grade"] <= C.ALTLINES["unsettled_cap"] for d in _alt["players"] if not d["settled"] for r in d["rungs"])
-      and all(l["side"] == "Under" and l["grade"] >= C.ALTLINES["leg_min"] for l in _alt["legs"]),
-      f"the alternate solo lines are written for the site: every rung graded, an unsettled role capped, the near-sure legs Unders at {C.ALTLINES['leg_min']}+ ({len(_alt['players'])} defenders, {len(_alt['legs'])} legs)")
+      and any(r["price"] is not None and r["side"] == "Under" for r in _rg) and all(r["price"] is None for r in _rg if r["side"] == "Over"),
+      f"the alternate solo lines are written for the site: every rung graded, an unsettled role capped, Unders priced from the ladder ({len(_alt['players'])} defenders)")
 _u = _AL.calibrated(np.array([0.6, 0.9, 0.99]), np.array([0.55, 0.85, 0.98]), np.array([True] * 3), np.array([0.05] * 3), "Under")
 check(bool(np.all(np.diff(_u) > 0)) and list(_AL.fair(np.array([0.75, 0.5, 0.25]))) == [-300, -100, 300] and list(_AL.grade(np.array([0.5, 0.98, 0.99, 0.99]), np.array([True, True, True, False]))) == [5.0, 10.0, 10.0, C.ALTLINES["unsettled_cap"]],
       "an alternate line's chance rises with the raw chance; its fair price and grade are as the tab says")
@@ -378,27 +384,39 @@ _st, _F = _BB.load()
 _wk = int(_F.week.max())
 _gm = [g for g in json.load(open(tmp / "data/cache/games.json")) if str(g.get("game_id", "")).startswith(f"{C.SEASON}_{_wk:02d}_")]
 _k = sorted(pd.to_datetime([g["kickoff"] for g in _gm], utc=True))
-_lp = tmp / "data/alt_legs_test.csv"
+_lp = tmp / "data/alt_value_legs_test.csv"
 if len(_k) >= 3:
     _t0 = _k[0] - pd.Timedelta(hours=30)
-    _B0 = _AL.board(_F, _gm, C.SEASON, _wk, now=_t0)
+    _lad = _AL.ladder(_F[_F.week == _wk])
+    _lad = _lad[_lad.side == "Under"].copy()
+    _q = (_lad.p / np.where(np.arange(len(_lad)) % 2, 1.08, 1.01)).clip(0.05, 0.99)       # half the rungs priced 8% under the model's chance, half 1%
+    _imp = (1 - _q + C.ALTLINES["under_margin"]).clip(0.01, 0.99)
+    _ap = pd.DataFrame(dict(player=_lad.player.values, line=_lad.line.values, over_odds=np.where(_imp >= .5, -100 * _imp / (1 - _imp), 100 * (1 - _imp) / _imp).round()))
+    _B0 = _AL.board(_F[_F.week == _wk], _gm, C.SEASON, _wk, alt_prices=_ap, now=_t0)
+    _bands = C.ALTLINES["tickets"]
+    _okt = all(len(t["legs"]) == _bands[t["kind"]]["legs"] and len({l["game"] for l in t["legs"]}) == len(t["legs"]) and len({l["day"] for l in t["legs"]}) == 1
+               and all(_bands[t["kind"]]["lo"] < l["price"] <= _bands[t["kind"]]["hi"] and l["edge"] >= C.ALTLINES["edge_min"] for l in t["legs"])
+               and abs(t["p"] - float(np.prod([l["p"] for l in t["legs"]]))) < 1e-3 for t in _B0["tickets"])
+    _top = all(l["edge"] >= C.ALTLINES["edge_min"] and l["side"] == "Under" for l in _B0["legs"]) and all(l["grade"] < 9.95 or l["price"] > -700 for l in _B0["legs"])
+    check(_B0["priced"] and len(_B0["tickets"]) >= 1 and _okt and _top,
+          f"the tickets take one value leg a game from one slate day, every leg inside its band at a {C.ALTLINES['edge_min']:.0%}+ edge, none of the -5000 legs ({[(t['kind'], t['price']) for t in _B0['tickets']]})")
     _L0 = _AL.log_legs(_B0, C.SEASON, _wk, now=_t0, path=_lp)
-    _par0 = {(l["player"], l["line"]) for l in (_B0["parlay"] or {}).get("legs", [])}
-    _t1 = pd.to_datetime((_B0["parlay"] or {"legs": [{"kickoff": str(_k[0])}]})["legs"][0]["kickoff"], utc=True) + pd.Timedelta(minutes=5)
-    _F1 = _F.copy(); _F1["mu"] = _F1.mu * 0.8         # the board moves after the first kickoff: the logged parlay must not
-    _B1 = _AL.board(_F1, _gm, C.SEASON, _wk, now=_t1)
+    _tk0 = {(t["kind"], l["player"], l["line"]) for t in _B0["tickets"] for l in t["legs"]}
+    _first = min(pd.to_datetime(l["kickoff"], utc=True) for t in _B0["tickets"] for l in t["legs"])
+    _t1 = _first + pd.Timedelta(minutes=5)
+    _ap1 = _ap.assign(over_odds=_ap.over_odds.where(_ap.index % 3 != 0, -110))     # the prices move after the first kickoff: the logged tickets must not
+    _B1 = _AL.board(_F[_F.week == _wk], _gm, C.SEASON, _wk, alt_prices=_ap1, now=_t1)
     _L1 = _AL.log_legs(_B1, C.SEASON, _wk, now=_t1, path=_lp)
-    _wp = _AL.week_parlays(_L1, C.SEASON, _wk)
-    _day0 = (_B0["parlay"] or {}).get("day")
-    _kept = {(l["player"], l["line"]) for x in _wp if x["day"] == _day0 for l in x["legs"]}
-    _one = (_B0["parlay"] is None) or (len({l["game"] for l in _B0["parlay"]["legs"]}) == len(_B0["parlay"]["legs"]) and len({l["day"] for l in _B0["parlay"]["legs"]}) == 1)
-    check(_one and (_B0["parlay"] is None or (_kept == _par0 and len(_L0) == len(_B0["legs"]))),
-          f"the parlay of the day takes one leg a game from one slate day, and once its first game kicks off it stays as it was ({len(_par0)} legs, {_day0})")
+    _wt = _AL.week_tickets(_L1, C.SEASON, _wk)
+    _tk1 = {(t["kind"], l["player"], l["line"]) for t in _wt for l in t["legs"] if t["day"] == _B0["tickets"][0]["day"]}
+    check(_tk1 == _tk0, f"a day's tickets stay as they were once its first game kicks off ({len(_tk0)} legs)")
     _pw = pd.DataFrame([dict(season=C.SEASON, week=_wk, player_id=r.player_id, solo_off=0 if i % 2 else 99) for i, r in enumerate(_L1.itertuples())])
     _Lg = _AL.grade_legs(_pw, path=_lp)
     _rec = _AL.record(path=_lp)
-    check(_Lg is not None and _Lg.win.notna().all() and set(_Lg.win.unique()) <= {0.0, 1.0} and _rec["legs"] == len(_Lg) and _rec["won"] == int((_Lg.actual < _Lg.line).sum()),
-          f"the near-sure legs are graded on the official solo count and counted in the record ({_rec.get('won')} of {_rec.get('legs')})")
+    _won = _Lg.actual < _Lg.line
+    _units = float(np.where(_won, np.where(_Lg.price > 0, _Lg.price / 100, 100 / -_Lg.price), -1).sum())
+    check(_Lg is not None and _Lg.win.notna().all() and _rec["legs"] == len(_Lg) and _rec["won"] == int(_won.sum()) and abs(_rec["units"] - _units) < 0.02 and set(_rec["tickets"]) <= set(_bands),
+          f"the value legs are graded on the official solo count and their return counted at the logged price ({_rec.get('won')} of {_rec.get('legs')}, {_rec.get('units')}u)")
     _lp.unlink(missing_ok=True)
 sys.path.insert(0, str(tmp))
 import run as _R

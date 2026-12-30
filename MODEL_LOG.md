@@ -108,9 +108,11 @@ picks (week 15, Monday, 0-2) count only in "All plays to date".
 
 **Alternate solo lines (from 2026-12-30, decision AL1).** The same expected count and spread give the chance of every
 solo line 0.5 to 12.5 for each defender, calibrated per side (`pipeline/altlines.py`, `config.ALTLINES`), graded 5.0 to
-10.0 on the Alt lines tab with the price each is worth. The near-sure legs (Unders at 9.8+, settled roles) and a parlay
-of the day (one leg a game, the next slate day) are recorded in `data/alt_legs.csv` and graded on the official solo
-count. They are not picks: no units, and outside the weekly five and its records.
+10.0 on the Alt lines tab with the price each is worth. DraftKings' alternate solo ladder comes with every full odds
+pull (`data/odds_alt`); an Under the model makes worth 5%+ more than its price is a value leg, and two tickets are
+built from them for the next slate day (Steady three, -300 to -700 legs; Value two, -150 to -250), recorded in
+`data/alt_value_legs.csv` and graded on the official solo count. They are not picks: no units, and outside the weekly
+five and its records.
 
 ## The Slammer (rebuilt from scratch 2026-12-21; one game of picks; since 2026-12-22 only the A grade's second opinion)
 
@@ -338,18 +340,19 @@ in-sample. The full write-up is Research round 11.
   No filter rescued C on all three seasons (rejected register). The line log still scores every line in the band.
   **Revert** (C back at 0.25) if the 58% to 60% band, scored on the line log at DraftKings' price on the side the model
   takes, returns above +5% a bet over its next 150 lines.
-- **AL1. Alternate solo lines and the parlay of the day** (`pipeline/altlines.py`, `config.ALTLINES`; the owner,
-  2026-12-30). Every defender with 60%+ of the snaps expected gets the chance of every solo line 0.5 to 12.5, Under and
-  Over, from the Baseboard's expected count and spread, calibrated per side on four features (the raw chance, the
-  chance one plays-model miss into a busy game for Unders or a quiet one for Overs, a settled role, the snap-share
-  swing); grade 5 + 5 x (chance - 0.5) / 0.48, capped at 9.4 for a role that is not settled. A near-sure leg: an Under
-  at grade 9.8+, settled role, the line nearest his expected count. The parlay of the day: the next Edmonton slate day
-  with two or more games, one leg a game (smallest cushion), the surest five; fixed at that day's first kickoff. Rule
-  0: no price enters a chance, a grade or a choice of leg; "Pay up to" is the chance as a price. Not a pick: no units,
-  outside the weekly five and every record but its own (`data/alt_legs.csv`, the tab's own line). **Revert** (the tab
-  and the log stay; the legs are called a test again) if the near-sure legs, graded on the official solo count, hit
-  more than 2 points under what they said over their first 300 legs, or the parlays of the day win under 75% over
-  their first 20.
+- **AL1. Alternate solo lines, value legs and two tickets** (`pipeline/altlines.py`, `config.ALTLINES`; the owner,
+  2026-12-30; tickets replaced the near-sure parlay the same day). Every defender with 60%+ of the snaps expected gets the
+  chance of every solo line 0.5 to 12.5 from the Baseboard's expected count and spread, calibrated per side; grade 5 + 5
+  x (chance - 0.5) / 0.48, capped at 9.4 for a role that is not settled. An Under's price: a book's own Under where one
+  posts the line, else the complement of DraftKings' alternate Over plus a 5% margin (`under_margin`). A **value leg**:
+  an Under, settled role, worth 5%+ more than its price (`edge_min`). **Tickets**, the next Edmonton slate day with two
+  or more games, one leg a game, largest edges first: **Steady three** (legs priced -300 to -700) and **Value two** (-150
+  to -250); fixed at the day's first kickoff. Overs never: DraftKings' alternate Overs lost at every price in the test.
+  Rule 0: the chance never sees a price; the price decides only whether a leg pays (the same test the picks use). Not
+  picks: no units, outside the weekly five and its records (`data/alt_value_legs.csv`, the tab's own line).
+  **Revert** (the tickets come off the tab; the ladder stays) if over their first 150 graded value legs the legs return
+  under 0 at their logged prices, or hit more than 4 points under what they said; or if the Steady three wins under 8 of
+  its first 15 tickets.
 - **BB4. Settings and calibration frozen** at the 2026-12-22 fit. Refit with `tools/baseboard_study.py` at the start
   of a season or after 300 new graded lines, choosing settings on the earliest season only.
 - **BB5. The records apart.** "Since the engine" closed at week 15 (`config.ENGINE_LIVE["last_week"]`) and holds the
@@ -600,6 +603,10 @@ in-sample. The full write-up is Research round 11.
   the Slammer agreeing at 58%+ (+1.1%, +25.1%, +6.5% against -4.0%, +11.2%, +4.5%), combined and assists Unders only
   (+6.6%, +9.2%, +0.2% for combined; assists Unders 10, 32 and 38 bets). None held in every season and week 16 together;
   C was turned off instead (BB6). Re-open with a season of the band scored on the line log.
+- **A parlay of near-sure legs** (2026-12-30, the Alt lines tab's first version; changelog of that evening): five Unders
+  at grade 9.8+ won 17 of 18 and 15 of 16 test weeks, but each leg is worth -2000 to -5000 and a book sells it near
+  there, so five together pay about +30% at best, and the record says nothing about the price. Replaced by tickets of
+  value legs priced -150 to -700. Re-open only with a book that prices far Unders as if they were coin flips.
 
 Everything measured or tested and not adopted, one line each, so nothing is repeated by accident. The round or entry
 named in each line is in MODEL_LOG_ARCHIVE.md unless it is round 11 (below). Do not repeat one without new evidence
@@ -3460,6 +3467,48 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-30, evening (Alt lines: value legs and two tickets replace the near-sure parlay; DraftKings' alternate ladder pulled live)
+
+**What.** The parlay of the day (five near-sure legs) is gone. In its place: (1) **DraftKings' alternate solo ladder**
+is asked for with every full odds pull (`config.ODDS_MARKETS`, +1 credit a game; the budget drops it first, with the
+assists market) and saved apart in `data/odds_alt`, never on the board. (2) Each Under rung is priced: a book's own
+Under where one posts the line (the best of them), else the complement of DraftKings' alternate Over with a 5% margin
+added, marked "≈". (3) A **value leg** is an Under for a settled role that the model makes worth 5%+ more than that
+price. (4) Two **tickets** for the next slate day, one leg a game, largest edges first: the **Steady three** (three
+legs priced -300 to -700, about +100) and the **Value two** (two legs priced -150 to -250, about +150), each with
+Stake's-price box and a button to track it. (5) The ladder shows each rung's price and edge. Prices are matched on
+normalised names ("Jessie Bates III" at the book). The legs and tickets are logged in `data/alt_value_legs.csv` at
+their price (the morning's `data/alt_legs.csv`, 136 ungraded near-sure legs, is removed).
+**Why.** The owner: "make sure that we're not including legs that we estimate to be kind of dumb to bet on, like you
+would have to bet on so many -5000 legs to even have a chance at creating a +100 ticket ... find some holes maybe in
+some of the betting lines and see if we can string together a couple -400s". A near-sure leg the book prices at -3000
+adds 3% to a ticket; the edge is in legs the book misprices, not in legs the model is surest of. Vision 3 (a more
+reliable five, here a ticket that can pay) and rule 0 (the price only decides whether a leg pays).
+**Evidence.** Walk-forward on every DraftKings alternate solo rung of 2025 weeks 6-18 and 2026 weeks 9 and 16 (8,100
+rungs matched; calibration trained on earlier seasons only), the Under priced as above:
+(1) *Unders by price band, edge 5%+:* -150 to -250, 436 legs, hit 75.9% said 75.2%, +16.2% a bet; -250 to -400, 313,
+79.6% / 84.2%, +4.8%; -400 to -700, 212, 91.5% / 90.7%, +9.6%; -700 to -1500, 92, +6.4%. With an 8% margin instead of
+5% (a pricier book): +10.7%, +5.7%, +10.7%. *Every* Under shorter than -700 without the edge filter: -0.7% and -1.7%.
+(2) *Overs at DraftKings' own price:* -11.7% to -16.7% a bet in every band; with the model's 5%+ edge about break-even
+on 91 legs. Never picked.
+(3) *By season:* 2025 value Unders -150 to -700 hit 82.2% said 81.7%, +13.0% (831); **2026, two weeks only: 70.0% said
+80.7%, -1.9% (130)**: week 9 +1.1%, week 16 -6.9%. 11 of the 15 weeks were up.
+(4) *Tickets, one leg a game, the week's largest edges:* Steady three won 11 of 15 weeks at about +107 (said 72%; legs
+hit 87.7% said 88.0%, +8.7% a leg); Value two won 11 of 15 at about +150 (said 64%); every pair of value legs from
+separate games hit 58.7% said 58.8% (6,354 pairs, +29.8%). Week 16 replayed through the new board from that morning's
+ladder: Steady three Queen U5.5 -403, Blackmon U4.5 -378, Walker U5.5 -323 (+107, 69%) lost (Blackmon 5, Walker 6);
+Value two Queen U4.5 -177, Walker U4.5 -151 (+160, 59%) lost; the week's 31 value legs: steady band 10 of 13 (said
+87%) -0.53u, value band 13 of 18 (said 73%) +1.96u.
+(5) Smoke test (the ladder saved apart; every Under priced from it; tickets inside their bands at 5%+ edge, one a game;
+a ticket fixed at kickoff when prices then move; legs graded with their return at the logged price) and browser test
+(a ticket with its total price, the price check, value legs, a ladder that marks the value rung, a leg sent to My
+board) pass. A real daily in a scratch copy ran clean (2m45s; no prices for week 17 yet).
+**Caveats.** The price behind every number above is an estimate from DraftKings' Over; Stake's own alternate Unders
+ran from 12 points shorter to 5 longer than that on the owner's ten legs of week 16, so a ticket is only as good as the
+price typed into its box. 2026 has two weeks of ladders and both ran under what they said.
+**Revert if** (AL1) the first 150 graded value legs return under 0 at their logged prices or hit more than 4 points
+under what they said, or the Steady three wins under 8 of its first 15.
+
 ### 2026-12-30, afternoon (alternate solo lines: every defender's ladder, the near-sure legs and a parlay of the day, on the site and recorded)
 
 **What.** A new tab, **Alt lines**, built by every daily and every odds pull (`run.write_alt_lines`,
@@ -5828,3 +5877,6 @@ Never tested; each with what would justify it. Anything tested and dropped is in
   letter by letter, so a header "Leg" shows as "L" with the class "e" (2026-12-30, the Alt lines tab's first draft);
   and `el()` does not flatten an array child, so a conditional `[a, b]` prints "[object HTMLElement]". Pass
   `[["Leg"], ["Kick", "cls"]]` and spread conditional children with `...(x ? [a, b] : [])`.
+- **pandas' `itertuples` renames a column that starts with an underscore.** A merged price column `_dk` came out as
+  `_7` and the whole Alt lines step was skipped (2026-12-30, caught by the smoke test). Name working columns without a
+  leading underscore when rows are read with `itertuples`, or use `getattr(r, name)` only on safe names.
