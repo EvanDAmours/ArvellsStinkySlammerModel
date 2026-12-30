@@ -3428,6 +3428,14 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-29, evening (NHL hits: a bet's stake can be set after it is added)
+
+**What.** Each bet and parlay on the hits page has an "Edit stake" button beside "Edit odds"; the payout follows.
+**Why.** The owner sent a Stake parlay to add from a screenshot that did not show the stake, and a link cannot update a
+bet already on the device. Easier site.
+**Evidence.** Browser test: a form-built parlay at +300 given a $20 stake reads "$20.00 to pay $80.00". Smoke and browser
+tests pass. **Revert if** the button is not used or confuses the card.
+
 ### 2026-12-27, late morning (My board: parlays count in "Where today is heading", and each leg shows its game clock)
 
 **What.** An open parlay of today's now counts in the banner once a leg has kicked off: heading for a win (its stake

@@ -801,6 +801,12 @@ def run_nhl(browser):
         txt = pg.evaluate("document.querySelector('#list').innerText")
         check("$5.00 to pay $20.00" in txt and "Kirill Kaprizov · Over 1.5 hits" in txt and pg.evaluate("document.querySelector('#f-slip').hidden"),
               f"a parlay added through the form is tracked with its legs and payout {at} ({txt[-200:]})")
+        # the stake set afterwards (a link from a screenshot that did not show it): $20 at +300 pays $80
+        pg.evaluate("window.prompt = () => '20'")   # the page already accepts every dialog blank; the stake is typed here
+        pg.locator("#list .bet.parlay", has_text="Kirill Kaprizov").locator("button", has_text="Edit stake").click()
+        pg.wait_for_timeout(200)
+        txt = pg.evaluate("document.querySelector('#list').innerText")
+        check("$20.00 to pay $80.00" in txt, f"Edit stake sets a bet's stake and its payout follows {at} ({txt[-200:]})")
         ctx.close()
 
 

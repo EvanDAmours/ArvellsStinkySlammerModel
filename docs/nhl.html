@@ -252,7 +252,7 @@ function render() {
   for (const b of [...list].sort((x, y) => (VIEW === "settled" ? order(y).localeCompare(order(x)) : order(x).localeCompare(order(y))))) {
     if (b.legs) { box.append(parlayCard(b)); continue; }
     const s = stateOf(b), dec = toDec(b.odds), st = Number(b.stake) || 0, pr = profit(b);
-    const [sel, rm, ed] = controls(b);
+    const [sel, rm, ed, es] = controls(b);
     box.append(el("div", { class: `bet ${s.cls}`.trim() },
       el("div", { class: "who" }, b.player),
       el("div", { class: "what" }, `${b.side} ${b.line} hits `, el("span", { class: "game" }, `${odds(b.odds)} at ${b.book || "—"}`)),
@@ -260,17 +260,21 @@ function render() {
       el("div", { class: "now" }, el("b", {}, s.hits == null ? "–" : String(s.hits)), el("span", {}, s.pace != null && s.g?.state === "in" ? `hits · heading for ${s.pace.toFixed(1)}` : "hits")),
       el("div", { class: "status" }, el("span", { class: `pill ${s.pill[0]}`.trim() }, s.pill[1]), el("span", {}, s.status + (s.toi && s.g?.state !== "pre" ? ` · ${s.toi} TOI` : "")),
         el("span", { class: "money" }, pr != null ? el("b", { class: pr > 0 ? "pos" : pr < 0 ? "neg" : "" }, signed(pr)) : `${money(st)} to pay ${dec ? money(st * dec) : "?"}`),
-        sel, ed, rm)));
+        sel, ed, es, rm)));
   }
 }
-function controls(b) {     // the result by hand, Edit odds and Remove, shared by a single and a parlay
+function controls(b) {     // the result by hand, Edit odds, Edit stake and Remove, shared by a single and a parlay
   const sel = el("select", { "aria-label": `Result of ${label(b)}` }, ...[["", "Auto"], ["Win", "Won"], ["Loss", "Lost"], ["Push", "Push"], ["Void", "Void"]].map(([v, t]) => { const o = el("option", { value: v }, t); if ((b.result || "") === v) o.selected = true; return o; }));
   sel.addEventListener("change", () => { if (sel.value) b.result = sel.value; else delete b.result; save(); render(); loop(); });
   const rm = el("button", { type: "button", class: "rm" }, "Remove"); rm.onclick = () => { if (confirm(`Remove ${label(b)}?`)) { BETS = BETS.filter((x) => x !== b); save(); render(); } };
   const ed = el("button", { type: "button", class: "rm" }, "Edit odds");
   ed.onclick = () => { const t = prompt(`Odds for ${label(b)} (as on your slip, e.g. +123):`, odds(b.settled?.odds ?? b.odds)); if (t == null) return; const o = parseOdds(t);
     if (o == null) { alert("Odds as -184 or +120 (or 1.54)."); return; } b.odds = o; if (b.settled) { delete b.settled.odds; delete b.settled.check; } save(); render(); };
-  return [sel, rm, ed];
+  // the stake set or corrected after the bet is on the board (a link from a screenshot that did not show it)
+  const es = el("button", { type: "button", class: "rm" }, "Edit stake");
+  es.onclick = () => { const t = prompt(`Stake in dollars for ${label(b)}:`, b.stake == null ? "" : String(b.stake)); if (t == null) return; const v = t.trim() === "" ? null : Number(t.replace(/[$,\s]/g, ""));
+    if (v != null && !(v >= 0)) { alert("The stake in dollars, e.g. 20."); return; } b.stake = v; save(); render(); };
+  return [sel, rm, ed, es];
 }
 function parlayCard(b) {
   const legs = b.legs.map((l) => ({ l, s: stateOf(l) })), dec = toDec(b.settled?.odds ?? b.odds), st = Number(b.stake) || 0, pr = profit(b), done = isDone(b);
@@ -283,7 +287,7 @@ function parlayCard(b) {
   else { pill = ["", "Not started"]; cls = ""; }
   const note = b.result ? "settled by you" : b.settled?.check ? "a leg dropped out: the book pays less than the slip's price; use Edit odds to match it"
              : b.settled?.reduced ? `a leg dropped out: paid at ${odds(b.settled.odds)}` : `${wonLegs} of ${legs.length} legs won`;
-  const [sel, rm, ed] = controls(b);
+  const [sel, rm, ed, es] = controls(b);
   return el("div", { class: `bet parlay ${cls}`.trim() },
     el("div", { class: "who" }, `Parlay · ${legs.length} legs`),
     el("div", { class: "what" }, `All ${legs.length} to hit `, el("span", { class: "game" }, `${odds(b.settled?.odds ?? b.odds)} at ${b.book || "—"}`)),
@@ -297,7 +301,7 @@ function parlayCard(b) {
     })),
     el("div", { class: "status" }, el("span", { class: `pill ${pill[0]}`.trim() }, pill[1]), el("span", {}, note),
       el("span", { class: "money" }, pr != null ? el("b", { class: pr > 0 ? "pos" : pr < 0 ? "neg" : "" }, signed(pr)) : `${money(st)} to pay ${dec ? money(st * dec) : "?"}`),
-      sel, ed, rm));
+      sel, ed, es, rm));
 }
 
 // ---- adding a bet
