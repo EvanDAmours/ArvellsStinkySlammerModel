@@ -3499,7 +3499,9 @@ near-sure legs, Saturday's parlay Travon Walker U4.5 (98%) and George Karlaftis 
 (5) Smoke test (the ladder's file and grades, the calibration's direction and fair prices, a parlay fixed at kickoff
 when the board then moves, the legs graded and counted) and browser test (the tab at a phone's and a computer's
 width, the price box, a ladder opened, a leg sent to My board at the alt-line chance) pass. A real daily in a scratch
-copy ran clean in 2m13s and wrote the file.
+copy ran clean in 2m13s and wrote the file. The first push failed GitHub's browser test: its Chromium's wider fonts
+pushed the sixth tab column past a 390px screen; the phone's tab bar now uses columns that cannot grow past a sixth
+(`minmax(0, 1fr)`), checked with a wide fallback font at 360 and 390px.
 **Caveats.** Books shade far Unders: a 98% leg is worth -4900, and if Stake asks -1500 the leg still pays but a parlay
 of five such legs at -1500 each pays only +38%. The tab says what each is worth; it does not say Stake's price. The record
 starts with week 17's games; the walk-forward is on lined players (those with a book line), the tab shows every
@@ -5819,6 +5821,9 @@ Never tested; each with what would justify it. Anything tested and dropped is in
 - **A browser test that reads a card's `innerText` inside a closed `<details>` gets nothing.** Chromium returns an
   empty string for text it does not render, so a settled parlay in the folded "Settled" group read as missing
   (2026-12-01). Read `textContent`, or open the fold first; the same goes for a column a phone's width hides.
+- **A grid of `1fr` columns grows to its widest label.** `1fr` has a minimum of the content's width, so a tab bar of six
+  columns fit locally and overflowed on GitHub's Chromium, whose fonts are wider (2026-12-30). Use `minmax(0, 1fr)`,
+  and test a layout change with a wide fallback font before pushing.
 - **The site's `table(headers, rows)` takes each header as `[label, class]`.** A plain string is destructured
   letter by letter, so a header "Leg" shows as "L" with the class "e" (2026-12-30, the Alt lines tab's first draft);
   and `el()` does not flatten an array child, so a conditional `[a, b]` prints "[object HTMLElement]". Pass

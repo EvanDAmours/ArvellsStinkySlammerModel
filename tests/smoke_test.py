@@ -689,7 +689,7 @@ check('"By grade, this week: "' in _html and all(k in _html for k in ("function 
                                                                       "to win if every started bet hits", "last live update", "if every pending bet loses", "if every pending bet hits")),
       "My board shows every number of its old strip in three panels (results, right now, the week with its top and bottom line), the ledger too")
 check(all(k in _html for k in ('const TABS = ["mine", "plays", "alt", "record", "check", "ast", "gloss", "patch", "ledger", "sync", "proj"]', '<section id="ledger" hidden>', '<section id="sync" hidden>', "function renderLedger", "function renderSyncTab",
-                               'show("mine");', "flex-wrap: wrap", "grid-template-columns: repeat(6, 1fr)")) and "overflow-x: auto; }\nnav button" not in _html and '<section id="mine">' in _html and '<section id="plays" hidden>' in _html,
+                               'show("mine");', "flex-wrap: wrap", "grid-template-columns: repeat(6, minmax(0, 1fr))")) and "overflow-x: auto; }\nnav button" not in _html and '<section id="mine">' in _html and '<section id="plays" hidden>' in _html,
       "the site opens on My board, with the tabs in the owner's order, a Ledger and a Sync tab, and a tab bar that wraps and never slides")
 check(all(k in _html for k in ("if (!KEYS[id]) KEYS[id] = (async () =>", 'new DecompressionStream("gzip")', '{ cache: "no-cache" }', "const WAITS = new Set(", 'await Promise.all(["meta", "bets", "parlays"].map(load))', "site-pw-slot")) and '.json.enc`, { cache: "no-store" }' not in _html
       and 'rel="stylesheet" media="print" onload=' in _html,

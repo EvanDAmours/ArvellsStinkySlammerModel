@@ -37,9 +37,9 @@ nav button { font: 600 1.05rem var(--cond); background: none; border: 0; border-
 nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 nav button[data-sync]::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-left: 5px; vertical-align: middle; background: var(--muted); }
 nav button[data-sync="ok"]::after { background: #1f8a4c; } nav button[data-sync="error"]::after { background: #c0392b; } nav button[data-sync="busy"]::after { background: #d98a1c; }
-@media (max-width: 640px) {   /* a phone: two rows of five, nothing off the edge */
-  nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 12px 0 12px; }   /* eleven tabs in two rows */
-  nav button { font-size: 0.86rem; line-height: 1.1; padding: 7px 2px; white-space: normal; min-height: 42px; }
+@media (max-width: 640px) {   /* a phone: two rows of six, nothing off the edge */
+  nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 12px 0 12px; }   /* eleven tabs in two rows; a column never grows past its sixth */
+  nav button { font-size: 0.82rem; line-height: 1.1; padding: 7px 1px; white-space: normal; overflow-wrap: anywhere; min-height: 42px; min-width: 0; }
 }
 #loading { margin: 8px 0; }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
