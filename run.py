@@ -28,6 +28,7 @@ from pipeline import patchlog as PATCH
 from pipeline import grade as G
 from pipeline import model as M
 from pipeline import odds as O
+from pipeline import altlines as AL
 from pipeline import slammer as SL
 from pipeline import baseboard as BB
 from pipeline import sources as S
@@ -832,6 +833,7 @@ def cmd_daily(auto=False):
     write_site(P, bets, bt, graded, summary, week, status, lines_pulled=None if lines.empty else str(lines.pulled_at.max()), parlays=parlays, sleepers=sleepers, leans=leans)
     write_week_lines(P, C.SEASON, week)
     write_parlays(C.SEASON, week)
+    write_alt_lines(P, week, pw=pw)
     print(f"daily: week {week}, {len(P)} projections, {len(bets)} priced lines, backtest on {bt.get('games', 0)} games")
 
 
@@ -989,6 +991,7 @@ def cmd_odds(hours=None, auto=False):
     _json(meta_path, meta)
     _json(SITE / "bets.json", records(bets))
     write_week_lines(P, C.SEASON, week)
+    write_alt_lines(P, week)
     print(f"odds: {len(rows)} prices pulled, {len(lines)} current lines, {n_new} new picks logged, credits left {remaining}")
 
 
@@ -1063,6 +1066,23 @@ def write_week_lines(P, season, week):
         return
     bets = priced(lines, P)
     _json(SITE / "lines_week.json", records(bets[[c for c in WEEK_LINE_COLS if c in bets.columns]]) if len(bets) else [])
+
+
+def write_alt_lines(P, week, pw=None):
+    """The alternate solo lines (pipeline/altlines.py): every defender's ladder, the near-sure legs and the parlay of the
+    day, from the saved Baseboard state; players ruled out drop off; last week's legs are graded first. Never stops a run."""
+    try:
+        games = json.load(open(CACHE / "games.json")) if (CACHE / "games.json").exists() else []
+        st = {(r.team, r.player): str(r.status) for r in P[["team", "player", "status"]].itertuples()} if P is not None and len(P) and "status" in P.columns else {}
+        if pw is not None:
+            AL.grade_legs(pw)
+        B = AL.build(C.SEASON, week, games, out_status=st)
+        _json(SITE / "altlines.json", B)
+        par = B["parlay"]
+        print(f"alt lines: {len(B['players'])} defenders, {len(B['legs'])} near-sure legs, parlay of the day: "
+              + (f"{len(par['legs'])} legs at {par['p']:.0%}" if par else "none"))
+    except Exception as e:  # noqa: BLE001
+        print(f"alt lines skipped ({type(e).__name__}: {e})")
 
 
 def write_parlays(season, week):

@@ -345,6 +345,17 @@ BASEBOARD = dict(
     a_role=dict(games=8, pct=0.8, pct_sd=0.12),   # a settled role: 8 earlier games, 80%+ of snaps lately and last game, steady
     sides={("comb", "Under"), ("solo", "Under"), ("ast", "Over"), ("ast", "Under")},
 )
+# Alternate solo lines (the owner, 2026-12-30): the chance of every solo line 0.5 to 12.5 for each defender, graded 5.0
+# (a coin flip) to 10.0 (`ten`, 98%), from the Baseboard's pieces and a calibration per side (pipeline/altlines.py). The
+# calibration (intercept, then the raw chance's logit, the busy or quiet chance's logit, a settled role, the snap share's
+# swing) is fitted by tools/altline_study.py on the Baseboard's walk-forward rows; refit with BB4's refit.
+ALTLINES = dict(
+    cal=dict(Under=[-1.0066, 4.5834, -3.6358, -0.157, -1.4865], Over=[0.6177, -1.0764, 2.1177, 0.1036, 1.7211]),   # fitted 2026-12-30 on 2024 to 2026 week 16
+    ten=0.98, unsettled_cap=9.4,    # a role that is not settled cannot reach 10
+    min_share=0.6,                  # defenders expected on 60%+ of the snaps: those a book posts a line on
+    leg_min=9.8, max_cushion=5.0,   # a near-sure leg: grade 9.8+, a settled role, the line at most five over his expected count
+    parlay_legs=5,                  # the parlay of the day: one leg per game, the surest five
+)
 if BASEBOARD_ON:                             # the Slammer still trains every day, as the A grade's second opinion; the picks are the Baseboard's
     LOCK_MIN_SCORE = 100 * BASEBOARD["bars"]["A"]
     GRADE_BARS = dict(A=LOCK_MIN_SCORE, B=100 * BASEBOARD["bars"]["B"])

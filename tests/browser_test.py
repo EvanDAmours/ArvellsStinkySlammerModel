@@ -134,7 +134,7 @@ def run_width(browser, name, width):
 
     # ---- every tab as it opens, then with every dropdown open
     tabs = pg.evaluate("[...document.querySelectorAll('nav button')].map((b) => b.dataset.tab)")
-    check(tabs == ["mine", "plays", "record", "check", "ast", "gloss", "patch", "ledger", "sync", "proj"], f"the tabs are in the owner's order, My board first {at} ({tabs})")
+    check(tabs == ["mine", "plays", "alt", "record", "check", "ast", "gloss", "patch", "ledger", "sync", "proj"], f"the tabs are in the owner's order, My board first {at} ({tabs})")
     nav = pg.evaluate("(() => { const n = document.querySelector('nav'), bs = [...n.querySelectorAll('button')].map((b) => b.getBoundingClientRect()); return { slides: n.scrollWidth > n.clientWidth + 1, out: bs.filter((r) => r.left < -1 || r.right > innerWidth + 1 || r.width < 30).length, rows: new Set(bs.map((r) => Math.round(r.top))).size }; })()")
     check(not nav["slides"] and nav["out"] == 0 and nav["rows"] <= 2, f"every tab is in sight without sliding the bar {at} ({nav})")
     for t in tabs:
@@ -144,6 +144,41 @@ def run_width(browser, name, width):
         pg.evaluate(f"document.querySelectorAll('#{t} details').forEach((d) => {{ d.open = true; }})")
         pg.wait_for_timeout(250)
         probe(f"#{t}", f"tab '{t}' with every dropdown open", prose=t == "patch")
+
+    # ---- Alt lines: the parlay of the day with a price box, the near-sure legs, a ladder opened, a leg sent to My board's
+    # parlay at the alternate line's own chance (games ahead are made up here: the synthetic week is in the past)
+    alt = pg.evaluate("""(() => {
+      const k1 = new Date(Date.now() + 26 * 3600e3).toISOString(), k2 = new Date(Date.now() + 29 * 3600e3).toISOString(), day = k1.slice(0, 10);
+      const rung = (side, line, p, grade, fair) => ({ side, line, p, grade, fair, dk: null });
+      const leg = (player, team, opp, kickoff, game, line, p, mu) => ({ player, player_id: player, team, opp, kickoff, day, game, side: "Under", line, p, grade: 9.9, fair: -Math.round(100 * p / (1 - p)), mu });
+      DATA.alt = { players: [
+          { player: "Alt Linebacker", player_id: "Alt Linebacker", team: "GB", opp: "MIN", group: "LB", kickoff: k1, game: "g1", mu: 4.1, share: 0.98, settled: true,
+            rungs: [rung("Under", 6.5, 0.9, 9.2, -900), rung("Under", 8.5, 0.985, 10, -6567), rung("Over", 2.5, 0.8, 8.1, -400)] },
+          { player: "Alt Safety", player_id: "Alt Safety", team: "DAL", opp: "NYG", group: "DB", kickoff: k2, game: "g2", mu: 3.2, share: 0.9, settled: false,
+            rungs: [rung("Under", 6.5, 0.97, 9.4, -3233)] }],
+        legs: [leg("Alt Linebacker", "GB", "MIN", k1, "g1", 8.5, 0.985, 4.1), leg("Alt Safety", "DAL", "NYG", k2, "g2", 7.5, 0.975, 3.2)],
+        parlay: { day, legs: [leg("Alt Linebacker", "GB", "MIN", k1, "g1", 8.5, 0.985, 4.1), leg("Alt Safety", "DAL", "NYG", k2, "g2", 7.5, 0.975, 3.2)], p: 0.9604, fair: -2425 },
+        parlays: [], record: { legs: 40, won: 39, said: 0.97, hit: 0.975, parlays: 6, parlays_won: 6, parlays_said: 0.88 }, settings: { ten: 0.98, cap: 9.4, legs_min: 9.8 } };
+      renderAlt();
+      const s = document.querySelector('#alt'), par = s.querySelector('.alt-par');
+      const inp = par.querySelector('.price-in'); inp.value = '-1500'; inp.dispatchEvent(new Event('input'));
+      const v1 = par.querySelector('.alt-verdict').textContent; inp.value = '-5000'; inp.dispatchEvent(new Event('input'));
+      const v2 = par.querySelector('.alt-verdict').textContent;
+      const lad = s.querySelector('#alt-all tbody tr button.rm'); lad.click();
+      const sub = s.querySelector('#alt-all tr.alt-sub'); const open = !sub.hidden;
+      PARLAY_DRAFT.legs.length = 0;
+      sub.querySelector('button.add').click();
+      const d = PARLAY_DRAFT.legs[0], c = d && legChance(d);
+      return { h: par.querySelector('h4').textContent, v1, v2, open, rows: s.querySelectorAll('#alt-all table.alt-table > tbody > tr:not(.alt-sub)').length, star: s.querySelector('#alt-all').innerText.includes('Alt Safety *'),
+               rec: (s.querySelector('.alt-rec') || {}).textContent || '', leg: d && { player: d.player, side: d.side, line: d.line, market: d.market }, how: c && c.how, p: c && c.p };
+    })()""")
+    check(alt["h"].startswith("Parlay of the day") and alt["v1"].startswith("value") and alt["v2"].startswith("too short") and alt["open"] and alt["rows"] == 2 and alt["star"] and "39 of 40" in alt["rec"]
+          and alt["leg"] == {"player": "Alt Linebacker", "side": "Under", "line": 6.5, "market": "player_solo_tackles"} and alt["how"] == "alt" and abs(alt["p"] - 0.9) < 1e-9,
+          f"the Alt lines tab shows the parlay of the day with a price check, a ladder that opens, and sends a leg to the parlay at the alternate line's chance {at} ({alt})")
+    pg.click('nav button[data-tab="alt"]')
+    pg.wait_for_timeout(250)
+    probe("#alt", "the Alt lines tab with a ladder open")
+    pg.evaluate("PARLAY_DRAFT.legs.length = 0")
 
     # ---- Plays: the jump bar, a pick opened from the one-line list, the full-card view, the slots
     pg.reload()
@@ -377,8 +412,8 @@ def run_width(browser, name, width):
     f.locator('input[aria-label="Find a leg"]').fill(nol["player"])
     f.locator("button", has_text="+ Under").first.click()
     third = pg.evaluate("(() => { const l = PARLAY_DRAFT.legs[2], rows = document.querySelectorAll('#mine-parlay-add .leg-draft'); return l && { player: l.player, line: l.line, base: l.base, market: l.market, info: rows[2]?.querySelector('.leg-info').textContent }; })()")
-    check(bool(third) and third["player"] == nol["player"] and third["line"] == nol["fair"] and third["base"] is None and third["market"] == "player_solo_tackles" and "no line on the board" in third["info"] and "projection only" in third["info"],
-          f"a player with no line on the board can be a leg, at the model's line, priced on the projection alone {at} ({third})")
+    check(bool(third) and third["player"] == nol["player"] and third["line"] == nol["fair"] and third["base"] is None and third["market"] == "player_solo_tackles" and "no line on the board" in third["info"] and ("projection only" in third["info"] or "alt-line grade" in third["info"]),
+          f"a player with no line on the board can be a leg, at the model's line, priced on the projection or the alt-line ladder {at} ({third})")
     f.locator(f'button[aria-label="Remove {nol["player"]}"]').click()
     lone = pg.evaluate("PARLAY_DRAFT.legs.length")
     f.locator("button", has_text="Track the parlay").click()

@@ -361,6 +361,45 @@ check((len(pj) == 0 and not any(b.get("parlay") for b in bets)) if _no_comb_pick
 _wl = json.loads((tmp / "docs/data/lines_week.json").read_text())
 check(len(_wl) >= len(bets) and all({"player", "market", "line", "book", "commence_time"} <= set(r) for r in _wl), f"every line pulled this week written for My board ({len(_wl)} lines)")
 check(all(q.get("finished") is False for q in pj) and json.loads((tmp / "docs/data/meta.json").read_text()).get("next_pull"), "open parlays flagged as not finished and the next pull time published")
+# alternate solo lines (2026-12-30): every defender's ladder, the near-sure legs, one parlay a slate day fixed at its first
+# kickoff, the legs logged and graded on the official solo count
+from pipeline import altlines as _AL
+from pipeline import baseboard as _BB
+_alt = json.loads((tmp / "docs/data/altlines.json").read_text())
+_rg = [r for d in _alt["players"] for r in d["rungs"]]
+check(len(_alt["players"]) > 0 and all({"side", "line", "p", "grade", "fair"} <= set(r) for r in _rg) and all(0.5 <= r["p"] <= 1 and 0 <= r["grade"] <= 10 for r in _rg)
+      and all(r["grade"] <= C.ALTLINES["unsettled_cap"] for d in _alt["players"] if not d["settled"] for r in d["rungs"])
+      and all(l["side"] == "Under" and l["grade"] >= C.ALTLINES["leg_min"] for l in _alt["legs"]),
+      f"the alternate solo lines are written for the site: every rung graded, an unsettled role capped, the near-sure legs Unders at {C.ALTLINES['leg_min']}+ ({len(_alt['players'])} defenders, {len(_alt['legs'])} legs)")
+_u = _AL.calibrated(np.array([0.6, 0.9, 0.99]), np.array([0.55, 0.85, 0.98]), np.array([True] * 3), np.array([0.05] * 3), "Under")
+check(bool(np.all(np.diff(_u) > 0)) and list(_AL.fair(np.array([0.75, 0.5, 0.25]))) == [-300, -100, 300] and list(_AL.grade(np.array([0.5, 0.98, 0.99, 0.99]), np.array([True, True, True, False]))) == [5.0, 10.0, 10.0, C.ALTLINES["unsettled_cap"]],
+      "an alternate line's chance rises with the raw chance; its fair price and grade are as the tab says")
+_st, _F = _BB.load()
+_wk = int(_F.week.max())
+_gm = [g for g in json.load(open(tmp / "data/cache/games.json")) if str(g.get("game_id", "")).startswith(f"{C.SEASON}_{_wk:02d}_")]
+_k = sorted(pd.to_datetime([g["kickoff"] for g in _gm], utc=True))
+_lp = tmp / "data/alt_legs_test.csv"
+if len(_k) >= 3:
+    _t0 = _k[0] - pd.Timedelta(hours=30)
+    _B0 = _AL.board(_F, _gm, C.SEASON, _wk, now=_t0)
+    _L0 = _AL.log_legs(_B0, C.SEASON, _wk, now=_t0, path=_lp)
+    _par0 = {(l["player"], l["line"]) for l in (_B0["parlay"] or {}).get("legs", [])}
+    _t1 = pd.to_datetime((_B0["parlay"] or {"legs": [{"kickoff": str(_k[0])}]})["legs"][0]["kickoff"], utc=True) + pd.Timedelta(minutes=5)
+    _F1 = _F.copy(); _F1["mu"] = _F1.mu * 0.8         # the board moves after the first kickoff: the logged parlay must not
+    _B1 = _AL.board(_F1, _gm, C.SEASON, _wk, now=_t1)
+    _L1 = _AL.log_legs(_B1, C.SEASON, _wk, now=_t1, path=_lp)
+    _wp = _AL.week_parlays(_L1, C.SEASON, _wk)
+    _day0 = (_B0["parlay"] or {}).get("day")
+    _kept = {(l["player"], l["line"]) for x in _wp if x["day"] == _day0 for l in x["legs"]}
+    _one = (_B0["parlay"] is None) or (len({l["game"] for l in _B0["parlay"]["legs"]}) == len(_B0["parlay"]["legs"]) and len({l["day"] for l in _B0["parlay"]["legs"]}) == 1)
+    check(_one and (_B0["parlay"] is None or (_kept == _par0 and len(_L0) == len(_B0["legs"]))),
+          f"the parlay of the day takes one leg a game from one slate day, and once its first game kicks off it stays as it was ({len(_par0)} legs, {_day0})")
+    _pw = pd.DataFrame([dict(season=C.SEASON, week=_wk, player_id=r.player_id, solo_off=0 if i % 2 else 99) for i, r in enumerate(_L1.itertuples())])
+    _Lg = _AL.grade_legs(_pw, path=_lp)
+    _rec = _AL.record(path=_lp)
+    check(_Lg is not None and _Lg.win.notna().all() and set(_Lg.win.unique()) <= {0.0, 1.0} and _rec["legs"] == len(_Lg) and _rec["won"] == int((_Lg.actual < _Lg.line).sum()),
+          f"the near-sure legs are graded on the official solo count and counted in the record ({_rec.get('won')} of {_rec.get('legs')})")
+    _lp.unlink(missing_ok=True)
 sys.path.insert(0, str(tmp))
 import run as _R
 _sat = dt.datetime(2026, 10, 31, 20, 0, tzinfo=dt.timezone.utc)      # Saturday 2 pm Edmonton
@@ -649,8 +688,8 @@ check('<option value="intl">International (morning)</option>' in _html and 'h < 
 check('"By grade, this week: "' in _html and all(k in _html for k in ("function minePanels", '["results", "Results", "rc-live"', '["now", "Right now", "rc-replay"', '`Week ${wkNo}`', '"season record"', "Where today is heading", "can still be withdrawn",
                                                                       "to win if every started bet hits", "last live update", "if every pending bet loses", "if every pending bet hits")),
       "My board shows every number of its old strip in three panels (results, right now, the week with its top and bottom line), the ledger too")
-check(all(k in _html for k in ('const TABS = ["mine", "plays", "record", "check", "ast", "gloss", "patch", "ledger", "sync", "proj"]', '<section id="ledger" hidden>', '<section id="sync" hidden>', "function renderLedger", "function renderSyncTab",
-                               'show("mine");', "flex-wrap: wrap", "grid-template-columns: repeat(5, 1fr)")) and "overflow-x: auto; }\nnav button" not in _html and '<section id="mine">' in _html and '<section id="plays" hidden>' in _html,
+check(all(k in _html for k in ('const TABS = ["mine", "plays", "alt", "record", "check", "ast", "gloss", "patch", "ledger", "sync", "proj"]', '<section id="ledger" hidden>', '<section id="sync" hidden>', "function renderLedger", "function renderSyncTab",
+                               'show("mine");', "flex-wrap: wrap", "grid-template-columns: repeat(6, 1fr)")) and "overflow-x: auto; }\nnav button" not in _html and '<section id="mine">' in _html and '<section id="plays" hidden>' in _html,
       "the site opens on My board, with the tabs in the owner's order, a Ledger and a Sync tab, and a tab bar that wraps and never slides")
 check(all(k in _html for k in ("if (!KEYS[id]) KEYS[id] = (async () =>", 'new DecompressionStream("gzip")', '{ cache: "no-cache" }', "const WAITS = new Set(", 'await Promise.all(["meta", "bets", "parlays"].map(load))', "site-pw-slot")) and '.json.enc`, { cache: "no-store" }' not in _html
       and 'rel="stylesheet" media="print" onload=' in _html,

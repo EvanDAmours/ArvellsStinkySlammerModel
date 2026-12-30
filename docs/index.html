@@ -38,7 +38,7 @@ nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(-
 nav button[data-sync]::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-left: 5px; vertical-align: middle; background: var(--muted); }
 nav button[data-sync="ok"]::after { background: #1f8a4c; } nav button[data-sync="error"]::after { background: #c0392b; } nav button[data-sync="busy"]::after { background: #d98a1c; }
 @media (max-width: 640px) {   /* a phone: two rows of five, nothing off the edge */
-  nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 12px 0 12px; }
+  nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 12px 0 12px; }   /* eleven tabs in two rows */
   nav button { font-size: 0.86rem; line-height: 1.1; padding: 7px 2px; white-space: normal; min-height: 42px; }
 }
 #loading { margin: 8px 0; }
@@ -47,6 +47,15 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 select, input[type="search"] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
 .note { color: var(--muted); font-size: 0.92rem; max-width: 70ch; margin: 0 0 12px; }
+#alt .add, #alt .rm { font: 600 0.8rem var(--cond); padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); cursor: pointer; }
+#alt .alt-par { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+#alt .alt-par h4 { margin: 0 0 6px; }
+#alt .alt-price { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#alt .price-in { font: inherit; width: 6em; padding: 3px 6px; }
+#alt .alt-sub > td { background: var(--bg); }
+#alt .alt-who { display: inline-flex; flex-direction: column; line-height: 1.2; } #alt .alt-who small { font-size: 0.78em; }
+#alt td, #alt th { white-space: nowrap; }
+@media (max-width: 640px) { #alt .alt-wide { display: none; } #alt td, #alt th { padding-left: 6px; padding-right: 6px; } #alt .alt-who { white-space: normal; } }
 .empty { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px; color: var(--muted); }
 .play { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; background: var(--panel); border: 1px solid var(--line);
         border-left: 6px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 8px; }
@@ -415,6 +424,7 @@ document.getElementById("hub-nfl").addEventListener("click", () => { document.ge
   <nav role="tablist" aria-label="Sections">
     <button role="tab" data-tab="mine" aria-selected="true">My board</button>
     <button role="tab" data-tab="plays" aria-selected="false">Plays</button>
+    <button role="tab" data-tab="alt" aria-selected="false">Alt lines</button>
     <button role="tab" data-tab="record" aria-selected="false">Track record</button>
     <button role="tab" data-tab="check" aria-selected="false">Model check</button>
     <button role="tab" data-tab="ast" aria-selected="false">Assists</button>
@@ -441,6 +451,13 @@ document.getElementById("hub-nfl").addEventListener("click", () => { document.ge
     </div>
     </details>
     <div id="plays-list"></div>
+  </section>
+
+  <section id="alt" hidden>
+    <p class="note">The model's own solo-tackle lines: every line from 0.5 to 12.5 for each defender, graded 5.0 (a coin flip) to 10.0 (98% or more). Stake's "Tackles" is solo tackles. <b>Pay up to</b> is the longest price a leg is worth: any price from there toward even money is value.</p>
+    <div id="alt-top"></div>
+    <div class="controls"><input type="search" id="alt-q" placeholder="Search player or team" aria-label="Search alternate lines by player or team"></div>
+    <div id="alt-all"></div>
   </section>
 
   <section id="proj" hidden>
@@ -1141,6 +1158,84 @@ function renderProj() {
   for (const p of rows) tb.append(el("tr", {}, ...[p.player, p.jersey == null ? "" : `#${Math.round(+p.jersey)}`, p.team, p.opp_team, p.group, p.status || "", p.n_prev, num(p.season_avg), p.last == null ? "" : num(p.last, 0), num(p.proj), num(p.proj_solo), p.fp_rel_comb == null ? "" : signedPct(p.fp_rel_comb), num(p.fair_line),
     p.crew_comb == null || Math.abs(p.crew_comb - 1) < 0.005 ? "" : signedPct(p.crew_comb - 1), p.role_signal ? "Yes" : ""].map((c, i) => el("td", { class: cols[i][2] || "" }, String(c ?? "")))));
   t.append(tb);
+}
+
+// ---------------------------------------------------------------- alternate lines (2026-12-30)
+const altDay = (d) => { const t = new Date(`${d}T12:00:00`); return isNaN(t) ? d : t.toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" }); };
+const altKick = (k) => kickoffLocal(new Date(k));
+const altLegLabel = (l) => `${l.player} (${l.team} v ${l.opp}) ${l.side === "Under" ? "U" : "O"}${num(l.line)}`;
+const altWho = (x, star) => el("span", { class: "alt-who" }, x.player + (star ? " *" : ""), el("small", { class: "muted" }, `${x.team} v ${x.opp}`));
+const altLine = (l) => el("b", {}, `${l.side === "Under" ? "U" : "O"}${num(l.line)}`);
+const altBoardLeg = (l) => parlayLegOf({ player: l.player, team: l.team, opp: l.opp, player_id: l.player_id, commence_time: l.kickoff }, l.side, l.line, "player_solo_tackles");
+function altToDraft(l) {
+  if (PARLAY_DRAFT.legs.some((x) => samePlayer(x, l) && x.side === l.side)) { flashNote(`${l.player} is already in the parlay on My board.`); return; }
+  PARLAY_DRAFT.legs.push(altBoardLeg(l)); DIRTY.add("mine");
+  flashNote(`${altLegLabel(l)} added to the parlay on My board (${PARLAY_DRAFT.legs.length} leg${PARLAY_DRAFT.legs.length === 1 ? "" : "s"}).`);
+}
+function altParlayCard(par, open) {
+  const n = par.legs.length, priceIn = el("input", { type: "text", inputmode: "text", placeholder: "e.g. -150", "aria-label": "Stake's price for this parlay", class: "price-in" });
+  const verdict = el("span", { class: "alt-verdict" });
+  const judge = () => { const o = parseOdds(priceIn.value), dec = toDec(o); if (!dec) { verdict.textContent = ""; return; }
+    const ev = par.p * dec - 1; verdict.replaceChildren(el("b", { class: ev >= 0 ? "pos" : "neg" }, ev >= 0 ? `value: ${signedPct(ev)} a bet` : `too short: ${signedPct(ev)} a bet`)); };
+  priceIn.addEventListener("input", judge);
+  const track = el("button", { type: "button", class: "add" }, "Track on My board");
+  track.onclick = () => { const o = parseOdds(priceIn.value); addParlay({ legs: par.legs.map(altBoardLeg), odds: o ?? par.fair, stake: null, book: "Stake" }); DIRTY.add("mine");
+    flashNote(`Parlay of the day added to My board${o == null ? " at its fair price; set Stake's price and your stake there" : ""}.`); };
+  const res = par.result ? el("b", { class: par.result === "Win" ? "pos" : "neg" }, par.result === "Win" ? " WON" : " LOST") : "";
+  return el("div", { class: "alt-par" },
+    el("h4", {}, `${open ? "Parlay of the day" : "Parlay"} · ${altDay(par.day)} · ${n} leg${n === 1 ? "" : "s"}`, res),
+    el("div", { class: "scroll" }, table([["Player"], ["Line"], ["Kick", "alt-wide"], ["Expects", "alt-wide"], ["Grade"], ["Chance"], ["Pay up to"], ...(open ? [] : [["Result"]])],
+      par.legs.map((l) => [altWho(l), altLine(l), altKick(l.kickoff), num(l.mu), num(l.grade), pct(l.p), odds(l.fair),
+        ...(open ? [] : [l.actual == null ? "" : el("span", { class: l.win ? "pos" : "neg" }, `${num(l.actual, 0)} · ${l.win ? "won" : "lost"}`)])]))),
+    el("p", {}, `All ${n} together: `, el("b", {}, pct(par.p)), ...(par.fair != null ? [" · worth ", el("b", {}, odds(par.fair)), " or better"] : []), "."),
+    open ? el("div", { class: "alt-price" }, "Stake's price ", priceIn, " ", verdict, " ", track) : null);
+}
+function renderAlt() {
+  const top = $("#alt-top"); top.replaceChildren();
+  const A = DATA.alt;
+  if (!A || !(A.players || []).length) { top.append(el("div", { class: "empty" }, "No alternate lines yet: they are built each morning for the week's games still to play.")); $("#alt-all").replaceChildren(); return; }
+  if (A.parlay) top.append(altParlayCard(A.parlay, !A.parlay.result && (A.parlay.legs || []).every((l) => new Date(l.kickoff) > new Date())));
+  else top.append(el("p", { class: "muted" }, "No parlay of the day: no slate day ahead this week has two or more games."));
+  const past = (A.parlays || []).filter((x) => !A.parlay || x.day !== A.parlay.day);
+  if (past.length) top.append(more(`This week's other parlays (${past.length})`, ...past.map((x) => altParlayCard(x, false))));
+  const r = A.record;
+  if (r && r.legs) top.append(el("p", { class: "alt-rec" }, `Near-sure legs to date: `, el("b", {}, `${r.won} of ${r.legs}`), ` hit (${pct(r.hit)}; said ${pct(r.said)})`,
+    ...(r.parlays ? [` · parlays of the day: `, el("b", {}, `${r.parlays_won} of ${r.parlays}`), ` (said ${pct(r.parlays_said)})`] : []), "."));
+  const open = (A.legs || []).filter((l) => new Date(l.kickoff) > new Date());
+  const legTable = (ls) => el("div", { class: "scroll" }, table([["Player"], ["Line"], ["Kick", "alt-wide"], ["Expects", "alt-wide"], ["Grade"], ["Chance"], ["Pay up to"], [""]],
+    ls.map((l) => { const b = el("button", { type: "button", class: "add", "aria-label": `Add ${l.player} to the parlay` }, "+"); b.onclick = () => altToDraft(l);
+      return [altWho(l), altLine(l), altKick(l.kickoff), num(l.mu), num(l.grade), pct(l.p), odds(l.fair), b]; })));
+  const days = [...new Set(open.map((l) => l.day))].sort();
+  if (days.length) top.append(section("Near-sure legs", `Grade ${num(A.settings?.legs_min ?? 9.8)}+, a settled role, the Under nearest each player's expected count. One leg per game in a parlay: a busy game sinks every Under in it at once. + adds a leg to the parlay on My board.`,
+    el("h4", {}, altDay(days[0])), legTable(open.filter((l) => l.day === days[0])),
+    ...days.slice(1).map((d) => { const ls = open.filter((l) => l.day === d); return more(`${altDay(d)} (${ls.length} leg${ls.length === 1 ? "" : "s"})`, legTable(ls)); })));
+  renderAltAll();
+}
+function renderAltAll() {
+  const box = $("#alt-all"); box.replaceChildren();
+  const A = DATA.alt; if (!A || !(A.players || []).length) return;
+  const q = $("#alt-q").value.trim().toLowerCase(), now = new Date();
+  const rows = A.players.filter((p) => new Date(p.kickoff) > now && (!q || `${p.player} ${p.team} ${p.opp}`.toLowerCase().includes(q)));
+  const tight = (p, side, g) => { const rs = p.rungs.filter((r) => r.side === side && r.grade >= g); if (!rs.length) return ""; const r = side === "Under" ? rs.reduce((a, b) => (b.line < a.line ? b : a)) : rs.reduce((a, b) => (b.line > a.line ? b : a)); return el("span", {}, el("b", {}, `${side === "Under" ? "U" : "O"}${num(r.line)}`), " ", el("small", { class: "muted" }, pct(r.p))); };
+  const wide = new Set([1, 3, 6, 7]);          // kick, snaps, 8.0 and the Over: off on a phone
+  const t = el("table", { class: "alt-table" }, el("thead", {}, el("tr", {}, ...["Player", "Kick", "Expects", "Snaps", "Under at 9.5", "9.0", "8.0", "Over at 9.0", ""].map((h, i) => el("th", { class: wide.has(i) ? "alt-wide" : "" }, h)))));
+  const shown = (rs) => { const out = []; for (const side of ["Under", "Over"]) { let x = rs.filter((r) => r.side === side).sort((a, b) => (side === "Under" ? a.line - b.line : b.line - a.line));
+    const i = x.findIndex((r) => r.p >= 0.99); if (i >= 0) x = x.slice(0, i + 1); out.push(...(side === "Over" ? x.reverse() : x)); } return out; };
+  const tb = el("tbody");
+  for (const p of rows.slice(0, 400)) {
+    const btn = el("button", { type: "button", class: "rm", "aria-expanded": "false" }, "Ladder");
+    const tr = el("tr", {}, el("td", {}, altWho(p, !p.settled)), el("td", { class: "alt-wide" }, altKick(p.kickoff)), el("td", {}, num(p.mu)), el("td", { class: "alt-wide" }, pct(p.share)),
+      el("td", {}, tight(p, "Under", 9.5)), el("td", {}, tight(p, "Under", 9.0)), el("td", { class: "alt-wide" }, tight(p, "Under", 8.0)), el("td", { class: "alt-wide" }, tight(p, "Over", 9.0)), el("td", {}, btn));
+    const sub = el("tr", { class: "alt-sub", hidden: "" }, el("td", { colspan: "9" }, el("div", { class: "scroll" }, table([["Line"], ["Grade"], ["Chance"], ["Pay up to"], ["DraftKings", "alt-wide"], [""]],
+      shown(p.rungs).map((r) => { const b = el("button", { type: "button", class: "add", "aria-label": `Add ${p.player} ${r.side} ${r.line} to the parlay` }, "+");
+        b.onclick = () => altToDraft({ ...r, player: p.player, team: p.team, opp: p.opp, player_id: p.player_id, kickoff: p.kickoff, mu: p.mu });
+        return [`${r.side} ${num(r.line)}`, el("b", {}, num(r.grade)), pct(r.p), odds(r.fair), r.dk == null ? "" : odds(r.dk) + (toDec(r.dk) && r.p * toDec(r.dk) > 1 ? " ✓" : ""), b]; })))));
+    btn.onclick = () => { const o = sub.hidden; sub.hidden = !o; btn.setAttribute("aria-expanded", String(o)); };
+    tb.append(tr, sub);
+  }
+  t.append(tb);
+  box.append(el("p", { class: "muted" }, `${rows.length} defenders with 60%+ of the snaps expected, games still to play. * a role that is not settled: its grade stops at ${num(DATA.alt.settings?.cap ?? 9.4)}. DraftKings sells Overs only on its ladder; ✓ where its price is worth the chance.`),
+    el("div", { class: "scroll" }, t));
 }
 
 function section(title, lead, ...kids) {
@@ -2075,7 +2170,15 @@ const LEG_MU = { solo: "proj_solo", assists: "proj_ast", combined: "proj" }, LEG
 const samePlayer = (a, b) => (a.player_id && b.player_id ? String(a.player_id) === String(b.player_id) : a.player === b.player && (!a.team || !b.team || a.team === b.team));
 const projOf = (l) => (DATA.proj || []).find((p) => samePlayer(l, p)) || null;
 const boardLineOf = (l, market) => { const ls = (DATA.week_lines || []).filter((x) => x.market === market && samePlayer(l, x)); return ls.find((x) => x.p_claim != null && x.side) || ls[0] || null; };
+// a solo leg's chance from the alternate-line ladder (pipeline/altlines.py) when this week's ladder has the rung: calibrated
+// for every line, not read back from the book's one line (the owner, 2026-12-30)
+function altRung(l) {
+  if (kindOf(l.market) !== "solo" || !DATA.alt?.players) return null;
+  const pl = DATA.alt.players.find((x) => samePlayer(l, x) && (!l.team || !x.team || l.team === x.team)); if (!pl) return null;
+  const r = pl.rungs.find((x) => x.side === l.side && +x.line === +l.line); return r ? { ...r, mu: pl.mu } : null;
+}
 function legChance(l) {
+  const ar = altRung(l); if (ar) return { p: ar.p, how: "alt", mu: ar.mu };
   const pr = projOf(l), k = kindOf(l.market), line = +l.line; if (!isFinite(line)) return null;
   const phi = +(pr?.[LEG_PHI[k]]) || 1.15, bl = boardLineOf(l, l.market); let mu = pr ? +pr[LEG_MU[k]] : NaN, how = "model";
   if (bl && bl.p_claim != null && bl.side) { const m = impliedMean(bl.side === "Over" ? +bl.p_claim : 1 - +bl.p_claim, phi, +bl.line); if (isFinite(m)) { mu = m; how = "engine"; } }
@@ -2212,7 +2315,7 @@ function parlayForm() {
     d.legs.forEach((l, i) => {
       const info = el("small", { class: "leg-info" });
       const showInfo = () => { const c = legChance(l), off = l.base != null && isFinite(+l.line) ? +l.line - l.base : null;
-        info.textContent = [l.base != null ? `board ${num(l.base)}${off ? ` (alternate ${off > 0 ? "+" : ""}${Number.isInteger(off) ? off : num(off)})` : ""}` : "no line on the board", c ? `model ${Math.round(c.p * 100)}%${c.how === "model" ? " (projection only)" : ""}` : ""].filter(Boolean).join(" · "); };
+        info.textContent = [l.base != null ? `board ${num(l.base)}${off ? ` (alternate ${off > 0 ? "+" : ""}${Number.isInteger(off) ? off : num(off)})` : ""}` : "no line on the board", c ? `model ${Math.round(c.p * 100)}%${c.how === "model" ? " (projection only)" : c.how === "alt" ? " (alt-line grade)" : ""}` : ""].filter(Boolean).join(" · "); };
       const side = el("select", { "aria-label": `Side for ${l.player}` }, ...["Under", "Over"].map((v) => { const o = el("option", { value: v }, v); if (v === l.side) o.selected = true; return o; }));
       side.addEventListener("change", () => { l.side = side.value; rebase(l); drawLegs(); });
       const ln = el("input", { type: "text", inputmode: "decimal", value: l.line == null ? "" : String(l.line), placeholder: "line", "aria-label": `Line for ${l.player}`, class: "line-in" });
@@ -3280,6 +3383,7 @@ function glossTerms() {
       ["Unit", "A fixed stake the record is kept in, so a bettor with a $10 unit and one with a $100 unit read the same page. Every pick carries its own suggested stake in units (see Stake, slate sizing); 'Units, 1 per bet' is the record if every pick were one unit."],
       ["Hit rate", "Wins divided by wins plus losses (pushes and voids left out). The break-even hit rate at −110 is 52.4%, so a 55% hit rate on −110 prices is a profit and a 51% one is a loss."],
       ["Return per bet (ROI)", "Units won or lost divided by bets made. +5% means five cents of profit for every dollar staked over the sample. The best sustained numbers in any market are single digits."],
+      ["Alt lines, near-sure leg, parlay of the day", "The Alt lines tab grades every solo-tackle line from 0.5 to 12.5 for each defender: 5.0 is a coin flip, 10.0 a 98% chance or more. The chance comes from the model's expected count and its spread, calibrated on every past line from 2024 on and tested on seasons it was not fitted on. A near-sure leg is an Under graded 9.8 or more for a player whose role is settled, at the line nearest his expected count. The parlay of the day takes one such leg from each game of the next slate day (the surest five), because a game with more plays than expected sinks every Under in it at once. Pay up to is the longest price a leg or parlay is worth; a shorter price than that is not worth taking, however safe the leg. The legs are recorded at kickoff and graded on the official solo count."],
       ["Parlay, same-game parlay", "Two or more legs that must all win; the payout multiplies the decimal odds, so the price is long and the chance is the product of the legs' chances (two 60% legs together hit 36%). A same-game parlay has legs from one game: the book prices it itself, under the product when the legs move together, and restricts which markets can go in one, which is why the site's parlay is two combined-tackle legs and why its odds are marked as an estimate when both legs share a game. Every leg must be a pick in its own right."],
       ["Slip link", "The 'Bet at DraftKings' links on a pick or parlay open the book's app with that selection already on the slip. theScore Bet has no slip link: its lines come from the US theScore Bet feed (the former ESPN BET), whose links the Alberta app cannot open, so find the player in the app by hand, and check the price there, since the Alberta book can price differently. Prices there can differ from the ones pulled here; the pick stands on the price shown on the site."]]],
     ["The projection", [
@@ -3365,10 +3469,10 @@ function renderGloss() {
 // ---------------------------------------------------------------- tabs and start-up
 // The page opens on My board. It needs three small files (meta, the board, the parlays), so those are waited for and the
 // board is drawn; the six larger ones load behind it. A tab is drawn the first time it is opened, not at start-up.
-const TABS = ["mine", "plays", "record", "check", "ast", "gloss", "patch", "ledger", "sync", "proj"];
-const RENDER = { mine: () => renderMine(), plays: () => renderPlays(), record: () => renderRecord(), check: () => renderCheck(), ast: () => renderAssists(), gloss: () => renderGloss(),
+const TABS = ["mine", "plays", "alt", "record", "check", "ast", "gloss", "patch", "ledger", "sync", "proj"];
+const RENDER = { mine: () => renderMine(), plays: () => renderPlays(), alt: () => renderAlt(), record: () => renderRecord(), check: () => renderCheck(), ast: () => renderAssists(), gloss: () => renderGloss(),
   patch: () => renderPatch(), ledger: () => renderLedger(), sync: () => renderSyncTab(), proj: () => { renderDaybar(); renderProj(); } };
-const WAITS = new Set(["record", "check", "ast", "patch", "proj"]);   // tabs that are nothing without the larger files
+const WAITS = new Set(["alt", "record", "check", "ast", "patch", "proj"]);   // tabs that are nothing without the larger files
 const BOOT = { first: false, rest: false }, DIRTY = new Set(TABS);
 let TAB = "mine";
 function draw(id) { if (BOOT.first && DIRTY.has(id) && (BOOT.rest || !WAITS.has(id))) { DIRTY.delete(id); RENDER[id](); } }
@@ -3392,9 +3496,10 @@ function show(id) {
   ["#ast-book", "#ast-side", "#ast-sort", "#ast-picks-only", "#ast-best-only"].forEach((s) => $(s).addEventListener("change", renderAssists));
   ["#picks-only", "#market", "#best-only", "#slate", "#pos", "#side", "#sort", "#book"].forEach((s) => $(s).addEventListener("change", renderPlays));
   $("#q").addEventListener("input", renderProj);
+  $("#alt-q").addEventListener("input", renderAltAll);
   $("#proj-slate").addEventListener("change", renderProj);
   loadSyncCfg();
-  const rest = Promise.all(["projections", "results", "backtest", "lines_week", "patchlog", "actuals"].map(load));
+  const rest = Promise.all(["projections", "results", "backtest", "lines_week", "patchlog", "actuals", "altlines"].map(load));
   [DATA.meta, DATA.bets, DATA.parlays] = await Promise.all(["meta", "bets", "parlays"].map(load));
   BOOT.first = true;
   renderMeta();
@@ -3403,7 +3508,7 @@ function show(id) {
   liveLoop();
   if (SYNC.cfg) runSync();
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && SYNC.cfg) runSync(); });
-  [DATA.proj, DATA.results, DATA.backtest, DATA.week_lines, DATA.patch, DATA.actuals] = await rest;
+  [DATA.proj, DATA.results, DATA.backtest, DATA.week_lines, DATA.patch, DATA.actuals, DATA.alt] = await rest;
   BOOT.rest = true;
   for (const t of TABS) if (t !== "sync") DIRTY.add(t);     // the board and the plays read the larger files too (records, jersey numbers, official results)
   if (TAB === "mine") { DIRTY.delete("mine"); renderMine(); } else draw(TAB);

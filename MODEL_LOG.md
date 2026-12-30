@@ -106,6 +106,12 @@ The records are kept apart from week 16: "Since the rebuild" is the Baseboard's 
 (`config.BASEBOARD_LIVE`); "Since the engine" is closed (weeks 10 to 15, the engine's own picks); the Slammer's two
 picks (week 15, Monday, 0-2) count only in "All plays to date".
 
+**Alternate solo lines (from 2026-12-30, decision AL1).** The same expected count and spread give the chance of every
+solo line 0.5 to 12.5 for each defender, calibrated per side (`pipeline/altlines.py`, `config.ALTLINES`), graded 5.0 to
+10.0 on the Alt lines tab with the price each is worth. The near-sure legs (Unders at 9.8+, settled roles) and a parlay
+of the day (one leg a game, the next slate day) are recorded in `data/alt_legs.csv` and graded on the official solo
+count. They are not picks: no units, and outside the weekly five and its records.
+
 ## The Slammer (rebuilt from scratch 2026-12-21; one game of picks; since 2026-12-22 only the A grade's second opinion)
 
 The owner, after week 15: "completely rewrite your entire algorithm ... an entirely new formula ... rework everything
@@ -332,6 +338,18 @@ in-sample. The full write-up is Research round 11.
   No filter rescued C on all three seasons (rejected register). The line log still scores every line in the band.
   **Revert** (C back at 0.25) if the 58% to 60% band, scored on the line log at DraftKings' price on the side the model
   takes, returns above +5% a bet over its next 150 lines.
+- **AL1. Alternate solo lines and the parlay of the day** (`pipeline/altlines.py`, `config.ALTLINES`; the owner,
+  2026-12-30). Every defender with 60%+ of the snaps expected gets the chance of every solo line 0.5 to 12.5, Under and
+  Over, from the Baseboard's expected count and spread, calibrated per side on four features (the raw chance, the
+  chance one plays-model miss into a busy game for Unders or a quiet one for Overs, a settled role, the snap-share
+  swing); grade 5 + 5 x (chance - 0.5) / 0.48, capped at 9.4 for a role that is not settled. A near-sure leg: an Under
+  at grade 9.8+, settled role, the line nearest his expected count. The parlay of the day: the next Edmonton slate day
+  with two or more games, one leg a game (smallest cushion), the surest five; fixed at that day's first kickoff. Rule
+  0: no price enters a chance, a grade or a choice of leg; "Pay up to" is the chance as a price. Not a pick: no units,
+  outside the weekly five and every record but its own (`data/alt_legs.csv`, the tab's own line). **Revert** (the tab
+  and the log stay; the legs are called a test again) if the near-sure legs, graded on the official solo count, hit
+  more than 2 points under what they said over their first 300 legs, or the parlays of the day win under 75% over
+  their first 20.
 - **BB4. Settings and calibration frozen** at the 2026-12-22 fit. Refit with `tools/baseboard_study.py` at the start
   of a season or after 300 new graded lines, choosing settings on the earliest season only.
 - **BB5. The records apart.** "Since the engine" closed at week 15 (`config.ENGINE_LIVE["last_week"]`) and holds the
@@ -3442,6 +3460,53 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-30, afternoon (alternate solo lines: every defender's ladder, the near-sure legs and a parlay of the day, on the site and recorded)
+
+**What.** A new tab, **Alt lines**, built by every daily and every odds pull (`run.write_alt_lines`,
+`pipeline/altlines.py`, `config.ALTLINES`; decision AL1). For each defender with 60%+ of the snaps expected in a game
+still to play: the chance and grade (5.0 a coin flip to 10.0 at 98%) of every solo line from 0.5 to 12.5, Under and
+Over, with **Pay up to**, the longest price the chance is worth, and DraftKings' alternate Over beside it when a ladder
+was pulled that week (no ladder is pulled automatically: they cost about 20 credits a game). The **near-sure legs**:
+for each settled-role player, the Under nearest his expected count that grades 9.8+ (at most five over it), listed by
+day. The **parlay of the day**: the next Edmonton slate day with two or more games still to kick off, one leg a game
+(the smallest cushion: a game with more plays than forecast sinks every Under in it at once), the surest five; a box
+takes Stake's price and says whether it pays, and one button tracks it on My board. Players ruled out drop off. The
+legs are written to `data/alt_legs.csv` (a game not yet started is rewritten each run; one that has kicked off is
+frozen, and a day's parlay is fixed at its first kickoff), graded on the official solo count each morning, and
+counted on the tab. My board's parlay builder now prices a solo leg from this ladder when the rung is there ("alt-line
+grade"), so an alternate line at Stake gets its own calibrated chance rather than one read back from the book's line.
+Players without the ladder keep the old way. The calibration's study: `tools/altline_study.py`.
+**Why.** The owner: "if we are maybe estimating a player to get under four tackles and we can get them on an alternate
+line for under six tackles at like -300 that could be a great parlay opportunity". The experiment of 2026-12-27 graded
+those lines by hand for one Sunday; this makes it a daily output with a record (vision 2, timelier; vision 1, easier).
+The edge it can hold is the one the vision names: a far Under is a line the book prices by rule of thumb, and the model
+says how far the rung is from the player's own count. Rule 0 holds: a price never enters a chance, a grade or the
+choice of a leg; it is only compared with "Pay up to".
+**Evidence.** (1) **Calibration, walk-forward by season** on the Baseboard's own out-of-sample rows (one row per lined
+player-game and solo rung kept where the raw chance is 50% to 99.99%; train on earlier seasons, test on the next).
+2025 Unders (trained on 2024, 16,662 rungs): said 61.2% hit 63.5%, 75.1/77.8, 82.7/81.0, 87.7/89.4, 91.6/91.1,
+94.1/95.2, 96.1/95.7, 97.5/97.7, 99.6/99.6; grade 9.8+ said 99.2% hit 99.3% (7,276). 2026 Unders (trained on 2024-25,
+19,274 rungs through week 16): 61.5/60.5, 75.1/74.8, 82.6/83.5, 87.6/86.6, 91.5/91.8, 94.0/93.2, 96.1/95.6, 97.5/97.7,
+99.6/99.6; 9.8+ said 99.3% hit 99.2% (7,968). Overs: 2025 run 2 to 3 points under what they say in the middle bands
+(said 82.5 hit 79.4; 87.5/84.3), 2026 within 3 points either way; the near-sure legs and the parlay are Unders only.
+The coefficients stored are fitted on all three seasons (Under: -1.0066, 4.5834, -3.6358, -0.157, -1.4865; Over:
+0.6177, -1.0764, 2.1177, 0.1036, 1.7211). (2) **The near-sure legs as the tab picks them**, out of sample: 2025, 1,259
+legs, said 97.1% hit 97.5% (32 missed), average line 3.9 over the expected count; 2026, 1,311, said 97.1% hit 97.1%
+(38 missed). At 9.5+ instead: 95.7% and 94.7%, too many misses to parlay five. (3) **A five-leg parlay a week**, one leg
+a team, the surest five: 2025 won 17 of 18 weeks (said 89.5%), 2026 15 of 16 (said 89.5%); at 9.5+ only 12 of 18 and
+14 of 16. The parlay of the day is the same rule on one slate day. (4) **Week 17 board** (Wednesday): 313 defenders, 136
+near-sure legs, Saturday's parlay Travon Walker U4.5 (98%) and George Karlaftis U4.5 (97%), 95% together, worth -2030.
+(5) Smoke test (the ladder's file and grades, the calibration's direction and fair prices, a parlay fixed at kickoff
+when the board then moves, the legs graded and counted) and browser test (the tab at a phone's and a computer's
+width, the price box, a ladder opened, a leg sent to My board at the alt-line chance) pass. A real daily in a scratch
+copy ran clean in 2m13s and wrote the file.
+**Caveats.** Books shade far Unders: a 98% leg is worth -4900, and if Stake asks -1500 the leg still pays but a parlay
+of five such legs at -1500 each pays only +38%. The tab says what each is worth; it does not say Stake's price. The record
+starts with week 17's games; the walk-forward is on lined players (those with a book line), the tab shows every
+defender with 60%+ of the snaps, so the near-sure legs are held to settled roles.
+**Revert if** (AL1) the near-sure legs hit more than 2 points under what they said over their first 300, or the
+parlays of the day win under 75% over their first 20: the tab then says they are a test, not a play.
+
 ### 2026-12-30 (the C grade is off: a 58% to 60% chance is no longer a pick; BB4's refit run and not needed)
 
 **What.** `config.BASEBOARD["c_off"] = True`: `baseboard.grade` gives no C, so a line at 58% to 60% is not a pick and
@@ -5754,3 +5819,7 @@ Never tested; each with what would justify it. Anything tested and dropped is in
 - **A browser test that reads a card's `innerText` inside a closed `<details>` gets nothing.** Chromium returns an
   empty string for text it does not render, so a settled parlay in the folded "Settled" group read as missing
   (2026-12-01). Read `textContent`, or open the fold first; the same goes for a column a phone's width hides.
+- **The site's `table(headers, rows)` takes each header as `[label, class]`.** A plain string is destructured
+  letter by letter, so a header "Leg" shows as "L" with the class "e" (2026-12-30, the Alt lines tab's first draft);
+  and `el()` does not flatten an array child, so a conditional `[a, b]` prints "[object HTMLElement]". Pass
+  `[["Leg"], ["Kick", "cls"]]` and spread conditional children with `...(x ? [a, b] : [])`.
