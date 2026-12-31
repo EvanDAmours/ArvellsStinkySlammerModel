@@ -3467,6 +3467,21 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-31, later (NHL hits: legs hit, every leg counted)
+
+**What.** The hockey page's totals (Active, Settled and ROI) show "legs hit": every leg that won or lost, singles and parlay
+legs alike, as a percentage and a record. A leg of a parlay that is still open counts once its own game is in; a void, a push
+and a leg the parlay no longer needed are left out. The bet record beside it now says "bets won" with its percentage. The
+totals grid fits its tiles to the width (five on Active and Settled). The ROI tab's leg tables count legs of open parlays too.
+
+**Why.** The owner asked for an overall hit rate that includes each parlay's legs, since a parlay counts as one bet but holds
+several picks (easier site).
+
+**Evidence.** `tests/browser_test.py`: on the test's bets the legs hit read 4-3 (57%) by hand, 5-3 after a win on another day;
+the page is clean at a phone's width and a computer's. Smoke test passes.
+
+**Revert.** Remove `legTally`/`legTile` and their tiles from `docs/nhl.html` and the two checks from `tests/browser_test.py`.
+
 ### 2026-12-31 (NHL hits: an ROI tab)
 
 **What.** The hockey page (`docs/nhl.html`) has a third tab, ROI, next to Active and Settled. It shows profit, the return on the

@@ -32,7 +32,7 @@ header a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .tabs { display: flex; gap: 6px; margin: 14px 0 12px; }
 .tabs button { font: 600 1rem var(--cond); padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
-.totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0 0 12px; }
 .totals div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
 .totals b { display: block; font: 700 1.4rem/1.1 var(--cond); font-variant-numeric: tabular-nums; }
 .totals span { color: var(--muted); font-size: 0.8rem; }
@@ -261,7 +261,7 @@ function render() {
   const net = closed.reduce((t, b) => t + (profit(b) || 0), 0);
   const tile = (big, label, cls) => el("div", {}, el("b", { class: cls || "" }, big), el("span", {}, label));
   tot.append(tile(String(open.length), `active bet${open.length === 1 ? "" : "s"}`), tile(money(risk) || "$0.00", `staked · ${money(risk + toWin) || "$0.00"} payout`),
-             tile(`${w}-${l}`, "settled record"), tile(signed(net) || "$0.00", "settled profit", net > 0 ? "pos" : net < 0 ? "neg" : ""));
+             tile(`${w}-${l}`, `bets won${w + l ? ` · ${Math.round((100 * w) / (w + l))}%` : ""}`), legTile(), tile(signed(net) || "$0.00", "settled profit", net > 0 ? "pos" : net < 0 ? "neg" : ""));
   if (LIVE.error && open.length) box.append(el("div", { class: "warn" }, `ESPN's feed is not answering (${LIVE.error}). Hits will update when it is back; you can always set a result by hand.`));
   if (!list.length) { box.append(el("div", { class: "empty" }, VIEW === "settled" ? "No settled bets yet." : "No active bets. Add one with “+ Add a hit bet or parlay” above.")); return; }
   const order = (b) => { const l = legsOf(b)[0], g = gameOf(l); return `${l.day}|${g?.start || l.start || ""}|${l.player}`; };
@@ -282,6 +282,11 @@ function render() {
 // ---- ROI: every settled bet with a stake; a void or a push returns the stake and is left out of the money at risk
 const resOf = (b) => b.result || b.settled?.result;
 const legRes = (l) => l.result || l.settled?.result;
+// every leg that won or lost, singles and parlay legs alike, a leg of a parlay still open included once its game is in;
+// a void, a push and a leg the parlay did not need are left out
+function legTally() { let w = 0, l = 0; for (const x of BETS.flatMap(legsOf)) { const r = legRes(x); if (r === "Win") w++; else if (r === "Loss") l++; } return { w, l }; }
+function legTile() { const { w, l } = legTally(), n = w + l;
+  return el("div", {}, el("b", {}, n ? `${Math.round((100 * w) / n)}%` : "–"), el("span", {}, `legs hit · ${w}-${l}, singles and parlay legs`)); }
 function roiRow(name, bets) {
   const dec = bets.filter((b) => ["Win", "Loss"].includes(resOf(b)));
   const w = dec.filter((b) => resOf(b) === "Win").length, l = dec.length - w, other = bets.length - dec.length;
@@ -344,14 +349,14 @@ function renderROI() {
   const tot = $("#totals"), box = $("#list"); tot.replaceChildren(); box.replaceChildren();
   const closed = BETS.filter(isDone), all = roiRow("All", closed);
   const tile = (big, lab, c) => el("div", {}, el("b", { class: c || "" }, big), el("span", {}, lab));
-  tot.append(tile(signed(all.pr) || "$0.00", "profit", cls(all.pr)), tile(roiTxt(all.roi), "return on money staked", cls(all.roi)), tile(money(all.staked) || "$0.00", "staked on settled bets"),
-             tile(`${all.w}-${all.l}`, `record · hit ${pctTxt(all.hit)}, needed ${pctTxt(all.need)}`));
+  tot.append(tile(signed(all.pr) || "$0.00", "profit", cls(all.pr)), tile(roiTxt(all.roi), `return on ${money(all.staked) || "$0.00"} staked`, cls(all.roi)),
+             tile(`${all.w}-${all.l}`, `bets won · ${pctTxt(all.hit)}, needed ${pctTxt(all.need)}`), legTile());
   if (!closed.length) { box.append(el("div", { class: "empty" }, "No settled bets yet: the return shows here once your first bet is graded.")); return; }
   const singles = closed.filter((b) => !b.legs), pars = closed.filter((b) => b.legs);
   const band = (b) => { const o = Number(b.settled?.odds ?? b.odds); if (!o) return null; return o <= -200 ? "-200 or shorter" : o < -130 ? "-199 to -131" : o < 130 ? "-130 to +129" : o < 300 ? "+130 to +299" : "+300 or longer"; };
   const bandOrder = ["-200 or shorter", "-199 to -131", "-130 to +129", "+130 to +299", "+300 or longer"];
   // every leg, singles and parlay legs alike: did the player clear his line (a parlay leg carries no money of its own)
-  const legs = closed.flatMap((b) => legsOf(b).filter((l) => ["Win", "Loss"].includes(legRes(l))).map((l) => ({ ...l, stake: b.legs ? 0 : b.stake, settled: { result: legRes(l) }, odds: l.odds ?? (b.legs ? null : b.odds) })));
+  const legs = BETS.flatMap((b) => legsOf(b).filter((l) => ["Win", "Loss"].includes(legRes(l))).map((l) => ({ ...l, stake: b.legs ? 0 : b.stake, settled: { result: legRes(l) }, odds: l.odds ?? (b.legs ? null : b.odds) })));
   const legRow = (name, ls) => { const w = ls.filter((l) => l.settled.result === "Win").length; return { name, n: ls.length, w, l: ls.length - w }; };
   const players = [...groupBy(legs, (l) => l.player)].map(([n, ls]) => legRow(n, ls)).filter((r) => r.n >= 2).sort((a, b) => b.n - a.n || b.w / b.n - a.w / a.n).slice(0, 15);
   const legTable = (title, lead, rows) => !rows.length ? null : el("div", { class: "card" }, el("h2", {}, title), el("p", { class: "lead" }, lead),
@@ -364,7 +369,7 @@ function renderROI() {
     roiTable("By line (singles)", null, [...groupBy(singles, (b) => `${b.side} ${b.line}`)].sort((a, b) => a[0].localeCompare(b[0])).map(([k, bs]) => roiRow(k, bs))),
     roiTable("By price", "Each bet at its own price; a parlay at the slip's.", bandOrder.map((k) => roiRow(k, closed.filter((b) => band(b) === k)))),
     roiTable("By book", null, [...groupBy(closed, (b) => b.book || "No book")].map(([k, bs]) => roiRow(k, bs))),
-    legTable("Legs by line", "Every leg, singles and parlay legs alike: how often the player cleared his line.", [...groupBy(legs, (l) => `${l.side} ${l.line}`)].sort((a, b) => a[0].localeCompare(b[0])).map(([k, ls]) => legRow(k, ls))),
+    legTable("Legs by line", "Every leg, singles and parlay legs alike (a leg of an open parlay once its game is in): how often the player cleared his line.", [...groupBy(legs, (l) => `${l.side} ${l.line}`)].sort((a, b) => a[0].localeCompare(b[0])).map(([k, ls]) => legRow(k, ls))),
     legTable("Players", "Players with two legs or more, singles and parlay legs alike.", players),
   ].filter(Boolean));
 }

@@ -827,6 +827,8 @@ def run_nhl(browser):
         tot = pg.evaluate("document.querySelector('#totals').innerText.replace(/\\n/g, ' ')")
         # before: 1-2, -$30.57; the lost parlay -$10.00; the reduced one 10 at -212: +$4.72
         check("2-3" in tot and "-$35.85" in tot and "paid at -212" in pg.evaluate("document.querySelector('#list').innerText"), f"settled parlays count once each in the record and profit {at} ({tot})")
+        # legs hit, singles and parlay legs alike: singles Eklund L, Klapka W, McBain L; parlays Klapka W (open parlay), McBain L + Klapka W, Klapka W (+ a void)
+        check("57%" in tot and "legs hit · 4-3" in tot, f"the legs hit count every leg, singles and parlay legs alike {at} ({tot})")
         # the ROI tab: profit over the money at risk (a void returns its stake and is left out): $80 staked, -$35.85, -44.8%;
         # singles 1-2 with a void, $60, -$30.57, -50.9%; 2-leg parlays 1-1, $20, -$5.28, -26.4%
         pg.click(".tabs button[data-v='roi']")
@@ -842,7 +844,7 @@ def run_nhl(browser):
         bb = pg.locator("#list .chart svg").bounding_box()
         pg.mouse.move(bb["x"] + bb["width"] - 12, bb["y"] + bb["height"] / 2)
         ch = pg.evaluate("({ tip: document.querySelector('#list .chart .tip').textContent, hidden: document.querySelector('#list .chart .tip').hidden, days: document.querySelectorAll('#list details tbody tr').length, tot: document.querySelector('#totals').innerText.replace(/\\n/g, ' ') })")
-        check(not ch["hidden"] and "-$35.85 on 6 bets" in ch["tip"] and "-$25.85 to date" in ch["tip"] and ch["days"] == 2 and "-$25.85" in ch["tot"],
+        check(not ch["hidden"] and "-$35.85 on 6 bets" in ch["tip"] and "-$25.85 to date" in ch["tip"] and ch["days"] == 2 and "-$25.85" in ch["tot"] and "legs hit · 5-3" in ch["tot"],
               f"the running profit is drawn by day with a tooltip and a table of the days {at} ({ch})")
         r = pg.evaluate(PROBE, "body")
         check(not errors and not r["bad"] and not r["overflow"] and not r["squeezed"], f"the ROI tab is clean {at} ({errors[:1]} {r['bad']} {r['wide']} {r['squeezed']})")
