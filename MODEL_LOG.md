@@ -3467,6 +3467,25 @@ and the McDuffie solo row). Week 7 logged no claims and cannot be checked.
 
 Newest first. Entries through 2026-11-09 (evening) are in MODEL_LOG_ARCHIVE.md.
 
+### 2026-12-31 (NHL hits: an ROI tab)
+
+**What.** The hockey page (`docs/nhl.html`) has a third tab, ROI, next to Active and Settled. It shows profit, the return on the
+money staked (ROI = profit / stake on bets that won or lost; a void or a push returns its stake and is left out), the money
+staked, and the record with how often the bets hit against how often they had to hit to break even at their prices. Below:
+the running profit by day (a line with a tooltip per day and a table of the days), then ROI by kind (singles, 2-leg, 3+ leg
+parlays), by line (singles), by price band (each bet at its own price; a parlay at the slip's) and by book, and every leg's hit
+rate by line and by player (singles and parlay legs alike, players with two legs or more). It reads the same bets in the browser;
+nothing new is stored.
+
+**Why.** The owner asked for an ROI tracker for NHL hits (easier site). Settled showed only the record and total profit.
+
+**Evidence.** `tests/browser_test.py`: on the test's settled bets the tab shows -$35.85 on $80 staked, -44.8%, singles 1-2
+with a void at -50.9% and 2-leg parlays 1-1 at -26.4% (worked by hand); a win on an earlier day draws the running profit,
+the tooltip names the day and its total to date, and the tab is clean at a phone's width and a computer's. Smoke test passes.
+
+**Revert.** Remove the ROI tab button and `renderROI` with its helpers from `docs/nhl.html`, and the ROI checks from
+`tests/browser_test.py`; nothing else depends on them.
+
 ### 2026-12-30, evening (Alt lines: value legs and two tickets replace the near-sure parlay; DraftKings' alternate ladder pulled live)
 
 **What.** The parlay of the day (five near-sure legs) is gone. In its place: (1) **DraftKings' alternate solo ladder**

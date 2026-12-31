@@ -70,6 +70,19 @@ details.add > summary { cursor: pointer; padding: 10px 14px; font: 700 1.05rem v
 .bet .leg .who { font-size: 0.95rem; } .bet .leg .game { font-size: 0.82rem; }
 .bet .leg .lh { text-align: right; } .bet .leg .lh b { font: 700 1.35rem/1 var(--cond); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .bet.parlay .now { grid-row: 1 / span 2; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px 12px; margin: 0 0 12px; }
+.card h2 { font: 700 1.15rem var(--cond); margin: 0 0 6px; }
+.card .lead { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+.scroll { overflow-x: auto; }
+.roi { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.roi th { font: 600 0.8rem var(--cond); color: var(--muted); text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.roi td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.roi th:first-child, .roi td:first-child { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.roi tr:last-child td { border-bottom: 0; }
+.chart { position: relative; }
+.chart svg { display: block; max-width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.chart .axis { font: 500 11px var(--sans); fill: var(--muted); }
+.chart .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); font-size: 0.8rem; padding: 4px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); }
 .foot { color: var(--muted); font-size: 0.82rem; margin-top: 18px; max-width: 70ch; }
 @media (max-width: 640px) {
   header h1 { font-size: 1.7rem; }
@@ -77,6 +90,7 @@ details.add > summary { cursor: pointer; padding: 10px 14px; font: 700 1.05rem v
   .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form label.wide { grid-column: 1 / -1; }
   .bet .now b { font-size: 1.6rem; }
+  .roi .wide { display: none; }
 }
 </style>
 </head>
@@ -105,6 +119,7 @@ details.add > summary { cursor: pointer; padding: 10px 14px; font: 700 1.05rem v
   <div class="tabs" role="tablist">
     <button type="button" role="tab" data-v="active" aria-selected="true">Active</button>
     <button type="button" role="tab" data-v="settled" aria-selected="false">Settled</button>
+    <button type="button" role="tab" data-v="roi" aria-selected="false">ROI</button>
   </div>
   <div id="totals" class="totals"></div>
   <div id="list"></div>
@@ -237,6 +252,7 @@ function profit(b) { const r = b.result || b.settled?.result, dec = toDec(b.sett
 // ---- the page
 let VIEW = "active";
 function render() {
+  if (VIEW === "roi") { renderROI(); return; }
   const done = isDone, list = BETS.filter((b) => (VIEW === "settled" ? done(b) : !done(b)));
   const tot = $("#totals"), box = $("#list"); tot.replaceChildren(); box.replaceChildren();
   const open = BETS.filter((b) => !done(b)), closed = BETS.filter(done);
@@ -263,6 +279,96 @@ function render() {
         sel, ed, es, rm)));
   }
 }
+// ---- ROI: every settled bet with a stake; a void or a push returns the stake and is left out of the money at risk
+const resOf = (b) => b.result || b.settled?.result;
+const legRes = (l) => l.result || l.settled?.result;
+function roiRow(name, bets) {
+  const dec = bets.filter((b) => ["Win", "Loss"].includes(resOf(b)));
+  const w = dec.filter((b) => resOf(b) === "Win").length, l = dec.length - w, other = bets.length - dec.length;
+  const staked = dec.reduce((t, b) => t + (Number(b.stake) || 0), 0), pr = bets.reduce((t, b) => t + (profit(b) || 0), 0);
+  const imp = dec.map((b) => toDec(b.settled?.odds ?? b.odds)).filter(Boolean).map((d) => 1 / d);
+  return { name, n: bets.length, w, l, other, staked, pr, roi: staked ? pr / staked : null, need: imp.length ? imp.reduce((a, x) => a + x, 0) / imp.length : null, hit: dec.length ? w / dec.length : null };
+}
+const pctTxt = (x) => (x == null ? "–" : `${(x * 100).toFixed(0)}%`);
+const roiTxt = (x) => (x == null ? "–" : `${x >= 0 ? "+" : ""}${(x * 100).toFixed(1)}%`);
+const cls = (x) => (x > 0 ? "pos" : x < 0 ? "neg" : "");
+function roiTable(title, lead, rows) {
+  rows = rows.filter((r) => r.n);
+  if (!rows.length) return null;
+  const head = el("tr", {}, ...[["", ""], ["Bets", ""], ["Record", ""], ["Hit", ""], ["Needed", "wide"], ["Staked", "wide"], ["Profit", ""], ["ROI", ""]].map(([t, c]) => el("th", { class: c || null }, t)));
+  const body = rows.map((r) => el("tr", {}, el("td", {}, r.name), el("td", {}, String(r.n)), el("td", {}, `${r.w}-${r.l}${r.other ? ` (${r.other} void/push)` : ""}`),
+    el("td", {}, pctTxt(r.hit)), el("td", { class: "wide" }, pctTxt(r.need)), el("td", { class: "wide" }, money(r.staked)),
+    el("td", { class: cls(r.pr) }, signed(r.pr) || "$0.00"), el("td", { class: cls(r.roi) }, el("b", {}, roiTxt(r.roi)))));
+  return el("div", { class: "card" }, el("h2", {}, title), lead ? el("p", { class: "lead" }, lead) : null,
+    el("div", { class: "scroll" }, el("table", { class: "roi" }, el("thead", {}, head), el("tbody", {}, ...body))));
+}
+const groupBy = (xs, f) => { const m = new Map(); for (const x of xs) { const k = f(x); if (k == null) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; };
+const lastDay = (b) => legsOf(b).map((l) => l.day).filter(Boolean).sort().pop() || "";
+function profitChart(bets) {
+  // one series (running profit by day): no legend; a zero line; a crosshair and tooltip on the nearest day
+  const days = [...groupBy(bets, lastDay)].sort((a, b) => a[0].localeCompare(b[0]));
+  if (days.length < 2) return null;
+  let run = 0; const pts = days.map(([d, bs]) => { const dp = bs.reduce((t, b) => t + (profit(b) || 0), 0); run += dp; return { d, v: run, dp, n: bs.length }; });
+  const W = Math.max(280, Math.round(($("#list").clientWidth || 640) - 30)), H = 190, L = 58, R = 10, T = 12, B = 24, lo = Math.min(0, ...pts.map((p) => p.v)), hi = Math.max(0, ...pts.map((p) => p.v)), span = hi - lo || 1;
+  const x = (i) => L + (i * (W - L - R)) / (pts.length - 1), y = (v) => T + ((hi - v) * (H - T - B)) / span;
+  const NS = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `Running profit by day: ${signed(run)} after ${pts.length} days` });
+  const txt = (s, a) => { const e = mk("text", { class: "axis", ...a }); e.textContent = s; return e; };
+  svg.append(mk("line", { x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: "var(--line)", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+  svg.append(txt(signed(hi) || "$0", { x: L - 6, y: y(hi) + 4, "text-anchor": "end" }), txt(lo < 0 ? signed(lo) : "$0.00", { x: L - 6, y: y(lo) + 4, "text-anchor": "end" }));
+  if (hi > 0 && lo < 0) svg.append(txt("$0", { x: L - 6, y: y(0) + 4, "text-anchor": "end" }));
+  svg.append(txt(dayName(pts[0].d), { x: L, y: H - 6, "text-anchor": "start" }), txt(dayName(pts[pts.length - 1].d), { x: W - R, y: H - 6, "text-anchor": "end" }));
+  svg.append(mk("polyline", { points: pts.map((p, i) => `${x(i)},${y(p.v)}`).join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }));
+  const end = pts[pts.length - 1];
+  svg.append(mk("circle", { cx: x(pts.length - 1), cy: y(end.v), r: 4, fill: "var(--accent)", stroke: "var(--panel)", "stroke-width": 2, "vector-effect": "non-scaling-stroke" }));
+  const cross = mk("line", { y1: T, y2: H - B, stroke: "var(--muted)", "stroke-width": 1, "stroke-dasharray": "3 3", "vector-effect": "non-scaling-stroke", visibility: "hidden" });
+  const dot = mk("circle", { r: 4, fill: "var(--accent)", stroke: "var(--panel)", "stroke-width": 2, visibility: "hidden", "vector-effect": "non-scaling-stroke" });
+  svg.append(cross, dot);
+  const box = el("div", { class: "chart" }), tip = el("div", { class: "tip", hidden: true });
+  const move = (ev) => { const r = svg.getBoundingClientRect(), px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * (W / r.width);
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round(((px - L) * (pts.length - 1)) / (W - L - R)))), p = pts[i];
+    for (const [k, v] of [["x1", x(i)], ["x2", x(i)]]) cross.setAttribute(k, v); dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(p.v));
+    cross.setAttribute("visibility", "visible"); dot.setAttribute("visibility", "visible");
+    tip.hidden = false; tip.textContent = `${dayName(p.d)}: ${signed(p.dp) || "$0.00"} on ${p.n} bet${p.n === 1 ? "" : "s"} · ${signed(p.v) || "$0.00"} to date`;
+    const half = tip.offsetWidth / 2, cx = (x(i) / W) * r.width, room = box.clientWidth;   // kept inside the card at either end
+    tip.style.left = `${Math.max(half + 2, Math.min(room - half - 2, cx))}px`; tip.style.top = `${(y(p.v) / H) * r.height}px`; };
+  const hide = () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move); svg.addEventListener("pointerleave", hide);
+  box.append(svg, tip);
+  const table = el("details", {}, el("summary", { class: "lead" }, "By day"), el("div", { class: "scroll" }, el("table", { class: "roi" },
+    el("thead", {}, el("tr", {}, ...["Day", "Bets", "Profit", "To date"].map((t) => el("th", {}, t)))),
+    el("tbody", {}, ...[...pts].reverse().map((p) => el("tr", {}, el("td", {}, dayName(p.d)), el("td", {}, String(p.n)), el("td", { class: cls(p.dp) }, signed(p.dp) || "$0.00"), el("td", { class: cls(p.v) }, signed(p.v) || "$0.00")))))));
+  return el("div", { class: "card" }, el("h2", {}, "Profit over time"), box, table);
+}
+function renderROI() {
+  const tot = $("#totals"), box = $("#list"); tot.replaceChildren(); box.replaceChildren();
+  const closed = BETS.filter(isDone), all = roiRow("All", closed);
+  const tile = (big, lab, c) => el("div", {}, el("b", { class: c || "" }, big), el("span", {}, lab));
+  tot.append(tile(signed(all.pr) || "$0.00", "profit", cls(all.pr)), tile(roiTxt(all.roi), "return on money staked", cls(all.roi)), tile(money(all.staked) || "$0.00", "staked on settled bets"),
+             tile(`${all.w}-${all.l}`, `record · hit ${pctTxt(all.hit)}, needed ${pctTxt(all.need)}`));
+  if (!closed.length) { box.append(el("div", { class: "empty" }, "No settled bets yet: the return shows here once your first bet is graded.")); return; }
+  const singles = closed.filter((b) => !b.legs), pars = closed.filter((b) => b.legs);
+  const band = (b) => { const o = Number(b.settled?.odds ?? b.odds); if (!o) return null; return o <= -200 ? "-200 or shorter" : o < -130 ? "-199 to -131" : o < 130 ? "-130 to +129" : o < 300 ? "+130 to +299" : "+300 or longer"; };
+  const bandOrder = ["-200 or shorter", "-199 to -131", "-130 to +129", "+130 to +299", "+300 or longer"];
+  // every leg, singles and parlay legs alike: did the player clear his line (a parlay leg carries no money of its own)
+  const legs = closed.flatMap((b) => legsOf(b).filter((l) => ["Win", "Loss"].includes(legRes(l))).map((l) => ({ ...l, stake: b.legs ? 0 : b.stake, settled: { result: legRes(l) }, odds: l.odds ?? (b.legs ? null : b.odds) })));
+  const legRow = (name, ls) => { const w = ls.filter((l) => l.settled.result === "Win").length; return { name, n: ls.length, w, l: ls.length - w }; };
+  const players = [...groupBy(legs, (l) => l.player)].map(([n, ls]) => legRow(n, ls)).filter((r) => r.n >= 2).sort((a, b) => b.n - a.n || b.w / b.n - a.w / a.n).slice(0, 15);
+  const legTable = (title, lead, rows) => !rows.length ? null : el("div", { class: "card" }, el("h2", {}, title), el("p", { class: "lead" }, lead),
+    el("div", { class: "scroll" }, el("table", { class: "roi" }, el("thead", {}, el("tr", {}, ...["", "Legs", "Record", "Hit"].map((t) => el("th", {}, t)))),
+      el("tbody", {}, ...rows.map((r) => el("tr", {}, el("td", {}, r.name), el("td", {}, String(r.n)), el("td", {}, `${r.w}-${r.l}`), el("td", {}, pctTxt(r.w / r.n))))))));
+  box.append(...[
+    profitChart(closed),
+    roiTable("By kind", "Hit is how often the bet won; Needed is how often it had to win to break even at its price.",
+      [roiRow("Singles", singles), roiRow("2-leg parlays", pars.filter((b) => b.legs.length === 2)), roiRow("3+ leg parlays", pars.filter((b) => b.legs.length >= 3))]),
+    roiTable("By line (singles)", null, [...groupBy(singles, (b) => `${b.side} ${b.line}`)].sort((a, b) => a[0].localeCompare(b[0])).map(([k, bs]) => roiRow(k, bs))),
+    roiTable("By price", "Each bet at its own price; a parlay at the slip's.", bandOrder.map((k) => roiRow(k, closed.filter((b) => band(b) === k)))),
+    roiTable("By book", null, [...groupBy(closed, (b) => b.book || "No book")].map(([k, bs]) => roiRow(k, bs))),
+    legTable("Legs by line", "Every leg, singles and parlay legs alike: how often the player cleared his line.", [...groupBy(legs, (l) => `${l.side} ${l.line}`)].sort((a, b) => a[0].localeCompare(b[0])).map(([k, ls]) => legRow(k, ls))),
+    legTable("Players", "Players with two legs or more, singles and parlay legs alike.", players),
+  ].filter(Boolean));
+}
+
 function controls(b) {     // the result by hand, Edit odds, Edit stake and Remove, shared by a single and a parlay
   const sel = el("select", { "aria-label": `Result of ${label(b)}` }, ...[["", "Auto"], ["Win", "Won"], ["Loss", "Lost"], ["Push", "Push"], ["Void", "Void"]].map(([v, t]) => { const o = el("option", { value: v }, t); if ((b.result || "") === v) o.selected = true; return o; }));
   sel.addEventListener("change", () => { if (sel.value) b.result = sel.value; else delete b.result; save(); render(); loop(); });
@@ -392,6 +498,8 @@ $("#add-box").open = !BETS.length;
 render(); fillDays(); loop();
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") loop(); });
 window.addEventListener("hashchange", () => { if (location.hash.startsWith("#add=")) { importFromHash(); render(); loop(); } });   // a link opened while the page is already open
+let RESIZE = null;
+window.addEventListener("resize", () => { if (VIEW !== "roi") return; clearTimeout(RESIZE); RESIZE = setTimeout(render, 200); });   // the chart is drawn at the card's width
 </script>
 </body>
 </html>

@@ -827,6 +827,26 @@ def run_nhl(browser):
         tot = pg.evaluate("document.querySelector('#totals').innerText.replace(/\\n/g, ' ')")
         # before: 1-2, -$30.57; the lost parlay -$10.00; the reduced one 10 at -212: +$4.72
         check("2-3" in tot and "-$35.85" in tot and "paid at -212" in pg.evaluate("document.querySelector('#list').innerText"), f"settled parlays count once each in the record and profit {at} ({tot})")
+        # the ROI tab: profit over the money at risk (a void returns its stake and is left out): $80 staked, -$35.85, -44.8%;
+        # singles 1-2 with a void, $60, -$30.57, -50.9%; 2-leg parlays 1-1, $20, -$5.28, -26.4%
+        pg.click(".tabs button[data-v='roi']")
+        roi = pg.evaluate("({ tot: document.querySelector('#totals').innerText.replace(/\\n/g, ' '), rows: [...document.querySelectorAll('#list .card table.roi tbody tr')].map((r) => r.textContent) })")
+        check("-$35.85" in roi["tot"] and "-44.8%" in roi["tot"] and "$80.00" in roi["tot"] and "2-3" in roi["tot"]
+              and any(r.startswith("Singles") and "1-2 (1 void/push)" in r and "-$30.57" in r and "-50.9%" in r for r in roi["rows"])
+              and any(r.startswith("2-leg parlays") and "1-1" in r and "-$5.28" in r and "-26.4%" in r for r in roi["rows"]),
+              f"the ROI tab adds up the profit and the return on the money staked, by kind {at} ({roi})")
+        # a win on another day draws the running profit; the tooltip names the day
+        pg.evaluate("""(() => { BETS.push({ id: 'roi1', player: 'Earlier Winner', side: 'Over', line: 1.5, odds: 100, stake: 10, book: 'Stake', day: '2026-11-22', event: '900', game: 'A @ B', start: '2026-11-23T00:00Z', settled: { result: 'Win', hits: 3 } }); render(); })()""")
+        pg.wait_for_selector("#list .chart svg polyline", timeout=5000)
+        pg.locator("#list .chart svg").scroll_into_view_if_needed()
+        bb = pg.locator("#list .chart svg").bounding_box()
+        pg.mouse.move(bb["x"] + bb["width"] - 12, bb["y"] + bb["height"] / 2)
+        ch = pg.evaluate("({ tip: document.querySelector('#list .chart .tip').textContent, hidden: document.querySelector('#list .chart .tip').hidden, days: document.querySelectorAll('#list details tbody tr').length, tot: document.querySelector('#totals').innerText.replace(/\\n/g, ' ') })")
+        check(not ch["hidden"] and "-$35.85 on 6 bets" in ch["tip"] and "-$25.85 to date" in ch["tip"] and ch["days"] == 2 and "-$25.85" in ch["tot"],
+              f"the running profit is drawn by day with a tooltip and a table of the days {at} ({ch})")
+        r = pg.evaluate(PROBE, "body")
+        check(not errors and not r["bad"] and not r["overflow"] and not r["squeezed"], f"the ROI tab is clean {at} ({errors[:1]} {r['bad']} {r['wide']} {r['squeezed']})")
+        pg.evaluate("BETS = BETS.filter((b) => b.id !== 'roi1'); save(); render()")
         # a parlay built in the form, leg by leg
         pg.click(".tabs button[data-v='active']")
         if not pg.evaluate("document.querySelector('#add-box').open"): pg.click("#add-box > summary")
