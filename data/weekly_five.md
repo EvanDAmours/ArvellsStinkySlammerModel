@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2026-12-31 10:16 UTC by the daily job. Do not edit by hand.
+Generated 2026-12-31 19:02 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 18-6 (75%), +7.10 units, 0 pending.**
 
@@ -351,16 +351,17 @@ Every closing line of the week: how often the Over won, against the chance the b
 
 The Baseboard's picks (pipeline/baseboard.py), one bet per player, market and side. The model was rebuilt from the ground up on 2026-12-22 and is judged on these weeks alone. (The Slammer, the rebuild of 2026-12-21, made two picks in its one game, week 15's Monday, 0-2: they count only under "All plays to date". It now only gives the A grade's second opinion.)
 
-**Record 52-40 (57%, likely range 40% to 72%), +1.07 units at 1 a bet, +1.85 on 40.5 units at the stakes; win chance said 63%.**
+**Record 52-40 (1 pending) (57%, likely range 40% to 72%), +1.07 units at 1 a bet, +1.85 on 40.5 units at the stakes; win chance said 63%.**
 
 | Week | Record | Hit | Win chance said | Units at 1 a bet | Staked | Units at the stakes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026 wk 16 | 52-40 | 57% | 63% | +1.07 | 40.5 | +1.85 |
+| 2026 wk 17 | 0-0 (1 pending) |  |  | +0.00 | 0.0 | +0.00 |
 
 | Grade | Record | Hit | Likely range | Win chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 2-2 | 50% | 14% to 86% | 68% | -0.87 |
-| B | 38-20 | 66% | 47% to 80% | 64% | +8.92 |
+| B | 38-20 (1 pending) | 66% | 47% to 80% | 64% | +8.92 |
 | C | 12-18 | 40% | 22% to 62% | 59% | -6.98 |
 
 ## Since the engine (2026 weeks 10 to 15, closed)
@@ -424,12 +425,12 @@ Conditions of the decision register on trial:
 
 ## All plays to date (every rule set)
 
-**Record 395-346 (53%, likely range 48% to 59%), +11.56 units at 1 a bet.** No-vig closing-line value -2.58 points (give or take 0.22) on 754 bets. Later stat corrections counted and not applied: 21.
+**Record 395-346 (1 pending) (53%, likely range 48% to 59%), +11.56 units at 1 a bet.** No-vig closing-line value -2.58 points (give or take 0.22) on 755 bets. Later stat corrections counted and not applied: 21.
 
 | Grade | Record | Hit | Likely range | Chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 32-23 | 58% | 44% to 71% | 65% | -0.40 |
-| B | 146-104 | 58% | 51% to 66% | 60% | +19.34 |
+| B | 146-104 (1 pending) | 58% | 51% to 66% | 60% | +19.34 |
 | C | 150-153 | 50% | 42% to 57% | 57% | -1.17 |
 | ungraded | 67-66 | 50% | 35% to 66% |  | -6.22 |
 
@@ -439,5 +440,5 @@ Conditions of the decision register on trial:
 | Over solo | 13-20 | 39% | 24% to 57% | -7.19 |
 | Over assists | 30-23 | 57% | 42% to 70% | +4.54 |
 | Under combined | 85-75 | 53% | 44% to 62% | +4.94 |
-| Under solo | 225-185 | 55% | 48% to 61% | +14.25 |
+| Under solo | 225-185 (1 pending) | 55% | 48% to 61% | +14.25 |
 | Under assists | 25-23 | 52% | 37% to 67% | -0.49 |
