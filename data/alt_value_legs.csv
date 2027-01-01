@@ -1,4 +1,4 @@
 season,week,day,game,kickoff,player,player_id,team,opp,side,line,p,grade,mu,price,src,edge,band,ticket,made_at,actual,win
-2026,17,2026-12-31,2026_17_BAL_CIN,2027-01-01T01:15:00+00:00,Bryan Cook,00-0037193,CIN,BAL,Under,4.5,0.7586,7.7,3.53,-196,DraftKings ladder (est.),0.1456,value,,2027-01-01T00:16+00:00,,
-2026,17,2026-12-31,2026_17_BAL_CIN,2027-01-01T01:15:00+00:00,Bryan Cook,00-0037193,CIN,BAL,Under,5.5,0.8781,8.9,3.53,-454,DraftKings ladder (est.),0.0716,steady,,2027-01-01T00:16+00:00,,
-2026,17,2026-12-31,2026_17_BAL_CIN,2027-01-01T01:15:00+00:00,Barrett Carter,00-0040157,CIN,BAL,Under,5.5,0.9167,9.3,3.13,-642,DraftKings ladder (est.),0.0594,steady,,2027-01-01T00:16+00:00,,
+2026,17,2026-12-31,2026_17_BAL_CIN,2027-01-01T01:15:00+00:00,Bryan Cook,00-0037193,CIN,BAL,Under,4.5,0.7586,7.7,3.53,-196,DraftKings ladder (est.),0.1456,value,,2027-01-01T00:16+00:00,0.0,1.0
+2026,17,2026-12-31,2026_17_BAL_CIN,2027-01-01T01:15:00+00:00,Bryan Cook,00-0037193,CIN,BAL,Under,5.5,0.8781,8.9,3.53,-454,DraftKings ladder (est.),0.0716,steady,,2027-01-01T00:16+00:00,0.0,1.0
+2026,17,2026-12-31,2026_17_BAL_CIN,2027-01-01T01:15:00+00:00,Barrett Carter,00-0040157,CIN,BAL,Under,5.5,0.9167,9.3,3.13,-642,DraftKings ladder (est.),0.0594,steady,,2027-01-01T00:16+00:00,3.0,1.0
