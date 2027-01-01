@@ -1,7 +1,7 @@
 # Locks and parlays: running tally
 
 The locks: the highest-confidence picks of each slate day (3 on a one-game day, 5 on a multi-game day), named before kickoff and tracked here. Target: 70% hits. Then the recommended parlay for each slate day.
-Generated 2027-01-01 00:16 UTC by the daily job. Do not edit by hand.
+Generated 2027-01-01 04:49 UTC by the daily job. Do not edit by hand.
 
 **Locks record: 18-6 (75%), +7.10 units, 0 pending.**
 
@@ -176,128 +176,6 @@ Every closing line of the week: how often the Over won, against the chance the b
 
 | Week | Market | Lines | Over won | Book's fair chance of the Over |
 | --- | --- | --- | --- | --- |
-| 2023 wk 2 | combined | 156 | 61% | 50% |
-| 2023 wk 3 | combined | 167 | 49% | 50% |
-| 2023 wk 4 | combined | 149 | 48% | 51% |
-| 2023 wk 5 | combined | 146 | 59% | 50% |
-| 2023 wk 6 | combined | 149 | 48% | 51% |
-| 2023 wk 7 | combined | 130 | 56% | 50% |
-| 2023 wk 8 | combined | 145 | 53% | 49% |
-| 2023 wk 9 | combined | 137 | 50% | 51% |
-| 2023 wk 10 | combined | 144 | 49% | 50% |
-| 2023 wk 11 | combined | 138 | 48% | 48% |
-| 2023 wk 12 | combined | 141 | 46% | 47% |
-| 2023 wk 13 | combined | 117 | 46% | 47% |
-| 2023 wk 14 | combined | 151 | 52% | 47% |
-| 2023 wk 15 | combined | 156 | 52% | 47% |
-| 2023 wk 16 | combined | 162 | 48% | 47% |
-| 2023 wk 17 | combined | 126 | 49% | 47% |
-| 2023 wk 18 | combined | 57 | 60% | 48% |
-| 2024 wk 1 | combined | 175 | 44% | 50% |
-| 2024 wk 1 | solo | 138 | 42% | 50% |
-| 2024 wk 2 | combined | 172 | 48% | 50% |
-| 2024 wk 2 | solo | 168 | 49% | 51% |
-| 2024 wk 3 | combined | 171 | 43% | 50% |
-| 2024 wk 3 | solo | 171 | 46% | 50% |
-| 2024 wk 4 | assists | 173 | 47% | 51% |
-| 2024 wk 4 | combined | 178 | 44% | 50% |
-| 2024 wk 4 | solo | 173 | 46% | 50% |
-| 2024 wk 5 | assists | 110 | 45% | 51% |
-| 2024 wk 5 | combined | 138 | 44% | 49% |
-| 2024 wk 5 | solo | 109 | 44% | 50% |
-| 2024 wk 6 | assists | 114 | 58% | 52% |
-| 2024 wk 6 | combined | 131 | 39% | 50% |
-| 2024 wk 6 | solo | 115 | 36% | 50% |
-| 2024 wk 7 | assists | 118 | 48% | 49% |
-| 2024 wk 7 | combined | 150 | 43% | 50% |
-| 2024 wk 7 | solo | 117 | 38% | 49% |
-| 2024 wk 8 | assists | 106 | 54% | 50% |
-| 2024 wk 8 | combined | 145 | 51% | 50% |
-| 2024 wk 8 | solo | 107 | 43% | 49% |
-| 2024 wk 9 | assists | 112 | 56% | 50% |
-| 2024 wk 9 | combined | 148 | 46% | 49% |
-| 2024 wk 9 | solo | 112 | 42% | 49% |
-| 2024 wk 10 | assists | 127 | 59% | 50% |
-| 2024 wk 10 | combined | 156 | 52% | 50% |
-| 2024 wk 10 | solo | 128 | 41% | 49% |
-| 2024 wk 11 | assists | 128 | 57% | 49% |
-| 2024 wk 11 | combined | 152 | 52% | 50% |
-| 2024 wk 11 | solo | 130 | 44% | 50% |
-| 2024 wk 12 | assists | 102 | 54% | 50% |
-| 2024 wk 12 | combined | 121 | 45% | 50% |
-| 2024 wk 12 | solo | 102 | 41% | 50% |
-| 2024 wk 13 | assists | 137 | 50% | 51% |
-| 2024 wk 13 | combined | 165 | 51% | 50% |
-| 2024 wk 13 | solo | 137 | 47% | 50% |
-| 2024 wk 14 | assists | 118 | 56% | 50% |
-| 2024 wk 14 | combined | 137 | 55% | 50% |
-| 2024 wk 14 | solo | 118 | 46% | 50% |
-| 2024 wk 15 | assists | 141 | 50% | 50% |
-| 2024 wk 15 | combined | 155 | 50% | 50% |
-| 2024 wk 15 | solo | 135 | 41% | 50% |
-| 2024 wk 16 | assists | 139 | 51% | 50% |
-| 2024 wk 16 | combined | 160 | 44% | 51% |
-| 2024 wk 16 | solo | 142 | 43% | 50% |
-| 2024 wk 17 | assists | 129 | 52% | 50% |
-| 2024 wk 17 | combined | 142 | 46% | 50% |
-| 2024 wk 17 | solo | 129 | 48% | 50% |
-| 2024 wk 18 | assists | 62 | 44% | 49% |
-| 2024 wk 18 | combined | 64 | 47% | 50% |
-| 2024 wk 18 | solo | 62 | 40% | 50% |
-| 2025 wk 1 | assists | 132 | 57% | 49% |
-| 2025 wk 1 | combined | 133 | 53% | 51% |
-| 2025 wk 1 | solo | 134 | 46% | 50% |
-| 2025 wk 2 | assists | 165 | 48% | 49% |
-| 2025 wk 2 | combined | 173 | 45% | 50% |
-| 2025 wk 2 | solo | 180 | 46% | 50% |
-| 2025 wk 3 | assists | 91 | 47% | 49% |
-| 2025 wk 3 | combined | 124 | 38% | 50% |
-| 2025 wk 3 | solo | 90 | 39% | 50% |
-| 2025 wk 4 | assists | 98 | 49% | 49% |
-| 2025 wk 4 | combined | 103 | 45% | 51% |
-| 2025 wk 4 | solo | 98 | 37% | 51% |
-| 2025 wk 5 | assists | 72 | 49% | 50% |
-| 2025 wk 5 | combined | 88 | 45% | 49% |
-| 2025 wk 5 | solo | 78 | 35% | 51% |
-| 2025 wk 6 | assists | 89 | 57% | 50% |
-| 2025 wk 6 | combined | 97 | 45% | 50% |
-| 2025 wk 6 | solo | 95 | 38% | 50% |
-| 2025 wk 7 | assists | 112 | 46% | 49% |
-| 2025 wk 7 | combined | 126 | 40% | 50% |
-| 2025 wk 7 | solo | 120 | 36% | 50% |
-| 2025 wk 8 | assists | 75 | 52% | 49% |
-| 2025 wk 8 | combined | 88 | 39% | 50% |
-| 2025 wk 8 | solo | 77 | 27% | 50% |
-| 2025 wk 9 | assists | 74 | 76% | 50% |
-| 2025 wk 9 | combined | 90 | 62% | 50% |
-| 2025 wk 9 | solo | 73 | 53% | 51% |
-| 2025 wk 10 | assists | 77 | 57% | 49% |
-| 2025 wk 10 | combined | 142 | 49% | 50% |
-| 2025 wk 10 | solo | 77 | 38% | 51% |
-| 2025 wk 11 | assists | 89 | 60% | 49% |
-| 2025 wk 11 | combined | 98 | 39% | 50% |
-| 2025 wk 11 | solo | 88 | 40% | 50% |
-| 2025 wk 12 | assists | 83 | 46% | 51% |
-| 2025 wk 12 | combined | 89 | 44% | 50% |
-| 2025 wk 12 | solo | 83 | 45% | 49% |
-| 2025 wk 13 | assists | 95 | 53% | 50% |
-| 2025 wk 13 | combined | 102 | 43% | 50% |
-| 2025 wk 13 | solo | 94 | 47% | 50% |
-| 2025 wk 14 | assists | 91 | 47% | 51% |
-| 2025 wk 14 | combined | 93 | 39% | 50% |
-| 2025 wk 14 | solo | 89 | 42% | 50% |
-| 2025 wk 15 | assists | 112 | 49% | 50% |
-| 2025 wk 15 | combined | 127 | 51% | 50% |
-| 2025 wk 15 | solo | 112 | 47% | 49% |
-| 2025 wk 16 | assists | 92 | 47% | 49% |
-| 2025 wk 16 | combined | 93 | 52% | 50% |
-| 2025 wk 16 | solo | 91 | 47% | 49% |
-| 2025 wk 17 | assists | 125 | 48% | 50% |
-| 2025 wk 17 | combined | 125 | 45% | 51% |
-| 2025 wk 17 | solo | 125 | 47% | 50% |
-| 2025 wk 18 | assists | 46 | 26% | 47% |
-| 2025 wk 18 | combined | 46 | 28% | 50% |
-| 2025 wk 18 | solo | 46 | 39% | 49% |
 | 2026 wk 1 | assists | 103 | 45% | 49% |
 | 2026 wk 1 | combined | 108 | 44% | 49% |
 | 2026 wk 1 | solo | 103 | 45% | 50% |
@@ -351,17 +229,17 @@ Every closing line of the week: how often the Over won, against the chance the b
 
 The Baseboard's picks (pipeline/baseboard.py), one bet per player, market and side. The model was rebuilt from the ground up on 2026-12-22 and is judged on these weeks alone. (The Slammer, the rebuild of 2026-12-21, made two picks in its one game, week 15's Monday, 0-2: they count only under "All plays to date". It now only gives the A grade's second opinion.)
 
-**Record 52-40 (1 pending) (57%, likely range 40% to 72%), +1.07 units at 1 a bet, +1.85 on 40.5 units at the stakes; win chance said 63%.**
+**Record 53-40 (57%, likely range 43% to 70%), +1.83 units at 1 a bet, +2.23 on 41.0 units at the stakes; win chance said 63%.**
 
 | Week | Record | Hit | Win chance said | Units at 1 a bet | Staked | Units at the stakes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026 wk 16 | 52-40 | 57% | 63% | +1.07 | 40.5 | +1.85 |
-| 2026 wk 17 | 0-0 (1 pending) |  |  | +0.00 | 0.0 | +0.00 |
+| 2026 wk 17 | 1-0 | 100% | 61% | +0.76 | 0.5 | +0.38 |
 
 | Grade | Record | Hit | Likely range | Win chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 2-2 | 50% | 14% to 86% | 68% | -0.87 |
-| B | 38-20 (1 pending) | 66% | 47% to 80% | 64% | +8.92 |
+| B | 39-20 | 66% | 50% to 79% | 64% | +9.68 |
 | C | 12-18 | 40% | 22% to 62% | 59% | -6.98 |
 
 ## Since the engine (2026 weeks 10 to 15, closed)
@@ -425,12 +303,12 @@ Conditions of the decision register on trial:
 
 ## All plays to date (every rule set)
 
-**Record 395-346 (1 pending) (53%, likely range 48% to 59%), +11.56 units at 1 a bet.** No-vig closing-line value -2.58 points (give or take 0.22) on 755 bets. Later stat corrections counted and not applied: 21.
+**Record 396-346 (53%, likely range 48% to 59%), +12.31 units at 1 a bet.** No-vig closing-line value -2.58 points (give or take 0.22) on 755 bets. Later stat corrections counted and not applied: 21.
 
 | Grade | Record | Hit | Likely range | Chance said | Units at 1 a bet |
 | --- | --- | --- | --- | --- | --- |
 | A | 32-23 | 58% | 44% to 71% | 65% | -0.40 |
-| B | 146-104 (1 pending) | 58% | 51% to 66% | 60% | +19.34 |
+| B | 147-104 | 59% | 51% to 66% | 60% | +20.10 |
 | C | 150-153 | 50% | 42% to 57% | 57% | -1.17 |
 | ungraded | 67-66 | 50% | 35% to 66% |  | -6.22 |
 
@@ -440,5 +318,5 @@ Conditions of the decision register on trial:
 | Over solo | 13-20 | 39% | 24% to 57% | -7.19 |
 | Over assists | 30-23 | 57% | 42% to 70% | +4.54 |
 | Under combined | 85-75 | 53% | 44% to 62% | +4.94 |
-| Under solo | 225-185 (1 pending) | 55% | 48% to 61% | +14.25 |
+| Under solo | 226-185 | 55% | 49% to 61% | +15.01 |
 | Under assists | 25-23 | 52% | 37% to 67% | -0.49 |
